@@ -1,85 +1,36 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Velt 隱私權政策 / Privacy Policy</title>
-<style>
-  :root { color-scheme: light dark; --fg:#1f2328; --bg:#ffffff; --muted:#57606a; --line:#d0d7de; --accent:#1e63d6; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --bg:#16181d; --muted:#9da7b3; --line:#30363d; --accent:#6fa8f5; } }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.7 system-ui,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif; }
-  main { max-width:780px; margin:0 auto; padding:32px 20px 64px; }
-  h1 { font-size:1.8rem; margin:0 0 .4em; }
-  h2 { font-size:1.4rem; margin:2em 0 .6em; padding-top:.6em; border-top:1px solid var(--line); }
-  h3 { font-size:1.1rem; margin:1.6em 0 .4em; }
-  a { color:var(--accent); }
-  table { border-collapse:collapse; width:100%; margin:1em 0; font-size:.95rem; }
-  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
-  th { background:rgba(127,127,127,.12); }
-  code { background:rgba(127,127,127,.15); padding:.1em .35em; border-radius:4px; font-size:.9em; }
-  .meta { color:var(--muted); }
-  .meta li { list-style:none; }
-  ul.meta { padding-left:0; }
-  .lang-nav { margin:.5em 0 1.5em; }
-</style>
+<title data-en="Velt Privacy Policy" data-zh="Velt 隱私權政策">Velt Privacy Policy</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
 </head>
 <body>
-<main>
-<h1>Velt 隱私權政策 / Privacy Policy</h1>
 
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="30" height="30">Velt</a>
+    <nav class="main">
+      <a href="./"><span class="en">Home</span><span class="zh">首頁</span></a>
+      <button id="lang-btn" class="lang-btn" type="button">繁體中文</button>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+
+<!-- ===================== English ===================== -->
+<div class="en">
+<h1>Velt Privacy Policy</h1>
 <ul class="meta">
-  <li>發行者 / Publisher：Jerry Lai</li>
-  <li>聯絡信箱 / Contact：<a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a></li>
-  <li>生效日期 / Effective date：2026-12-21</li>
+  <li>Publisher: Jerry Lai</li>
+  <li>Contact: <a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a></li>
+  <li>Effective date: 2026-12-21</li>
 </ul>
-<p class="lang-nav"><a href="#zh">繁體中文</a> ｜ <a href="#en">English</a></p>
-
-<h2 id="zh" lang="zh-TW">繁體中文</h2>
-
-<h3>一句話摘要</h3>
-<p>Velt 是完全在您電腦上運作的本地 Markdown 知識庫（檔案檢視／編輯器）。<strong>我們不收集、不傳送、不販售您的任何個人資料或文件內容；沒有帳號、沒有廣告、沒有分析或遙測。</strong></p>
-
-<h3>1. 我們處理哪些資料（全部只在您的裝置上）</h3>
-<table>
-<thead><tr><th>資料</th><th>用途</th><th>儲存位置</th></tr></thead>
-<tbody>
-<tr><td>您選擇的「vault」資料夾內的 Markdown 檔案、圖片與附件</td><td>顯示檔案樹、渲染、查詢視圖、編輯與儲存</td><td>您自己的檔案系統；Velt 只在您操作時讀寫</td></tr>
-<tr><td>最後開啟的 vault 資料夾路徑</td><td>下次啟動時自動重開</td><td>應用程式內建 WebView 的本機儲存（localStorage），僅存於本機</td></tr>
-<tr><td>vault 內 <code>.mdview/</code> 資料夾的自訂版型／CSS（若您自行建立）</td><td>套用您的自訂外觀</td><td>您 vault 內的檔案</td></tr>
-</tbody>
-</table>
-<p>Velt 對檔案的寫入僅限於您明確的操作：儲存已開啟的筆記、新增筆記、改名／移動（並依此更新連結）、看板拖曳寫回 frontmatter。刪除是移到系統資源回收桶。</p>
-
-<h3>2. 我們不做的事</h3>
-<ul>
-<li>不收集個人資料，不建立帳號，不要求登入。</li>
-<li>不內建分析、崩潰回報、廣告或追蹤功能。</li>
-<li>不上傳您的檔案或文件內容到任何伺服器。</li>
-<li>不與第三方分享資料（因為我們根本沒有取得資料）。</li>
-</ul>
-
-<h3>3. 網路連線</h3>
-<p>Velt 本身不主動連線到發行者或任何第三方伺服器。以下情況會涉及網路，皆由您的文件內容或操作觸發：</p>
-<ul>
-<li><strong>外部圖片</strong>：若您的 Markdown 內含 <code>https://</code> 圖片網址，顯示該文件時，內建的 WebView 會向該圖片所在的伺服器請求圖片，該伺服器可能因此看到您的 IP 位址與一般瀏覽器請求資訊。</li>
-<li><strong>外部連結</strong>：點擊文件中的 <code>http(s)</code> 連結時，會交由系統預設瀏覽器開啟；之後的資料處理由該網站與瀏覽器決定。</li>
-<li><strong>WebView2 執行階段</strong>：Velt 使用 Microsoft Edge WebView2 顯示內容。WebView2 本身的資料處理（例如其快取、Microsoft 提供的更新機制）受 <a href="https://privacy.microsoft.com/privacystatement">Microsoft 隱私權聲明</a> 規範，不由 Velt 控制。</li>
-<li><strong>Microsoft Store</strong>：下載與更新由 Microsoft Store 處理，受 Microsoft 的條款與隱私權聲明規範。</li>
-</ul>
-
-<h3>4. 資料保存與刪除</h3>
-<p>您的文件始終在您的檔案系統中，由您完全掌控。要清除 Velt 記住的 vault 路徑，解除安裝應用程式即可（會一併移除其本機 WebView 資料）。我們沒有伺服器端資料可供刪除。</p>
-
-<h3>5. 兒童</h3>
-<p>Velt 不蒐集任何人的資料，包含 13 歲以下兒童。</p>
-
-<h3>6. 政策變更</h3>
-<p>若未來版本改變資料處理方式，我們會更新本政策並修改生效日期，且在商店頁面揭露。</p>
-
-<h3>7. 聯絡我們</h3>
-<p>隱私相關問題請寄 <a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a>（Jerry Lai）。</p>
-
-<h2 id="en" lang="en">English</h2>
 
 <h3>Summary</h3>
 <p>Velt is a local Markdown knowledge base (file viewer/editor) that runs entirely on your computer. <strong>We do not collect, transmit or sell your personal data or document contents. There are no accounts, no ads, and no analytics or telemetry.</strong></p>
@@ -104,12 +55,13 @@
 </ul>
 
 <h3>3. Network access</h3>
-<p>Velt itself does not contact the publisher or any third-party server on its own. Network activity can occur only because of your content or actions:</p>
+<p>Apart from the update check described below, Velt does not contact the publisher or any third-party server on its own. All other network activity is triggered by your content or actions:</p>
 <ul>
+<li><strong>Update check (direct-download version)</strong>: the version installed from this website makes one HTTPS request to <code>github.com</code> at startup (and when you choose "Check for updates") to read the public <code>latest.json</code> version file. The request contains no personal data, document contents or identifiers; GitHub, as host, may see ordinary connection metadata such as your IP address, governed by the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. If a newer version exists it is downloaded and installed only after you accept (the installer's signature is verified against a public key built into the app). Offline or failed checks are silently ignored.</li>
 <li><strong>Remote images</strong>: if a Markdown file contains an <code>https://</code> image URL, the embedded WebView requests it from that host when the document is shown; that host may see your IP address and ordinary request metadata.</li>
 <li><strong>External links</strong>: clicking an <code>http(s)</code> link opens it in your default browser; what happens next is governed by that site and browser.</li>
 <li><strong>WebView2 runtime</strong>: Velt renders with Microsoft Edge WebView2. Its own data handling (cache, Microsoft-provided updates) is governed by the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a> and is outside Velt's control.</li>
-<li><strong>Microsoft Store</strong>: downloads and updates are handled by the Microsoft Store under Microsoft's terms and privacy statement.</li>
+<li><strong>Microsoft Store version</strong>: if installed from the Microsoft Store, downloads and updates are handled by the Store (the update check above is not used) under Microsoft's terms and privacy statement.</li>
 </ul>
 
 <h3>4. Retention and deletion</h3>
@@ -119,10 +71,74 @@
 <p>Velt collects no data from anyone, including children under 13.</p>
 
 <h3>6. Changes</h3>
-<p>If a future version changes how data is handled, we will update this policy and its effective date and disclose it on the Store listing.</p>
+<p>If a future version changes how data is handled, we will update this policy and its effective date and disclose it on the download page and Store listing.</p>
 
 <h3>7. Contact</h3>
 <p>Privacy questions: <a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a> (Jerry Lai).</p>
+</div>
+
+<!-- ===================== 繁體中文 ===================== -->
+<div class="zh">
+<h1>Velt 隱私權政策</h1>
+<ul class="meta">
+  <li>發行者：Jerry Lai</li>
+  <li>聯絡信箱：<a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a></li>
+  <li>生效日期：2026-12-21</li>
+</ul>
+
+<h3>一句話摘要</h3>
+<p>Velt 是完全在您電腦上運作的本地 Markdown 知識庫（檔案檢視／編輯器）。<strong>我們不收集、不傳送、不販售您的任何個人資料或文件內容；沒有帳號、沒有廣告、沒有分析或遙測。</strong></p>
+
+<h3>1. 我們處理哪些資料（全部只在您的裝置上）</h3>
+<table>
+<thead><tr><th>資料</th><th>用途</th><th>儲存位置</th></tr></thead>
+<tbody>
+<tr><td>您選擇的「vault」資料夾內的 Markdown 檔案、圖片與附件</td><td>顯示檔案樹、渲染、查詢視圖、編輯與儲存</td><td>您自己的檔案系統；Velt 只在您操作時讀寫</td></tr>
+<tr><td>最後開啟的 vault 資料夾路徑</td><td>下次啟動時自動重開</td><td>應用程式內建 WebView 的本機儲存（localStorage），僅存於本機</td></tr>
+<tr><td>vault 內 <code>.mdview/</code> 資料夾的自訂版型／CSS（若您自行建立）</td><td>套用您的自訂外觀</td><td>您 vault 內的檔案</td></tr>
+</tbody>
+</table>
+<p>Velt 對檔案的寫入僅限於您明確的操作：儲存已開啟的筆記、新增筆記、改名／移動（並依此更新連結）、看板拖曳寫回 frontmatter。刪除是移到系統資源回收桶。</p>
+
+<h3>2. 我們不做的事</h3>
+<ul>
+<li>不收集個人資料，不建立帳號，不要求登入。</li>
+<li>不內建分析、崩潰回報、廣告或追蹤功能。</li>
+<li>不上傳您的檔案或文件內容到任何伺服器。</li>
+<li>不與第三方分享資料（因為我們根本沒有取得資料）。</li>
+</ul>
+
+<h3>3. 網路連線</h3>
+<p>Velt 除了下述「更新檢查」外，不主動連線到發行者或任何第三方伺服器。其他網路活動皆由您的文件內容或操作觸發：</p>
+<ul>
+<li><strong>更新檢查（直接下載版）</strong>：從本網站安裝的版本會在啟動時（及您按「檢查更新」時）對 <code>github.com</code> 發出一個 HTTPS 請求，讀取公開的 <code>latest.json</code>（版本資訊）。請求不包含您的個人資料、文件內容或任何識別碼；GitHub 作為主機可能看到一般連線資訊（例如 IP 位址），受 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隱私聲明</a> 規範。若有新版，只有在您按下更新後才會下載並安裝（安裝檔以內建公鑰驗證簽章）。離線或失敗時靜默略過。</li>
+<li><strong>外部圖片</strong>：若您的 Markdown 內含 <code>https://</code> 圖片網址，顯示該文件時，內建的 WebView 會向該圖片所在的伺服器請求圖片，該伺服器可能因此看到您的 IP 位址與一般瀏覽器請求資訊。</li>
+<li><strong>外部連結</strong>：點擊文件中的 <code>http(s)</code> 連結時，會交由系統預設瀏覽器開啟；之後的資料處理由該網站與瀏覽器決定。</li>
+<li><strong>WebView2 執行階段</strong>：Velt 使用 Microsoft Edge WebView2 顯示內容。WebView2 本身的資料處理（例如其快取、Microsoft 提供的更新機制）受 <a href="https://privacy.microsoft.com/privacystatement">Microsoft 隱私權聲明</a> 規範，不由 Velt 控制。</li>
+<li><strong>Microsoft Store 版本</strong>：若從 Microsoft Store 安裝，下載與更新由 Microsoft Store 處理（不使用上述更新檢查），受 Microsoft 的條款與隱私權聲明規範。</li>
+</ul>
+
+<h3>4. 資料保存與刪除</h3>
+<p>您的文件始終在您的檔案系統中，由您完全掌控。要清除 Velt 記住的 vault 路徑，解除安裝應用程式即可（會一併移除其本機 WebView 資料）。我們沒有伺服器端資料可供刪除。</p>
+
+<h3>5. 兒童</h3>
+<p>Velt 不蒐集任何人的資料，包含 13 歲以下兒童。</p>
+
+<h3>6. 政策變更</h3>
+<p>若未來版本改變資料處理方式，我們會更新本政策並修改生效日期，且在下載頁與商店頁面揭露。</p>
+
+<h3>7. 聯絡我們</h3>
+<p>隱私相關問題請寄 <a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a>（Jerry Lai）。</p>
+</div>
+
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jerry Lai</span>
+    <a href="./"><span class="en">Back to Velt</span><span class="zh">回到 Velt 首頁</span></a>
+  </div>
+</footer>
+
 </body>
 </html>

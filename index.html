@@ -1,29 +1,149 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Velt</title>
-<link rel="icon" href="icon.png">
-<style>
-  :root { color-scheme: light dark; --fg:#1f2328; --bg:#ffffff; --muted:#57606a; --accent:#1e63d6; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --bg:#16181d; --muted:#9da7b3; --accent:#6fa8f5; } }
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--bg); color:var(--fg);
-         font:16px/1.7 system-ui,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif; text-align:center; }
-  main { padding:24px; }
-  img { width:128px; height:128px; }
-  h1 { font-size:2.4rem; margin:.3em 0 .1em; }
-  p { color:var(--muted); margin:.3em 0; }
-  a { color:var(--accent); }
-</style>
+<title data-en="Velt — a local Markdown knowledge base" data-zh="Velt — 本地 Markdown 知識庫">Velt — a local Markdown knowledge base</title>
+<meta name="description" content="Velt: write in Markdown, see boards, cards, tables and dashboards, custom layouts, Obsidian-style links, search and dark mode. Your files stay on your computer. Free Windows download.">
+<meta name="color-scheme" content="light dark">
+<!-- TODO(icon): favicon.png and icon.png are single swappable files; replace them to change the icon site-wide. -->
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
 </head>
 <body>
-<main>
-  <img src="icon.png" alt="Velt">
-  <h1>Velt</h1>
-  <p>本地 Markdown 知識庫，支援查詢視圖與儀表板。</p>
-  <p>Local Markdown knowledge base with query views and dashboards.</p>
-  <p><a href="privacy.html">隱私權政策 / Privacy Policy</a></p>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="icon.png" alt="" width="30" height="30">Velt</a>
+    <nav class="main">
+      <a class="hide-sm" href="#features"><span class="en">Features</span><span class="zh">功能</span></a>
+      <a class="hide-sm" href="#screenshots"><span class="en">Screenshots</span><span class="zh">截圖</span></a>
+      <a href="#download"><span class="en">Download</span><span class="zh">下載</span></a>
+      <button id="lang-btn" class="lang-btn" type="button">繁體中文</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="arc" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="logo" src="icon.png" alt="Velt logo" width="168" height="168">
+    <h1>Velt</h1>
+    <p class="pitch">
+      <span class="en">A local Markdown knowledge base. Write in plain <code>.md</code>, see your notes as boards, cards, tables and dashboards. Your files stay on your computer.</span>
+      <span class="zh">本地 Markdown 知識庫。用純 <code>.md</code> 書寫，把筆記變成看板、卡片、表格與儀表板。檔案永遠留在你的電腦裡。</span>
+    </p>
+    <a class="btn" id="download-btn" href="https://github.com/zackjtl/velt-site/releases/latest/download/Velt-Setup-x64.exe">
+      <span class="en">Download for Windows</span><span class="zh">下載 Windows 版</span>
+      <small>v0.1.0 · 3.3 MB · Windows 10 / 11 (x64)</small>
+    </a>
+    <p class="sub">
+      <span class="en">Free · no account · no tracking · <a href="#install">install notes</a> · <a href="https://github.com/zackjtl/velt-site/releases/latest">all downloads &amp; checksums</a></span>
+      <span class="zh">免費 · 免註冊 · 無追蹤 · <a href="#install">安裝說明</a> · <a href="https://github.com/zackjtl/velt-site/releases/latest">所有下載與雜湊值</a></span>
+    </p>
+  </div>
+</section>
+
+<section id="features" class="alt">
+  <div class="wrap">
+    <h2><span class="en">What you get</span><span class="zh">功能特色</span></h2>
+    <div class="grid">
+      <div class="card"><h3><span class="en">Write in Markdown</span><span class="zh">用 Markdown 書寫</span></h3>
+        <p><span class="en">Plain <code>.md</code> files with a live split preview. Open any note straight from Explorer.</span><span class="zh">純 <code>.md</code> 檔案，分屏即時預覽，可直接從檔案總管開啟。</span></p></div>
+      <div class="card"><h3><span class="en">Boards, cards &amp; tables</span><span class="zh">看板、卡片與表格</span></h3>
+        <p><span class="en">Query your notes' frontmatter and see them as kanban boards, card galleries and tables. Drag a card to update the note.</span><span class="zh">以 frontmatter 查詢筆記，呈現為看板、卡片牆與表格；拖曳卡片就會回寫筆記。</span></p></div>
+      <div class="card"><h3><span class="en">Dashboards</span><span class="zh">儀表板</span></h3>
+        <p><span class="en">Combine views into project dashboards that update as your notes change.</span><span class="zh">把多個視圖組成專案儀表板，筆記一改就即時更新。</span></p></div>
+      <div class="card"><h3><span class="en">Custom layouts</span><span class="zh">自訂版型</span></h3>
+        <p><span class="en">Per-note layouts with your own HTML and CSS — make a note look exactly how you want.</span><span class="zh">每份筆記可指定版型，用你自己的 HTML 與 CSS 決定外觀。</span></p></div>
+      <div class="card"><h3><span class="en">Obsidian-style links</span><span class="zh">Obsidian 風格連結</span></h3>
+        <p><span class="en"><code>[[wiki links]]</code> and <code>![[embeds]]</code>, with rename-aware link updates.</span><span class="zh"><code>[[雙向連結]]</code> 與 <code>![[嵌入]]</code>，改名時連結自動跟著更新。</span></p></div>
+      <div class="card"><h3><span class="en">Fast search</span><span class="zh">快速搜尋</span></h3>
+        <p><span class="en">Find files by name and full text across the whole vault (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>).</span><span class="zh">跨整個 vault 搜尋檔名與內文（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>）。</span></p></div>
+      <div class="card"><h3><span class="en">Dark mode</span><span class="zh">深色模式</span></h3>
+        <p><span class="en">Follows your system theme, light or dark.</span><span class="zh">跟隨系統的淺色／深色佈景主題。</span></p></div>
+      <div class="card"><h3><span class="en">Your files stay local</span><span class="zh">檔案留在本機</span></h3>
+        <p><span class="en">No account, no cloud, no analytics. Velt reads and writes only the folder you open. Deleting goes to the Recycle Bin.</span><span class="zh">沒有帳號、沒有雲端、沒有分析。Velt 只讀寫你開啟的資料夾，刪除會進資源回收桶。</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screenshots" class="shots">
+  <div class="wrap">
+    <h2><span class="en">Screenshots</span><span class="zh">畫面截圖</span></h2>
+    <div class="grid">
+      <figure>
+        <!-- TODO(screenshot): replace this placeholder with shot-board.png (kanban board view), e.g. <img src="shot-board.png" alt="..."> -->
+        <div class="shot"><span class="en">Screenshot coming soon<br>(task board)</span><span class="zh">截圖即將補上<br>（任務看板）</span></div>
+        <figcaption><span class="en">Boards from frontmatter</span><span class="zh">由 frontmatter 產生的看板</span></figcaption>
+      </figure>
+      <figure>
+        <!-- TODO(screenshot): replace with shot-cards.png (cards / table view) -->
+        <div class="shot"><span class="en">Screenshot coming soon<br>(cards &amp; tables)</span><span class="zh">截圖即將補上<br>（卡片與表格）</span></div>
+        <figcaption><span class="en">Cards and tables</span><span class="zh">卡片與表格</span></figcaption>
+      </figure>
+      <figure>
+        <!-- TODO(screenshot): replace with shot-dark.png (editor split view, dark mode) -->
+        <div class="shot"><span class="en">Screenshot coming soon<br>(editor, dark mode)</span><span class="zh">截圖即將補上<br>（編輯器，深色模式）</span></div>
+        <figcaption><span class="en">Split editor, dark mode</span><span class="zh">分屏編輯器與深色模式</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="alt">
+  <div class="wrap">
+    <h2><span class="en">Install</span><span class="zh">安裝</span></h2>
+    <div class="two">
+      <div class="note">
+        <h3><span class="en">System requirements</span><span class="zh">系統需求</span></h3>
+        <ul>
+          <li><span class="en">Windows 10 or 11, 64-bit (x64)</span><span class="zh">Windows 10 或 11，64 位元（x64）</span></li>
+          <li><span class="en">Microsoft Edge WebView2 (installed automatically if missing)</span><span class="zh">Microsoft Edge WebView2（缺少時自動安裝）</span></li>
+          <li><span class="en">Per-user install, no administrator rights needed; about 3.3 MB to download</span><span class="zh">以使用者身分安裝，不需系統管理員權限；下載約 3.3 MB</span></li>
+          <li><span class="en">Updates itself: checks for a new version on start and asks before installing</span><span class="zh">內建自動更新：啟動時檢查新版，安裝前會先詢問</span></li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3><span class="en">Windows SmartScreen warning</span><span class="zh">Windows SmartScreen 警告</span></h3>
+        <p>
+          <span class="en">The installer is not code-signed yet, so Windows may show “Windows protected your PC”. Click <strong>More info</strong>, then <strong>Run anyway</strong>. You can compare the file's SHA-256 with <a href="https://github.com/zackjtl/velt-site/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a> first.</span>
+          <span class="zh">安裝程式目前尚未做程式碼簽章，Windows 可能顯示「Windows 已保護您的電腦」。請按<strong>其他資訊</strong>，再按<strong>仍要執行</strong>。你也可以先用 <a href="https://github.com/zackjtl/velt-site/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a> 核對檔案的 SHA-256。</span>
+        </p>
+      </div>
+    </div>
+    <p style="margin-top:22px">
+      <a class="btn ghost" href="https://github.com/zackjtl/velt-site/releases/latest/download/Velt-x64.msi"><span class="en">Prefer MSI? Download Velt-x64.msi</span><span class="zh">想用 MSI？下載 Velt-x64.msi</span></a>
+    </p>
+  </div>
+</section>
+
+<section id="changelog">
+  <div class="wrap">
+    <h2><span class="en">Changelog</span><span class="zh">更新紀錄</span></h2>
+    <div class="log">
+      <h3>v0.1.0 <span class="date">2026-12-21</span></h3>
+      <ul>
+        <li><span class="en">First public release: Markdown editing with split preview, boards / cards / tables / dashboards, custom layouts, wiki links and embeds, search, dark mode.</span><span class="zh">首次公開發佈：Markdown 分屏編輯、看板／卡片／表格／儀表板、自訂版型、雙向連結與嵌入、搜尋、深色模式。</span></li>
+        <li><span class="en">Per-user Windows installer, <code>.md</code> / <code>.markdown</code> file association, built-in update check.</span><span class="zh">以使用者身分安裝的 Windows 安裝程式、<code>.md</code> / <code>.markdown</code> 檔案關聯、內建更新檢查。</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jerry Lai</span>
+    <a href="privacy.html"><span class="en">Privacy policy</span><span class="zh">隱私權政策</span></a>
+    <a href="https://github.com/zackjtl/velt-site/releases"><span class="en">Releases</span><span class="zh">所有版本</span></a>
+    <span class="sp"><span class="en">No tracking, no cookies, no external requests on this page.</span><span class="zh">本頁沒有追蹤、沒有 cookie、沒有外部請求。</span></span>
+  </div>
+</footer>
+
 </body>
 </html>

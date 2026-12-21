@@ -1,8 +1,17 @@
 # velt-site
 
-Static website for Velt (a local Markdown knowledge base), served by GitHub Pages from `main` / root.
+Public website and download host for Velt (a local Markdown knowledge base). GitHub Pages serves `main` / root at
+https://zackjtl.github.io/velt-site/ ; installers are GitHub Releases of this repo (created by the private `MDView` repo's release workflow).
 
-- `index.html` — landing page
-- `privacy.html` — privacy policy (zh-TW + English), the URL submitted to the Microsoft Store
+- `index.html` — landing page (English / 繁體中文 toggle)
+- `privacy.html` — privacy policy, the URL submitted to the Microsoft Store (same toggle)
+- `style.css` — shared styles; the palette is a handful of CSS variables at the top (brush blue `#1e63d6`, light blue `#6fa8f5`)
+- `lang.js` — language toggle (browser language by default, choice kept in localStorage)
+- `icon.png` / `favicon.png` — the app icon, single swappable files (copy of `docs/icon/velt-icon-hero-512.png` / `velt-favicon-32.png` in MDView). Replace them to change the icon site-wide.
+- Screenshot slots on the landing page are placeholders marked `TODO(screenshot)`.
 
-Plain HTML, no build step, no external assets, no tracking.
+Download links use `https://github.com/zackjtl/velt-site/releases/latest/download/<stable name>`
+(`Velt-Setup-x64.exe`, `Velt-x64.msi`, `SHA256SUMS.txt`, `latest.json` for the in-app updater), so they always point at the newest release.
+When releasing, also update the version/size/changelog text in `index.html`.
+
+Plain HTML/CSS/JS, no build step, no external assets, no tracking.
