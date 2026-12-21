@@ -103,8 +103,10 @@ h2::after { /* hand-drawn-ish brush arc under headings */
 .card p { margin: 0; color: var(--muted); font-size: .96rem; }
 
 /* screenshots */
-.shots .shot { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px;
-  border: 2px dashed var(--brand-2); border-radius: 22px; color: var(--muted); background: color-mix(in srgb, var(--brand-2) 7%, transparent); font-size: .95rem; }
+.shot-grid { display: grid; gap: 22px; grid-template-columns: repeat(2, 1fr); }
+.shot-grid .hero { grid-column: 1 / -1; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+@media (max-width: 640px) { .shot-grid { grid-template-columns: 1fr; } }
 .shots figure { margin: 0; }
 .shots figcaption { margin-top: 8px; color: var(--muted); font-size: .9rem; text-align: center; }
 

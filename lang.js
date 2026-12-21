@@ -13,6 +13,8 @@
     de.lang = l;
     var t = document.querySelector("title");
     if (t) t.textContent = t.getAttribute(l === "en" ? "data-en" : "data-zh") || t.textContent;
+    var imgs = document.querySelectorAll("img[data-alt-en]");
+    for (var i = 0; i < imgs.length; i++) imgs[i].alt = imgs[i].getAttribute(l === "en" ? "data-alt-en" : "data-alt-zh");
     var b = document.getElementById("lang-btn");
     if (b) {
       b.textContent = l === "en" ? "繁體中文" : "English";
