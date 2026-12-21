@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velt 隱私權政策 / Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1f2328; --bg:#ffffff; --muted:#57606a; --line:#d0d7de; --accent:#1e63d6; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --bg:#16181d; --muted:#9da7b3; --line:#30363d; --accent:#6fa8f5; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.7 system-ui,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:780px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:1.8rem; margin:0 0 .4em; }
+  h2 { font-size:1.4rem; margin:2em 0 .6em; padding-top:.6em; border-top:1px solid var(--line); }
+  h3 { font-size:1.1rem; margin:1.6em 0 .4em; }
+  a { color:var(--accent); }
+  table { border-collapse:collapse; width:100%; margin:1em 0; font-size:.95rem; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:rgba(127,127,127,.12); }
+  code { background:rgba(127,127,127,.15); padding:.1em .35em; border-radius:4px; font-size:.9em; }
+  .meta { color:var(--muted); }
+  .meta li { list-style:none; }
+  ul.meta { padding-left:0; }
+  .lang-nav { margin:.5em 0 1.5em; }
+</style>
+</head>
+<body>
+<main>
+<h1>Velt 隱私權政策 / Privacy Policy</h1>
+
+<ul class="meta">
+  <li>發行者 / Publisher：Jerry Lai</li>
+  <li>聯絡信箱 / Contact：<a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a></li>
+  <li>生效日期 / Effective date：2026-12-21</li>
+</ul>
+<p class="lang-nav"><a href="#zh">繁體中文</a> ｜ <a href="#en">English</a></p>
+
+<h2 id="zh" lang="zh-TW">繁體中文</h2>
+
+<h3>一句話摘要</h3>
+<p>Velt 是完全在您電腦上運作的本地 Markdown 知識庫（檔案檢視／編輯器）。<strong>我們不收集、不傳送、不販售您的任何個人資料或文件內容；沒有帳號、沒有廣告、沒有分析或遙測。</strong></p>
+
+<h3>1. 我們處理哪些資料（全部只在您的裝置上）</h3>
+<table>
+<thead><tr><th>資料</th><th>用途</th><th>儲存位置</th></tr></thead>
+<tbody>
+<tr><td>您選擇的「vault」資料夾內的 Markdown 檔案、圖片與附件</td><td>顯示檔案樹、渲染、查詢視圖、編輯與儲存</td><td>您自己的檔案系統；Velt 只在您操作時讀寫</td></tr>
+<tr><td>最後開啟的 vault 資料夾路徑</td><td>下次啟動時自動重開</td><td>應用程式內建 WebView 的本機儲存（localStorage），僅存於本機</td></tr>
+<tr><td>vault 內 <code>.mdview/</code> 資料夾的自訂版型／CSS（若您自行建立）</td><td>套用您的自訂外觀</td><td>您 vault 內的檔案</td></tr>
+</tbody>
+</table>
+<p>Velt 對檔案的寫入僅限於您明確的操作：儲存已開啟的筆記、新增筆記、改名／移動（並依此更新連結）、看板拖曳寫回 frontmatter。刪除是移到系統資源回收桶。</p>
+
+<h3>2. 我們不做的事</h3>
+<ul>
+<li>不收集個人資料，不建立帳號，不要求登入。</li>
+<li>不內建分析、崩潰回報、廣告或追蹤功能。</li>
+<li>不上傳您的檔案或文件內容到任何伺服器。</li>
+<li>不與第三方分享資料（因為我們根本沒有取得資料）。</li>
+</ul>
+
+<h3>3. 網路連線</h3>
+<p>Velt 本身不主動連線到發行者或任何第三方伺服器。以下情況會涉及網路，皆由您的文件內容或操作觸發：</p>
+<ul>
+<li><strong>外部圖片</strong>：若您的 Markdown 內含 <code>https://</code> 圖片網址，顯示該文件時，內建的 WebView 會向該圖片所在的伺服器請求圖片，該伺服器可能因此看到您的 IP 位址與一般瀏覽器請求資訊。</li>
+<li><strong>外部連結</strong>：點擊文件中的 <code>http(s)</code> 連結時，會交由系統預設瀏覽器開啟；之後的資料處理由該網站與瀏覽器決定。</li>
+<li><strong>WebView2 執行階段</strong>：Velt 使用 Microsoft Edge WebView2 顯示內容。WebView2 本身的資料處理（例如其快取、Microsoft 提供的更新機制）受 <a href="https://privacy.microsoft.com/privacystatement">Microsoft 隱私權聲明</a> 規範，不由 Velt 控制。</li>
+<li><strong>Microsoft Store</strong>：下載與更新由 Microsoft Store 處理，受 Microsoft 的條款與隱私權聲明規範。</li>
+</ul>
+
+<h3>4. 資料保存與刪除</h3>
+<p>您的文件始終在您的檔案系統中，由您完全掌控。要清除 Velt 記住的 vault 路徑，解除安裝應用程式即可（會一併移除其本機 WebView 資料）。我們沒有伺服器端資料可供刪除。</p>
+
+<h3>5. 兒童</h3>
+<p>Velt 不蒐集任何人的資料，包含 13 歲以下兒童。</p>
+
+<h3>6. 政策變更</h3>
+<p>若未來版本改變資料處理方式，我們會更新本政策並修改生效日期，且在商店頁面揭露。</p>
+
+<h3>7. 聯絡我們</h3>
+<p>隱私相關問題請寄 <a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a>（Jerry Lai）。</p>
+
+<h2 id="en" lang="en">English</h2>
+
+<h3>Summary</h3>
+<p>Velt is a local Markdown knowledge base (file viewer/editor) that runs entirely on your computer. <strong>We do not collect, transmit or sell your personal data or document contents. There are no accounts, no ads, and no analytics or telemetry.</strong></p>
+
+<h3>1. Data handled (on your device only)</h3>
+<table>
+<thead><tr><th>Data</th><th>Purpose</th><th>Where it lives</th></tr></thead>
+<tbody>
+<tr><td>Markdown files, images and attachments in the "vault" folder you choose</td><td>Show the file tree, render, query views, edit and save</td><td>Your own file system; Velt reads/writes only when you act</td></tr>
+<tr><td>Path of the last opened vault folder</td><td>Reopen it on next launch</td><td>Local storage of the embedded WebView (localStorage), on your device only</td></tr>
+<tr><td>Custom layouts/CSS in the vault's <code>.mdview/</code> folder (if you create them)</td><td>Apply your custom appearance</td><td>Files in your vault</td></tr>
+</tbody>
+</table>
+<p>Velt writes files only for actions you take explicitly: saving an open note, creating a note, rename/move (and the resulting link rewrites), and writing a board card's frontmatter value after a drag. Deleting moves items to the system Recycle Bin.</p>
+
+<h3>2. What we do not do</h3>
+<ul>
+<li>No personal data collection, no accounts or sign-in.</li>
+<li>No analytics, crash reporting, advertising or tracking.</li>
+<li>No upload of your files or document contents to any server.</li>
+<li>No sharing of data with third parties (we never receive it).</li>
+</ul>
+
+<h3>3. Network access</h3>
+<p>Velt itself does not contact the publisher or any third-party server on its own. Network activity can occur only because of your content or actions:</p>
+<ul>
+<li><strong>Remote images</strong>: if a Markdown file contains an <code>https://</code> image URL, the embedded WebView requests it from that host when the document is shown; that host may see your IP address and ordinary request metadata.</li>
+<li><strong>External links</strong>: clicking an <code>http(s)</code> link opens it in your default browser; what happens next is governed by that site and browser.</li>
+<li><strong>WebView2 runtime</strong>: Velt renders with Microsoft Edge WebView2. Its own data handling (cache, Microsoft-provided updates) is governed by the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a> and is outside Velt's control.</li>
+<li><strong>Microsoft Store</strong>: downloads and updates are handled by the Microsoft Store under Microsoft's terms and privacy statement.</li>
+</ul>
+
+<h3>4. Retention and deletion</h3>
+<p>Your documents stay in your file system under your control. Uninstalling Velt removes the remembered vault path (stored in the app's local WebView data). We hold no server-side data to delete.</p>
+
+<h3>5. Children</h3>
+<p>Velt collects no data from anyone, including children under 13.</p>
+
+<h3>6. Changes</h3>
+<p>If a future version changes how data is handled, we will update this policy and its effective date and disclose it on the Store listing.</p>
+
+<h3>7. Contact</h3>
+<p>Privacy questions: <a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a> (Jerry Lai).</p>
+</main>
+</body>
+</html>
