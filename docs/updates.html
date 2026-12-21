@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Updates and privacy — Velt Docs" data-zh="更新與隱私 — Velt 使用說明">Updates and privacy — Velt Docs</title>
+<meta name="description" content="How Velt checks for and installs updates, and what it does and does not send.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://zackjtl.github.io/velt-site/docs/updates.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="docs.css?v=1">
+<script src="../lang.js?v=3"></script>
+<script src="docs.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="30" height="30">Velt</a>
+    <nav class="main">
+      <a class="hide-sm" href="../index.html#features"><span class="en">Features</span><span class="zh">功能</span></a>
+      <a class="hide-sm" href="./" aria-current="page"><span class="en">Docs</span><span class="zh">使用說明</span></a>
+      <a href="../index.html#download"><span class="en">Download</span><span class="zh">下載</span></a>
+      <button id="lang-btn" class="lang-btn" type="button">繁體中文</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs wrap">
+  <button class="docs-menu-btn" id="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav"><span class="en">☰ Docs menu</span><span class="zh">☰ 說明目錄</span></button>
+  <aside class="docs-side"><nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul><li><a href="./"><span class="en">Overview</span><span class="zh">總覽</span></a></li><li><a href="getting-started.html"><span class="en">Getting started</span><span class="zh">快速上手</span></a></li><li><a href="writing-notes.html"><span class="en">Writing notes</span><span class="zh">撰寫筆記</span></a></li><li><a href="links-embeds.html"><span class="en">Links and embeds</span><span class="zh">連結與嵌入</span></a></li><li><a href="obsidian-syntax.html"><span class="en">Obsidian syntax</span><span class="zh">Obsidian 語法</span></a></li><li><a href="query-views.html"><span class="en">Query views</span><span class="zh">查詢視圖</span></a></li><li><a href="layouts.html"><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></a></li><li><a href="search-and-more.html"><span class="en">Search, file watching, dark mode, printing</span><span class="zh">搜尋、檔案監看、深色模式、列印</span></a></li><li><a href="updates.html" class="active" aria-current="page"><span class="en">Updates and privacy</span><span class="zh">更新與隱私</span></a></li><li><a href="shortcuts.html"><span class="en">Keyboard shortcuts</span><span class="zh">鍵盤快速鍵</span></a></li><li><a href="faq.html"><span class="en">FAQ and troubleshooting</span><span class="zh">常見問題與疑難排解</span></a></li></ul></nav></aside>
+  <main class="docs-main" id="top">
+    <h1><span class="en">Updates and privacy</span><span class="zh">更新與隱私</span></h1>
+    <p class="lead"><span class="en">How Velt checks for and installs updates, and what it does and does not send.</span><span class="zh">Velt 如何檢查與安裝更新，以及它會送出與不會送出什麼。</span></p>
+<h2 id="how-updates"><a class="anchor" href="#how-updates" aria-hidden="true">#</a><span class="en">How updates work</span><span class="zh">更新如何運作</span></h2>
+<ul class="en"><li>A few seconds after Velt starts, it checks whether a newer version exists. You can also click <strong>Check for updates (檢查更新)</strong> in the toolbar at any time.</li><li>If there is a new version, a bar appears: <strong>Update and restart (更新並重新啟動)</strong> or <strong>Later (稍後)</strong>. Nothing is installed without your click.</li><li>If the open note has unsaved changes, Velt asks whether to save them first.</li><li>If you are offline or the update server cannot be reached, the check fails quietly. Manually clicking the button then says you are up to date (or temporarily cannot connect).</li><li>Update packages are cryptographically signed; Velt verifies the signature before installing.</li></ul>
+<ul class="zh"><li>Velt 啟動幾秒後會檢查是否有新版本；你也可以隨時按工具列的<strong>檢查更新</strong>。</li><li>有新版本時會出現提示列：<strong>更新並重新啟動</strong>或<strong>稍後</strong>。沒有你的點擊，不會安裝任何東西。</li><li>若目前筆記有未儲存的變更，Velt 會先問你要不要儲存。</li><li>離線或連不到更新伺服器時，檢查會靜默失敗；手動按按鈕時則會顯示目前已是最新版（或暫時無法連線）。</li><li>更新套件有加密簽章，Velt 安裝前會先驗證簽章。</li></ul>
+<h2 id="privacy"><a class="anchor" href="#privacy" aria-hidden="true">#</a><span class="en">Privacy</span><span class="zh">隱私</span></h2>
+<ul class="en"><li>The update check is a plain read-only request to GitHub for a small file describing the latest version. It sends no personal data, no document content and no identifier.</li><li>Velt has no account, no analytics and no telemetry. Your notes are read and written only inside the folder you open.</li><li>The only other network use is loading remote <code>https:</code> images that your own notes reference, and opening web links you click in your default browser.</li></ul>
+<ul class="zh"><li>更新檢查只是向 GitHub 做一次唯讀請求，取得描述最新版本的小檔案；不送任何個人資料、文件內容或識別碼。</li><li>Velt 沒有帳號、沒有分析、沒有遙測。你的筆記只會在你開啟的資料夾內被讀寫。</li><li>其他的網路使用只有：載入你自己的筆記所引用的遠端 <code>https:</code> 圖片，以及用預設瀏覽器開啟你點擊的網頁連結。</li></ul>
+<p class="en">The full statement is in the <a href="../privacy.html">Privacy Policy</a>.</p>
+<p class="zh">完整說明請見<a href="../privacy.html">隱私權政策</a>。</p>
+
+<nav class="pager"><a class="prev" href="search-and-more.html"><small><span class="en">Previous</span><span class="zh">上一頁</span></small><span class="en">Search, file watching, dark mode, printing</span><span class="zh">搜尋、檔案監看、深色模式、列印</span></a><a class="next" href="shortcuts.html"><small><span class="en">Next</span><span class="zh">下一頁</span></small><span class="en">Keyboard shortcuts</span><span class="zh">鍵盤快速鍵</span></a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jerry Lai</span>
+    <a href="../index.html"><span class="en">Home</span><span class="zh">首頁</span></a>
+    <a href="../privacy.html"><span class="en">Privacy policy</span><span class="zh">隱私權政策</span></a>
+    <a href="https://github.com/zackjtl/velt-site/releases"><span class="en">Releases</span><span class="zh">所有版本</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

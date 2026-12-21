@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Search, file watching, dark mode, printing — Velt Docs" data-zh="搜尋、檔案監看、深色模式、列印 — Velt 使用說明">Search, file watching, dark mode, printing — Velt Docs</title>
+<meta name="description" content="Vault-wide search, live file watching, automatic dark mode and print styles in Velt.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://zackjtl.github.io/velt-site/docs/search-and-more.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="docs.css?v=1">
+<script src="../lang.js?v=3"></script>
+<script src="docs.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="30" height="30">Velt</a>
+    <nav class="main">
+      <a class="hide-sm" href="../index.html#features"><span class="en">Features</span><span class="zh">功能</span></a>
+      <a class="hide-sm" href="./" aria-current="page"><span class="en">Docs</span><span class="zh">使用說明</span></a>
+      <a href="../index.html#download"><span class="en">Download</span><span class="zh">下載</span></a>
+      <button id="lang-btn" class="lang-btn" type="button">繁體中文</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs wrap">
+  <button class="docs-menu-btn" id="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav"><span class="en">☰ Docs menu</span><span class="zh">☰ 說明目錄</span></button>
+  <aside class="docs-side"><nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul><li><a href="./"><span class="en">Overview</span><span class="zh">總覽</span></a></li><li><a href="getting-started.html"><span class="en">Getting started</span><span class="zh">快速上手</span></a></li><li><a href="writing-notes.html"><span class="en">Writing notes</span><span class="zh">撰寫筆記</span></a></li><li><a href="links-embeds.html"><span class="en">Links and embeds</span><span class="zh">連結與嵌入</span></a></li><li><a href="obsidian-syntax.html"><span class="en">Obsidian syntax</span><span class="zh">Obsidian 語法</span></a></li><li><a href="query-views.html"><span class="en">Query views</span><span class="zh">查詢視圖</span></a></li><li><a href="layouts.html"><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></a></li><li><a href="search-and-more.html" class="active" aria-current="page"><span class="en">Search, file watching, dark mode, printing</span><span class="zh">搜尋、檔案監看、深色模式、列印</span></a></li><li><a href="updates.html"><span class="en">Updates and privacy</span><span class="zh">更新與隱私</span></a></li><li><a href="shortcuts.html"><span class="en">Keyboard shortcuts</span><span class="zh">鍵盤快速鍵</span></a></li><li><a href="faq.html"><span class="en">FAQ and troubleshooting</span><span class="zh">常見問題與疑難排解</span></a></li></ul></nav></aside>
+  <main class="docs-main" id="top">
+    <h1><span class="en">Search, file watching, dark mode, printing</span><span class="zh">搜尋、檔案監看、深色模式、列印</span></h1>
+    <p class="lead"><span class="en">Vault-wide search, live file watching, automatic dark mode and print styles in Velt.</span><span class="zh">Velt 的全庫搜尋、檔案即時監看、自動深色模式與列印樣式。</span></p>
+<h2 id="search"><a class="anchor" href="#search" aria-hidden="true">#</a><span class="en">Search</span><span class="zh">搜尋</span></h2>
+<ul class="en"><li>Click the search box at the top of the sidebar, or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>. <kbd>Esc</kbd> clears it.</li><li>It looks at file names <em>and</em> note text, ignoring upper/lower case, as a plain text match (no regular expressions).</li><li>Only <code>.md</code> files are searched. Hidden folders (<code>.</code> / <code>~</code> names) are skipped, symbolic links are not followed, and files larger than 5 MB are skipped.</li><li>Files whose <em>name</em> matches are listed first. At most 100 files are shown, each with up to 3 matching lines. Click a result to open the note.</li></ul>
+<ul class="zh"><li>點側邊欄上方的搜尋框，或按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>；<kbd>Esc</kbd> 清除搜尋。</li><li>同時比對檔名<em>與</em>筆記內文，不分大小寫，是單純的文字比對（不支援正規表示式）。</li><li>只搜尋 <code>.md</code> 檔。隱藏資料夾（<code>.</code>／<code>~</code> 開頭）會略過、不跟隨符號連結，大於 5 MB 的檔案也略過。</li><li><em>檔名</em>命中的排前面。最多顯示 100 個檔案，每個檔案最多 3 行命中片段。點結果即可開啟該筆記。</li></ul>
+<figure class="docshot"><a href="../img/shot-dark.webp" target="_blank" rel="noopener"><img src="../img/shot-dark.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Dark theme with vault-wide search results in the sidebar next to an open note" data-alt-en="Dark theme with vault-wide search results in the sidebar next to an open note" data-alt-zh="深色主題，側邊欄列出全庫搜尋結果，右側為開啟的筆記"></a><figcaption><span class="en">Search results in the sidebar, shown in the dark theme.</span><span class="zh">深色主題下，側邊欄的搜尋結果。</span></figcaption></figure>
+<h2 id="watching"><a class="anchor" href="#watching" aria-hidden="true">#</a><span class="en">Live file watching</span><span class="zh">檔案即時監看</span></h2>
+<p class="en">Velt watches the open vault. When files are added, changed or deleted by another program (a sync client, git, another editor, an AI assistant), the file tree, the query index and the open note refresh by themselves after about half a second. Hidden folders are ignored. If you have unsaved edits in the note that changed, nothing is overwritten; you get the choice described in <a href="writing-notes.html#saving">Saving</a>.</p>
+<p class="zh">Velt 會監看目前開啟的 vault。當檔案被別的程式（同步軟體、git、其他編輯器、AI 助手）新增、修改或刪除時，檔案樹、查詢索引與目前開啟的筆記會在約半秒後自動更新。隱藏資料夾會被忽略。若發生變動的那份筆記你有未儲存的編輯，Velt 不會覆蓋，而是讓你選擇，見<a href="writing-notes.html#saving">儲存</a>。</p>
+<h2 id="dark"><a class="anchor" href="#dark" aria-hidden="true">#</a><span class="en">Dark mode</span><span class="zh">深色模式</span></h2>
+<p class="en">Velt follows the Windows app theme (light or dark) automatically. There is no separate switch inside the app: change it in Windows settings. The editor, code colours, callouts, tags and views all adapt.</p>
+<p class="zh">Velt 會自動跟隨 Windows 的淺色／深色佈景主題。app 內沒有獨立的切換開關，請在 Windows 設定中更換。編輯器、程式碼配色、callout、標籤與視圖都會一併切換。</p>
+<h2 id="printing"><a class="anchor" href="#printing" aria-hidden="true">#</a><span class="en">Printing</span><span class="zh">列印</span></h2>
+<p class="en">Velt includes a print style sheet: when a note is printed, only the note itself is output on a white background in black text, without the sidebar, toolbar or editor. Links are underlined, code wraps instead of running off the page, and headings, cards and table rows avoid being split across pages.</p>
+<p class="zh">Velt 內建列印樣式：列印筆記時只會輸出筆記本身，以白底黑字呈現，不含側邊欄、工具列與編輯器。連結會加底線、程式碼會自動換行而不是超出頁面，標題、卡片與表格列也會避免被分頁切斷。</p>
+<div class="callout callout-note"><div class="callout-title"><span class="en">Note</span><span class="zh">備註</span></div><div class="en">The toolbar has no Print button. Printing relies on the print command of the built-in web view (usually <kbd>Ctrl</kbd>+<kbd>P</kbd>) while a note is shown in Read mode; whether it is available can depend on your Windows / WebView2 setup.</div><div class="zh">工具列上沒有列印按鈕。列印要靠內建網頁檢視元件的列印指令（通常是 <kbd>Ctrl</kbd>+<kbd>P</kbd>），請在筆記以閱讀模式顯示時使用；是否可用可能取決於你的 Windows／WebView2 環境。</div></div>
+
+<nav class="pager"><a class="prev" href="layouts.html"><small><span class="en">Previous</span><span class="zh">上一頁</span></small><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></a><a class="next" href="updates.html"><small><span class="en">Next</span><span class="zh">下一頁</span></small><span class="en">Updates and privacy</span><span class="zh">更新與隱私</span></a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jerry Lai</span>
+    <a href="../index.html"><span class="en">Home</span><span class="zh">首頁</span></a>
+    <a href="../privacy.html"><span class="en">Privacy policy</span><span class="zh">隱私權政策</span></a>
+    <a href="https://github.com/zackjtl/velt-site/releases"><span class="en">Releases</span><span class="zh">所有版本</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

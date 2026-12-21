@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="FAQ and troubleshooting — Velt Docs" data-zh="常見問題與疑難排解 — Velt 使用說明">FAQ and troubleshooting — Velt Docs</title>
+<meta name="description" content="Answers for moving from Obsidian, common errors and limits in Velt.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://zackjtl.github.io/velt-site/docs/faq.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="docs.css?v=1">
+<script src="../lang.js?v=3"></script>
+<script src="docs.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="30" height="30">Velt</a>
+    <nav class="main">
+      <a class="hide-sm" href="../index.html#features"><span class="en">Features</span><span class="zh">功能</span></a>
+      <a class="hide-sm" href="./" aria-current="page"><span class="en">Docs</span><span class="zh">使用說明</span></a>
+      <a href="../index.html#download"><span class="en">Download</span><span class="zh">下載</span></a>
+      <button id="lang-btn" class="lang-btn" type="button">繁體中文</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs wrap">
+  <button class="docs-menu-btn" id="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav"><span class="en">☰ Docs menu</span><span class="zh">☰ 說明目錄</span></button>
+  <aside class="docs-side"><nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul><li><a href="./"><span class="en">Overview</span><span class="zh">總覽</span></a></li><li><a href="getting-started.html"><span class="en">Getting started</span><span class="zh">快速上手</span></a></li><li><a href="writing-notes.html"><span class="en">Writing notes</span><span class="zh">撰寫筆記</span></a></li><li><a href="links-embeds.html"><span class="en">Links and embeds</span><span class="zh">連結與嵌入</span></a></li><li><a href="obsidian-syntax.html"><span class="en">Obsidian syntax</span><span class="zh">Obsidian 語法</span></a></li><li><a href="query-views.html"><span class="en">Query views</span><span class="zh">查詢視圖</span></a></li><li><a href="layouts.html"><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></a></li><li><a href="search-and-more.html"><span class="en">Search, file watching, dark mode, printing</span><span class="zh">搜尋、檔案監看、深色模式、列印</span></a></li><li><a href="updates.html"><span class="en">Updates and privacy</span><span class="zh">更新與隱私</span></a></li><li><a href="shortcuts.html"><span class="en">Keyboard shortcuts</span><span class="zh">鍵盤快速鍵</span></a></li><li><a href="faq.html" class="active" aria-current="page"><span class="en">FAQ and troubleshooting</span><span class="zh">常見問題與疑難排解</span></a></li></ul></nav></aside>
+  <main class="docs-main" id="top">
+    <h1><span class="en">FAQ and troubleshooting</span><span class="zh">常見問題與疑難排解</span></h1>
+    <p class="lead"><span class="en">Answers for moving from Obsidian, common errors and limits in Velt.</span><span class="zh">從 Obsidian 搬家、常見錯誤與限制的解答。</span></p>
+<h2 id="obsidian"><a class="anchor" href="#obsidian" aria-hidden="true">#</a><span class="en">Moving from Obsidian</span><span class="zh">從 Obsidian 搬家</span></h2>
+<p class="en">Open your Obsidian vault folder in Velt as it is: notes stay where they are and are not converted. Velt hides <code>.obsidian</code> and other dot-folders and never changes them.</p>
+<p class="zh">直接在 Velt 開啟你的 Obsidian vault 資料夾即可：筆記留在原處、不會被轉換。Velt 會隱藏 <code>.obsidian</code> 與其他點開頭的資料夾，也不會修改它們。</p>
+<div class="tablewrap en"><table><tr><th>Works the same</th><th>Different or not available</th></tr><tr><td><code>[[links]]</code>, aliases, <code>[[note#heading]]</code>, <code>![[embeds]]</code> of images, notes and sections</td><td>Plugin features, Dataview queries, Bases, Canvas files, block references (<code>^id</code>), graph view, backlinks panel: not supported</td></tr><tr><td>Callouts (including foldable), <code>==highlight==</code>, <code>%%comments%%</code>, <code>#tags</code></td><td><code>#tags</code> are styled only; no tag pane or tag search</td></tr><tr><td>Frontmatter, tables, task lists, code blocks</td><td>Task checkboxes are display-only</td></tr><tr><td>Dark mode follows the system</td><td>No theme or CSS-snippet support: use <a href="layouts.html">layouts</a> instead</td></tr><tr><td>Boards, cards and tables from frontmatter (similar in spirit to Bases / Dataview, with its own simpler <code>query:</code> syntax)</td><td>Query syntax is Velt’s own; existing Dataview/Bases blocks are not read</td></tr></table></div>
+<div class="tablewrap zh"><table><tr><th>照常運作</th><th>不同或沒有</th></tr><tr><td><code>[[連結]]</code>、別名、<code>[[筆記#標題]]</code>、圖片／筆記／章節的 <code>![[嵌入]]</code></td><td>外掛功能、Dataview 查詢、Bases、Canvas 檔、區塊參照（<code>^id</code>）、關係圖、反向連結面板：不支援</td></tr><tr><td>Callout（含可摺疊）、<code>==標示==</code>、<code>%%註解%%</code>、<code>#標籤</code></td><td><code>#標籤</code> 只有樣式，沒有標籤面板或標籤搜尋</td></tr><tr><td>Frontmatter、表格、任務清單、程式碼區塊</td><td>任務核取方塊只用來顯示</td></tr><tr><td>深色模式跟隨系統</td><td>不支援佈景主題或 CSS snippets，請改用<a href="layouts.html">版型</a></td></tr><tr><td>由 frontmatter 產生看板、卡片牆與表格（精神上類似 Bases／Dataview，但語法是 Velt 自己較簡單的 <code>query:</code>）</td><td>查詢語法是 Velt 自己的；既有的 Dataview／Bases 區塊不會被讀取</td></tr></table></div>
+<h2 id="faq-qa"><a class="anchor" href="#faq-qa" aria-hidden="true">#</a><span class="en">Questions</span><span class="zh">常見問題</span></h2>
+<div class="qa"><h3><span class="en">Does Velt change my files or upload them anywhere?</span><span class="zh">Velt 會修改我的檔案或上傳到哪裡嗎？</span></h3><p class="en">It writes only when you save, rename/move, create, delete (to the Recycle Bin), or drag a board card (which edits one frontmatter line). Nothing is uploaded; see <a href="updates.html">Updates and privacy</a>.</p>
+<p class="zh">只有在你儲存、改名／移動、新增、刪除（進資源回收桶）或拖曳看板卡片（會改一行 frontmatter）時才會寫入。不會上傳任何東西，見<a href="updates.html">更新與隱私</a>。</p>
+</div>
+<div class="qa"><h3><span class="en">Why is the interface in Chinese?</span><span class="zh">為什麼介面是中文？</span></h3><p class="en">The app interface is currently Traditional Chinese only. Your notes can be in any language. This documentation lists the on-screen label for each control.</p>
+<p class="zh">app 介面目前只有繁體中文；筆記可以使用任何語言。本文件會標出各控制項畫面上的實際文字。</p>
+</div>
+<div class="qa"><h3><span class="en">My view shows “0 results”.</span><span class="zh">我的視圖顯示「0 筆結果」。</span></h3><p class="en">Check <code>from</code> (a folder name matches that folder and its sub-folders only; a note at the vault root is not “inside” a folder), the spelling and case of field names and values in <code>where</code>, and that range conditions are quoted. The view never includes itself.</p>
+<p class="zh">檢查 <code>from</code>（資料夾名稱只會比對該資料夾及其子資料夾，放在 vault 根目錄的筆記不算在資料夾「裡面」）、<code>where</code> 裡欄位名與值的拼字與大小寫，以及範圍條件是否有加引號。視圖永遠不包含它自己。</p>
+</div>
+<div class="qa"><h3><span class="en">I see a “Render error” panel.</span><span class="zh">出現「渲染錯誤」面板。</span></h3><p class="en">The message names the problem: an unknown <code>layout</code> or <code>view</code>, a missing <code>query</code>, a board without <code>group_by</code>, an invalid <code>limit</code>, or a bad range condition. Fix the frontmatter and reopen the note.</p>
+<p class="zh">訊息會指出原因：不認得的 <code>layout</code> 或 <code>view</code>、缺少 <code>query</code>、看板沒有 <code>group_by</code>、<code>limit</code> 不合法或範圍條件有誤。修正 frontmatter 後重新開啟筆記即可。</p>
+</div>
+<div class="qa"><h3><span class="en">A warning says the frontmatter is broken.</span><span class="zh">警告說 frontmatter 壞了。</span></h3><p class="en">The YAML between the <code>---</code> lines could not be parsed (often a missing quote after a colon, or bad indentation). Velt shows the file as plain text until you fix it. Quote values that contain <code>: </code> or start with a special character.</p>
+<p class="zh"><code>---</code> 之間的 YAML 解析失敗（常見原因是冒號後的值缺少引號或縮排錯誤）。修好之前 Velt 會把檔案當一般文字顯示。含有 <code>: </code> 或以特殊字元開頭的值請加引號。</p>
+</div>
+<div class="qa"><h3><span class="en">Dragging a board card says it refuses.</span><span class="zh">拖曳看板卡片時說拒絕寫回。</span></h3><p class="en">The <code>group_by</code> field in that note is a multi-line value, or its frontmatter has no closing <code>---</code>. Edit the note by hand.</p>
+<p class="zh">該筆記的 <code>group_by</code> 欄位是多行值，或它的 frontmatter 沒有結尾的 <code>---</code>。請手動編輯該筆記。</p>
+</div>
+<div class="qa"><h3><span class="en">My image does not show.</span><span class="zh">圖片沒有顯示。</span></h3><p class="en">For <code>![[pic.png]]</code> make sure a file with that name exists somewhere in the vault; a red error box means it was not found. For <code>![](path)</code> the path is relative to the note’s folder.</p>
+<p class="zh"><code>![[pic.png]]</code> 請確認 vault 內某處有同名檔案；紅色錯誤框代表找不到。<code>![](路徑)</code> 的路徑則以筆記所在資料夾為基準。</p>
+</div>
+<div class="qa"><h3><span class="en">Edits made outside Velt do not appear.</span><span class="zh">在 Velt 外做的修改沒有出現。</span></h3><p class="en">Velt watches the vault and refreshes within about half a second. If something still looks stale (for example on a network drive that does not report changes), click ⟳ in the sidebar.</p>
+<p class="zh">Velt 會監看 vault，約半秒內自動更新。如果畫面仍是舊的（例如網路磁碟不回報變動），按側邊欄的 ⟳。</p>
+</div>
+<div class="qa"><h3><span class="en">Does it work on macOS or Linux?</span><span class="zh">支援 macOS 或 Linux 嗎？</span></h3><p class="en">The downloadable build is for Windows 10 / 11 (x64). The macOS “open file” hook exists in the code but has not been tested.</p>
+<p class="zh">目前提供下載的是 Windows 10／11（x64）版本。程式碼中有 macOS「開啟檔案」的支援，但尚未實測。</p>
+</div>
+<div class="qa"><h3><span class="en">Is there a size limit?</span><span class="zh">有檔案大小上限嗎？</span></h3><p class="en">Search skips files over 5 MB. Very large vaults are fully rescanned when something changes, so performance on huge vaults has room to improve.</p>
+<p class="zh">搜尋會略過大於 5 MB 的檔案。非常大的 vault 在有變動時會整體重新掃描，所以大型 vault 的效能仍有改進空間。</p>
+</div>
+<h2 id="contact"><a class="anchor" href="#contact" aria-hidden="true">#</a><span class="en">Still stuck?</span><span class="zh">還是沒解決？</span></h2>
+<p class="en">Please write to <a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a> and describe what you did and what you saw.</p>
+<p class="zh">請來信 <a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a>，說明你做了什麼、看到什麼。</p>
+
+<nav class="pager"><a class="prev" href="shortcuts.html"><small><span class="en">Previous</span><span class="zh">上一頁</span></small><span class="en">Keyboard shortcuts</span><span class="zh">鍵盤快速鍵</span></a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jerry Lai</span>
+    <a href="../index.html"><span class="en">Home</span><span class="zh">首頁</span></a>
+    <a href="../privacy.html"><span class="en">Privacy policy</span><span class="zh">隱私權政策</span></a>
+    <a href="https://github.com/zackjtl/velt-site/releases"><span class="en">Releases</span><span class="zh">所有版本</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

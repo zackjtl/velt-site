@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Links and embeds — Velt Docs" data-zh="連結與嵌入 — Velt 使用說明">Links and embeds — Velt Docs</title>
+<meta name="description" content="Wiki links, aliases, heading links, embeds of images, notes and sections, broken links and rename-aware updates.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://zackjtl.github.io/velt-site/docs/links-embeds.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="docs.css?v=1">
+<script src="../lang.js?v=3"></script>
+<script src="docs.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="30" height="30">Velt</a>
+    <nav class="main">
+      <a class="hide-sm" href="../index.html#features"><span class="en">Features</span><span class="zh">功能</span></a>
+      <a class="hide-sm" href="./" aria-current="page"><span class="en">Docs</span><span class="zh">使用說明</span></a>
+      <a href="../index.html#download"><span class="en">Download</span><span class="zh">下載</span></a>
+      <button id="lang-btn" class="lang-btn" type="button">繁體中文</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs wrap">
+  <button class="docs-menu-btn" id="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav"><span class="en">☰ Docs menu</span><span class="zh">☰ 說明目錄</span></button>
+  <aside class="docs-side"><nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul><li><a href="./"><span class="en">Overview</span><span class="zh">總覽</span></a></li><li><a href="getting-started.html"><span class="en">Getting started</span><span class="zh">快速上手</span></a></li><li><a href="writing-notes.html"><span class="en">Writing notes</span><span class="zh">撰寫筆記</span></a></li><li><a href="links-embeds.html" class="active" aria-current="page"><span class="en">Links and embeds</span><span class="zh">連結與嵌入</span></a></li><li><a href="obsidian-syntax.html"><span class="en">Obsidian syntax</span><span class="zh">Obsidian 語法</span></a></li><li><a href="query-views.html"><span class="en">Query views</span><span class="zh">查詢視圖</span></a></li><li><a href="layouts.html"><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></a></li><li><a href="search-and-more.html"><span class="en">Search, file watching, dark mode, printing</span><span class="zh">搜尋、檔案監看、深色模式、列印</span></a></li><li><a href="updates.html"><span class="en">Updates and privacy</span><span class="zh">更新與隱私</span></a></li><li><a href="shortcuts.html"><span class="en">Keyboard shortcuts</span><span class="zh">鍵盤快速鍵</span></a></li><li><a href="faq.html"><span class="en">FAQ and troubleshooting</span><span class="zh">常見問題與疑難排解</span></a></li></ul></nav></aside>
+  <main class="docs-main" id="top">
+    <h1><span class="en">Links and embeds</span><span class="zh">連結與嵌入</span></h1>
+    <p class="lead"><span class="en">Wiki links, aliases, heading links, embeds of images, notes and sections, broken links and rename-aware updates.</span><span class="zh">Wiki 連結、別名、標題連結、圖片／筆記／章節嵌入、失效連結與改名自動更新。</span></p>
+<h2 id="wikilinks"><a class="anchor" href="#wikilinks" aria-hidden="true">#</a><span class="en">Wiki links</span><span class="zh">Wiki 連結（雙向連結）</span></h2>
+<pre class="code"><code>[[Meeting notes]]
+[[Projects/Atlas/Roadmap]]
+[[Projects/Atlas/Roadmap|the roadmap]]
+[[Roadmap#Milestones]]</code></pre>
+<ul class="en"><li><code>[[note]]</code> links to a note by name. You can leave off <code>.md</code>.</li><li><code>[[folder/note]]</code> uses a path relative to the vault root. Velt first tries the full path, then falls back to matching the file name anywhere in the vault. Matching ignores upper/lower case.</li><li><code>[[note|alias]]</code> shows <em>alias</em> as the link text.</li><li><code>[[note#Heading]]</code> opens the note and smoothly scrolls to that heading (matched by its text, ignoring case). If the heading cannot be found you get a warning.</li><li>Click a link to open the target. Use back (<kbd>Alt</kbd>+<kbd>←</kbd>) to return.</li></ul>
+<ul class="zh"><li><code>[[筆記]]</code> 依名稱連到筆記，<code>.md</code> 可省略。</li><li><code>[[資料夾/筆記]]</code> 使用相對於 vault 根目錄的路徑。Velt 先比對完整路徑，找不到再比對 vault 內任何位置的同名檔案；比對不分大小寫。</li><li><code>[[筆記|別名]]</code> 以<em>別名</em>當連結文字。</li><li><code>[[筆記#標題]]</code> 開啟筆記並平滑捲到該標題（以標題文字比對，不分大小寫）；找不到標題會顯示警告。</li><li>點連結即可開啟目標；用上一頁（<kbd>Alt</kbd>+<kbd>←</kbd>）回來。</li></ul>
+<h3 id="broken"><a class="anchor" href="#broken" aria-hidden="true">#</a><span class="en">Broken links</span><span class="zh">失效連結</span></h3>
+<p class="en">If the target does not exist, the link is shown in red with a dashed underline and a tooltip. Clicking it shows a warning “note not found” at the top of the page. Velt never creates the missing note for you.</p>
+<p class="zh">目標不存在時，連結會以紅色虛線底線顯示並附提示文字；點下去會在頁面上方顯示「找不到筆記」警告。Velt 不會自動幫你建立缺少的筆記。</p>
+<h2 id="embeds"><a class="anchor" href="#embeds" aria-hidden="true">#</a><span class="en">Embeds</span><span class="zh">嵌入</span></h2>
+<p class="en">Put <code>!</code> in front of a wiki link to show the target in place instead of linking to it.</p>
+<p class="zh">在 wiki 連結前加 <code>!</code>，就會把目標直接顯示在原處，而不是只放連結。</p>
+<h3 id="embed-images"><a class="anchor" href="#embed-images" aria-hidden="true">#</a><span class="en">Images</span><span class="zh">圖片</span></h3>
+<pre class="code"><code>![[diagram.png]]
+![[diagram.png|300]]
+![[diagram.png|300x200]]
+![[diagram.png|Architecture overview]]</code></pre>
+<ul class="en"><li>Attachments can live anywhere in the vault; they are found by file name (or by path).</li><li><code>|300</code> sets the width in pixels, <code>|300x200</code> sets width and height. Any other text after <code>|</code> becomes the image’s alt text.</li><li>On a line of its own the image is a figure; in the middle of a sentence it is an inline image.</li><li>Supported formats: png, jpg/jpeg, gif, svg, webp, bmp, avif, ico.</li></ul>
+<ul class="zh"><li>附件可以放在 vault 任何位置，以檔名（或路徑）找到。</li><li><code>|300</code> 指定寬度（像素），<code>|300x200</code> 指定寬與高；<code>|</code> 後面其他文字則當作圖片的替代文字（alt）。</li><li>獨立一行時圖片是一個圖框；放在句子中間則是行內圖。</li><li>支援格式：png、jpg/jpeg、gif、svg、webp、bmp、avif、ico。</li></ul>
+<h3 id="embed-notes"><a class="anchor" href="#embed-notes" aria-hidden="true">#</a><span class="en">Notes (transclusion)</span><span class="zh">筆記（整份嵌入）</span></h3>
+<pre class="code"><code>![[Project overview]]</code></pre>
+<p class="en">An embed on a line by itself pulls in the whole target note, with a title bar you can click to jump to the original. Embeds can nest, but cycles (A embeds B embeds A) and nesting deeper than 5 levels are stopped with a clear message that shows the chain. In the middle of a sentence a note embed turns into a plain link.</p>
+<p class="zh">獨立成行的嵌入會把整份目標筆記放進來，附一條可點擊跳到原文的標題列。嵌入可以巢狀，但循環（A 嵌 B、B 又嵌 A）與超過 5 層的巢狀會被阻斷，並顯示說明與嵌入鏈。放在句子中間的筆記嵌入會退化成一般連結。</p>
+<h3 id="embed-sections"><a class="anchor" href="#embed-sections" aria-hidden="true">#</a><span class="en">One section of a note</span><span class="zh">只嵌入某一章節</span></h3>
+<pre class="code"><code>![[Roadmap#Milestones]]</code></pre>
+<p class="en">Embeds only that heading and its content, up to the next heading of the same or higher level. The title bar reads “Roadmap › Milestones”. If the section does not exist you get a red error box saying so.</p>
+<p class="zh">只嵌入該標題與其內容，直到下一個同級或更高級的標題為止；標題列顯示「Roadmap › Milestones」。章節不存在時會出現紅色錯誤框說明。</p>
+<h3 id="embed-views"><a class="anchor" href="#embed-views" aria-hidden="true">#</a><span class="en">Embedding a query view</span><span class="zh">嵌入查詢視圖</span></h3>
+<p class="en">If the embedded note has <code>view:</code> in its frontmatter (a board, cards or table), the view itself is shown instead of the note text. That is how dashboards are built; see <a href="query-views.html#dashboards">Query views</a>.</p>
+<p class="zh">如果被嵌入的筆記 frontmatter 有 <code>view:</code>（看板、卡片牆或表格），顯示的會是視圖本身而不是筆記文字——儀表板就是這樣組成的，見<a href="query-views.html#dashboards">查詢視圖</a>。</p>
+<div class="callout callout-warn"><div class="callout-title"><span class="en">Heads-up</span><span class="zh">注意</span></div><div class="en">A target that cannot be found, cannot be read, or is not an image or Markdown file (for example a PDF) shows a red error box instead of silently disappearing.</div><div class="zh">找不到、讀不到、或不是圖片／Markdown 的目標（例如 PDF）會顯示紅色錯誤框，不會默默消失。</div></div>
+<h2 id="rename"><a class="anchor" href="#rename" aria-hidden="true">#</a><span class="en">Renaming updates links</span><span class="zh">改名會自動更新連結</span></h2>
+<p class="en">When you rename or move a note (right-click → Rename / move), Velt scans the whole vault and rewrites links and embeds that pointed to the old path, then reports “N notes’ links rewritten”.</p>
+<p class="zh">改名或移動筆記（右鍵 → 改名／移動）後，Velt 會掃描整個 vault，把指向舊路徑的連結與嵌入改寫到新路徑，並顯示「已改寫 N 份筆記的連結」。</p>
+<ul class="en"><li>Aliases (<code>|text</code>) and <code>#heading</code> parts are kept.</li><li>The writing style is kept: a name-only link stays name-only, a path link stays a path link.</li><li>Links inside fenced code blocks and inline <code>code</code> are left alone.</li><li>Links that still resolve to some other note are not touched needlessly.</li></ul>
+<ul class="zh"><li>別名（<code>|文字</code>）與 <code>#標題</code> 部分都會保留。</li><li>寫法風格跟隨原文：只寫檔名的連結仍只寫檔名，寫路徑的仍寫路徑。</li><li>程式碼圍欄與行內 <code>code</code> 裡的連結不會被改動。</li><li>仍然解析得到其他筆記的連結不會被白白改寫。</li></ul>
+<div class="callout callout-note"><div class="callout-title"><span class="en">Note</span><span class="zh">備註</span></div><div class="en">Rewriting only happens for renames you do inside Velt. If you rename files in Explorer, links are not updated.</div><div class="zh">只有在 Velt 內做的改名才會改寫連結；在檔案總管裡改名則不會更新連結。</div></div>
+
+<nav class="pager"><a class="prev" href="writing-notes.html"><small><span class="en">Previous</span><span class="zh">上一頁</span></small><span class="en">Writing notes</span><span class="zh">撰寫筆記</span></a><a class="next" href="obsidian-syntax.html"><small><span class="en">Next</span><span class="zh">下一頁</span></small><span class="en">Obsidian syntax</span><span class="zh">Obsidian 語法</span></a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jerry Lai</span>
+    <a href="../index.html"><span class="en">Home</span><span class="zh">首頁</span></a>
+    <a href="../privacy.html"><span class="en">Privacy policy</span><span class="zh">隱私權政策</span></a>
+    <a href="https://github.com/zackjtl/velt-site/releases"><span class="en">Releases</span><span class="zh">所有版本</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

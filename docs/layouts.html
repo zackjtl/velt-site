@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Layouts and custom CSS — Velt Docs" data-zh="版型與自訂 CSS — Velt 使用說明">Layouts and custom CSS — Velt Docs</title>
+<meta name="description" content="Built-in layouts, your own HTML/CSS templates in .mdview/templates, tokens, limits, and how to have an AI build one.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://zackjtl.github.io/velt-site/docs/layouts.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="docs.css?v=1">
+<script src="../lang.js?v=3"></script>
+<script src="docs.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="30" height="30">Velt</a>
+    <nav class="main">
+      <a class="hide-sm" href="../index.html#features"><span class="en">Features</span><span class="zh">功能</span></a>
+      <a class="hide-sm" href="./" aria-current="page"><span class="en">Docs</span><span class="zh">使用說明</span></a>
+      <a href="../index.html#download"><span class="en">Download</span><span class="zh">下載</span></a>
+      <button id="lang-btn" class="lang-btn" type="button">繁體中文</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs wrap">
+  <button class="docs-menu-btn" id="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav"><span class="en">☰ Docs menu</span><span class="zh">☰ 說明目錄</span></button>
+  <aside class="docs-side"><nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul><li><a href="./"><span class="en">Overview</span><span class="zh">總覽</span></a></li><li><a href="getting-started.html"><span class="en">Getting started</span><span class="zh">快速上手</span></a></li><li><a href="writing-notes.html"><span class="en">Writing notes</span><span class="zh">撰寫筆記</span></a></li><li><a href="links-embeds.html"><span class="en">Links and embeds</span><span class="zh">連結與嵌入</span></a></li><li><a href="obsidian-syntax.html"><span class="en">Obsidian syntax</span><span class="zh">Obsidian 語法</span></a></li><li><a href="query-views.html"><span class="en">Query views</span><span class="zh">查詢視圖</span></a></li><li><a href="layouts.html" class="active" aria-current="page"><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></a></li><li><a href="search-and-more.html"><span class="en">Search, file watching, dark mode, printing</span><span class="zh">搜尋、檔案監看、深色模式、列印</span></a></li><li><a href="updates.html"><span class="en">Updates and privacy</span><span class="zh">更新與隱私</span></a></li><li><a href="shortcuts.html"><span class="en">Keyboard shortcuts</span><span class="zh">鍵盤快速鍵</span></a></li><li><a href="faq.html"><span class="en">FAQ and troubleshooting</span><span class="zh">常見問題與疑難排解</span></a></li></ul></nav></aside>
+  <main class="docs-main" id="top">
+    <h1><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></h1>
+    <p class="lead"><span class="en">Built-in layouts, your own HTML/CSS templates in .mdview/templates, tokens, limits, and how to have an AI build one.</span><span class="zh">內建版型、放在 .mdview/templates 的自訂 HTML／CSS 模板、token、限制，以及如何讓 AI 幫你做。</span></p>
+<p class="en">A <em>layout</em> decides the page structure around a note’s content. Your Markdown never changes: you add one line to the frontmatter.</p>
+<p class="zh"><em>版型</em>決定筆記內容外圍的頁面結構。你的 Markdown 完全不用改，只要在 frontmatter 加一行。</p>
+<pre class="code"><code>---
+layout: wide      # default / wide / dashboard / or the name of your own template
+---</code></pre>
+<h2 id="builtin"><a class="anchor" href="#builtin" aria-hidden="true">#</a><span class="en">Built-in layouts</span><span class="zh">內建版型</span></h2>
+<div class="tablewrap en"><table><tr><th>Name</th><th>What it does</th></tr><tr><td><code>default</code></td><td>A centered reading column, about 720 px wide. Used when you do not set <code>layout</code>.</td></tr><tr><td><code>wide</code></td><td>Nearly full width (up to about 1700 px); tables size to their content. Used automatically for notes that have <code>view:</code>.</td></tr><tr><td><code>dashboard</code></td><td>Splits the note at every <code>## Heading</code>: the text before the first one is the header, and each section becomes a card in a responsive grid. See <a href="query-views.html#dashboards">Dashboards</a>.</td></tr></table></div>
+<div class="tablewrap zh"><table><tr><th>名稱</th><th>效果</th></tr><tr><td><code>default</code></td><td>置中的閱讀欄，寬約 720 px。沒寫 <code>layout</code> 時使用。</td></tr><tr><td><code>wide</code></td><td>接近滿寬（最寬約 1700 px），表格依內容寬度。有 <code>view:</code> 的筆記會自動使用。</td></tr><tr><td><code>dashboard</code></td><td>以每個 <code>## 標題</code> 切段：第一個 <code>##</code> 之前是頁首，每段變成響應式格線中的一張卡片。見<a href="query-views.html#dashboards">儀表板</a>。</td></tr></table></div>
+<p class="en">The toolbar shows a small chip with the current layout’s name. If the name is not built-in and no matching template exists, Velt shows an error that lists the available layouts. A non-text <code>layout</code> value (a list or number) is silently ignored and the default is used.</p>
+<p class="zh">工具列上有一個小標籤顯示目前版型名稱。若名稱不是內建版型、又找不到對應模板，Velt 會顯示錯誤並列出可用版型。<code>layout</code> 寫成非文字（清單或數字）時會被無聲忽略並改用預設版型。</p>
+<h2 id="templates"><a class="anchor" href="#templates" aria-hidden="true">#</a><span class="en">Your own layout</span><span class="zh">自訂版型</span></h2>
+<p class="en">Create a folder <code>.mdview/templates/</code> at the root of your vault (note the leading dot) and put two files in it. No restart or rebuild is needed.</p>
+<p class="zh">在 vault 根目錄建立 <code>.mdview/templates/</code> 資料夾（注意開頭的點），放進兩個檔案。不需要重新啟動或重新編譯。</p>
+<pre class="code"><code>my-vault/
+  .mdview/
+    templates/
+      article.html     &lt;- required: an HTML fragment with tokens
+      article.css      &lt;- optional: loaded automatically by the same name
+  Notes/
+    Roadmap.md         &lt;- layout: article</code></pre>
+<ul class="en"><li>The file name is the value you write in <code>layout:</code>. Built-in names cannot be overridden.</li><li><code>.mdview</code> is hidden from the file tree, so edit these files with any external editor.</li><li>Templates are re-read every time a note is rendered: save the template, then reopen the note (or type a character in split mode) to see the change.</li></ul>
+<ul class="zh"><li>檔名就是你在 <code>layout:</code> 寫的值。內建版型名稱不能被覆蓋。</li><li><code>.mdview</code> 不會出現在檔案樹，請用任何外部編輯器編輯這些檔案。</li><li>每次渲染筆記都會重新讀取模板：改完模板存檔後，重新開啟筆記（或在分屏模式打一個字）就會看到變化。</li></ul>
+<h3 id="tokens"><a class="anchor" href="#tokens" aria-hidden="true">#</a><span class="en">Tokens</span><span class="zh">Token</span></h3>
+<p class="en">A template is an HTML <em>fragment</em> (no <code>&lt;html&gt;</code> / <code>&lt;body&gt;</code>) with these placeholders:</p>
+<p class="zh">模板是一段 HTML <em>片段</em>（不要寫 <code>&lt;html&gt;</code>／<code>&lt;body&gt;</code>），可使用下列佔位符：</p>
+<div class="tablewrap en"><table><tr><th>Token</th><th>Replaced with</th><th>Escaped</th></tr><tr><td><code>{{content}}</code></td><td>The note’s rendered body (including expanded embeds and any view).</td><td>No (already HTML)</td></tr><tr><td><code>{{toc}}</code></td><td>A table of contents of the note’s <code>##</code> and <code>###</code> headings; empty if there are none.</td><td>No (already HTML)</td></tr><tr><td><code>{{title}}</code></td><td>The <code>title</code> field, or the file name without <code>.md</code>.</td><td>Yes</td></tr><tr><td><code>{{fm.field}}</code></td><td>Any frontmatter field. Missing → empty. Dates become <code>YYYY-MM-DD</code>, lists are joined with “, ”, nested objects become JSON. Non-ASCII field names work.</td><td>Yes</td></tr></table></div>
+<div class="tablewrap zh"><table><tr><th>Token</th><th>替換成</th><th>跳脫</th></tr><tr><td><code>{{content}}</code></td><td>筆記渲染後的正文（含展開的嵌入與視圖）。</td><td>否（本身就是 HTML）</td></tr><tr><td><code>{{toc}}</code></td><td>筆記 <code>##</code>、<code>###</code> 標題組成的目錄；沒有標題時為空。</td><td>否（本身就是 HTML）</td></tr><tr><td><code>{{title}}</code></td><td><code>title</code> 欄位，沒有則用不含 <code>.md</code> 的檔名。</td><td>是</td></tr><tr><td><code>{{fm.欄位}}</code></td><td>任何 frontmatter 欄位。不存在 → 空字串。日期轉成 <code>YYYY-MM-DD</code>，清單以「, 」相接，巢狀物件轉成 JSON。欄位名稱可用中文。</td><td>是</td></tr></table></div>
+<ul class="en"><li>There are no conditionals, loops or defaults. Unknown tokens are left as-is. Tokens are only replaced in the template, never inside your note text.</li><li>Put <code>{{content}}</code> inside an element with <code>class="prose"</code>; the typography, tables, embeds and views are styled under <code>.prose</code>.</li><li>A relative <code>&lt;img src&gt;</code> written in a template is resolved from the vault root.</li><li>The table of contents only appears if your template uses <code>{{toc}}</code>; the built-in layouts do not show one.</li></ul>
+<ul class="zh"><li>沒有條件式、迴圈或預設值。不認得的 token 會原樣保留。Token 只會在模板中被替換，筆記內文裡不會。</li><li>請把 <code>{{content}}</code> 放在 <code>class="prose"</code> 的元素裡；排版、表格、嵌入與視圖的樣式都掛在 <code>.prose</code> 底下。</li><li>模板裡手寫的相對路徑 <code>&lt;img src&gt;</code> 以 vault 根目錄為基準。</li><li>只有模板使用了 <code>{{toc}}</code> 才會出現目錄；內建版型不顯示目錄。</li></ul>
+<h3 id="example"><a class="anchor" href="#example" aria-hidden="true">#</a><span class="en">A complete example: article with a table of contents</span><span class="zh">完整範例：附目錄的文章版型</span></h3>
+<pre class="code"><code>&lt;!-- .mdview/templates/article.html --&gt;
+&lt;div class="layout-article"&gt;
+  &lt;article class="article-body prose"&gt;{{content}}&lt;/article&gt;
+  &lt;aside class="article-toc"&gt;
+    &lt;div class="article-toc-title"&gt;On this page&lt;/div&gt;
+    {{toc}}
+  &lt;/aside&gt;
+&lt;/div&gt;</code></pre>
+<pre class="code"><code>/* .mdview/templates/article.css */
+.layout-article {
+  max-width: 1180px; margin: 0 auto; padding: 2rem 2vw 4rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 3rem; align-items: start;
+}
+.article-toc {
+  position: sticky; top: 1.5rem;
+  border-left: 2px solid var(--border); padding-left: 1rem; font-size: .92em;
+}
+.article-toc-title { color: var(--muted); font-size: .8em; margin-bottom: .6em; }
+.article-toc ul { list-style: none; margin: 0; padding: 0; }
+.article-toc a { color: var(--fg); text-decoration: none; }
+.article-toc a:hover { color: var(--accent-strong); }</code></pre>
+<pre class="code"><code>---
+title: Product Roadmap
+layout: article
+---</code></pre>
+<h2 id="css"><a class="anchor" href="#css" aria-hidden="true">#</a><span class="en">Writing the CSS</span><span class="zh">撰寫 CSS</span></h2>
+<ul class="en"><li><strong>CSS is global.</strong> It is added to the page as a single <code>&lt;style&gt;</code> and replaced when you open another note, but it is not scoped. Start <em>every</em> selector with your template’s own root class (<code>.layout-article …</code>). Never style bare <code>h1</code>, <code>body</code>, <code>.content</code> or the sidebar/toolbar.</li><li><strong>Use the theme variables</strong> instead of fixed colours, so your layout follows light and dark mode: <code>--font-sans --font-mono --bg --fg --muted --border --accent --accent-strong --accent-soft --sidebar-bg --sidebar-fg --sidebar-hover --card-bg --code-bg --prose-size --prose-line</code> (plus <code>--danger --mark-bg --tag-fg --tag-bg</code> for status colours). The dark theme only swaps these variables.</li><li>There is no vault-wide “custom.css”. The template’s same-name <code>.css</code> is the only place for your styles, and it applies only to notes that use that layout.</li><li>Do not break board cards: they are <code>draggable</code> and carry <code>data-note</code>; avoid <code>pointer-events: none</code> on them.</li></ul>
+<ul class="zh"><li><strong>CSS 是全域的。</strong>它會以一個 <code>&lt;style&gt;</code> 加到頁面，切換到別的筆記時被替換，但沒有作用域隔離。<em>每一條</em>選擇器都請以你模板自己的根 class 開頭（<code>.layout-article …</code>）；不要直接寫 <code>h1</code>、<code>body</code>、<code>.content</code> 或側邊欄／工具列。</li><li><strong>請使用主題變數</strong>而不要寫死顏色，版型才會跟著淺色／深色模式：<code>--font-sans --font-mono --bg --fg --muted --border --accent --accent-strong --accent-soft --sidebar-bg --sidebar-fg --sidebar-hover --card-bg --code-bg --prose-size --prose-line</code>（狀態色另有 <code>--danger --mark-bg --tag-fg --tag-bg</code>）。深色主題只是換這些變數。</li><li>沒有 vault 層級的「custom.css」。模板同名的 <code>.css</code> 是唯一放樣式的地方，而且只對使用該版型的筆記生效。</li><li>不要破壞看板卡片：它們是 <code>draggable</code>、帶有 <code>data-note</code>，請勿對它們設 <code>pointer-events: none</code>。</li></ul>
+<h3 id="hooks"><a class="anchor" href="#hooks" aria-hidden="true">#</a><span class="en">Classes you can style</span><span class="zh">可以調整的 class</span></h3>
+<div class="tablewrap en"><table><tr><th>Content</th><th>Selector</th></tr><tr><td>Wiki link / broken link</td><td><code>a.wikilink</code> / <code>.wikilink-broken</code></td></tr><tr><td>Code block</td><td><code>pre.hljs</code></td></tr><tr><td>Task list</td><td><code>.contains-task-list</code>, <code>.task-list-item</code></td></tr><tr><td>Callout</td><td><code>.callout</code>, <code>.callout-title</code>, <code>.callout-body</code>, <code>[data-callout="tip"]</code></td></tr><tr><td>Highlight / tag</td><td><code>mark</code> / <code>.md-tag</code></td></tr><tr><td>Embedded note, image, error</td><td><code>.embed-note</code> (<code>-title</code>, <code>-body</code>), <code>.embed-figure</code>, <code>.embed-img</code>, <code>.wikiembed-broken</code></td></tr><tr><td>Table of contents</td><td><code>.mdview-toc</code>, <code>.toc-h2</code>, <code>.toc-h3</code></td></tr><tr><td>Views</td><td><code>.qv</code>, <code>.qv-meta</code>, <code>.qv-board</code>, <code>.qv-col</code>, <code>.qv-col-head</code>, <code>.qv-card</code>, <code>.qv-card-title</code>, <code>.qv-field</code>, <code>table.qv-table</code>, <code>.qv-empty</code></td></tr></table></div>
+<div class="tablewrap zh"><table><tr><th>內容</th><th>選擇器</th></tr><tr><td>Wiki 連結／失效連結</td><td><code>a.wikilink</code> / <code>.wikilink-broken</code></td></tr><tr><td>程式碼區塊</td><td><code>pre.hljs</code></td></tr><tr><td>任務清單</td><td><code>.contains-task-list</code>、<code>.task-list-item</code></td></tr><tr><td>Callout</td><td><code>.callout</code>、<code>.callout-title</code>、<code>.callout-body</code>、<code>[data-callout="tip"]</code></td></tr><tr><td>標示／標籤</td><td><code>mark</code> / <code>.md-tag</code></td></tr><tr><td>嵌入的筆記、圖片、錯誤</td><td><code>.embed-note</code>（<code>-title</code>、<code>-body</code>）、<code>.embed-figure</code>、<code>.embed-img</code>、<code>.wikiembed-broken</code></td></tr><tr><td>目錄</td><td><code>.mdview-toc</code>、<code>.toc-h2</code>、<code>.toc-h3</code></td></tr><tr><td>視圖</td><td><code>.qv</code>、<code>.qv-meta</code>、<code>.qv-board</code>、<code>.qv-col</code>、<code>.qv-col-head</code>、<code>.qv-card</code>、<code>.qv-card-title</code>、<code>.qv-field</code>、<code>table.qv-table</code>、<code>.qv-empty</code></td></tr></table></div>
+<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true">#</a><span class="en">What templates may not do</span><span class="zh">模板不能做的事</span></h2>
+<p class="en">Templates are meant to be pure HTML and CSS. For safety Velt cleans every template after the tokens are filled in:</p>
+<p class="zh">模板應該是純 HTML 與 CSS。為了安全，Velt 在填好 token 之後會清理每一份模板：</p>
+<ul class="en"><li>These elements are removed: <code>script</code>, <code>iframe</code>, <code>frame</code>, <code>object</code>, <code>embed</code>, <code>base</code>, <code>meta</code>, <code>link</code>, <code>noscript</code>.</li><li>Attributes starting with <code>on</code> (like <code>onclick</code>), <code>srcdoc</code>, and <code>javascript:</code> / <code>vbscript:</code> URLs are removed.</li><li>Velt’s content security policy forbids scripts other than its own, embedded frames and plugins; remote fonts and remote style sheets cannot be loaded either. Remote <code>https:</code> images are allowed.</li><li>Your Markdown cannot contain raw HTML, so all structure belongs in the template.</li><li>Template CSS is not scoped, so a careless stylesheet can change how the app looks. It cannot run code. Do not trust the <code>.mdview/templates</code> folder of a vault you did not write.</li></ul>
+<ul class="zh"><li>這些元素會被移除：<code>script</code>、<code>iframe</code>、<code>frame</code>、<code>object</code>、<code>embed</code>、<code>base</code>、<code>meta</code>、<code>link</code>、<code>noscript</code>。</li><li>以 <code>on</code> 開頭的屬性（如 <code>onclick</code>）、<code>srcdoc</code>，以及 <code>javascript:</code>／<code>vbscript:</code> 網址會被移除。</li><li>Velt 的內容安全政策禁止 Velt 自身以外的腳本、內嵌框架與外掛；遠端字型與遠端樣式表也無法載入。遠端 <code>https:</code> 圖片則允許。</li><li>你的 Markdown 不能含原始 HTML，所以所有結構都應寫在模板裡。</li><li>模板 CSS 沒有作用域隔離，寫得不小心可能改變 app 的外觀，但它無法執行程式。來路不明的 vault 請不要信任它的 <code>.mdview/templates</code>。</li></ul>
+<h2 id="ai"><a class="anchor" href="#ai" aria-hidden="true">#</a><span class="en">Let your AI build a layout</span><span class="zh">讓你的 AI 幫你做版型</span></h2>
+<p class="en">Writing a template is a perfect job for an AI assistant: it is a small, well-defined task. Give the assistant access to your vault folder (or paste the file contents) and tell it what you want. Copy this prompt and fill in the brackets:</p>
+<p class="zh">寫模板很適合交給 AI 助手：任務小、規格明確。讓助手能存取你的 vault 資料夾（或貼上檔案內容），再說出你想要的樣子。複製下面這段提示並填入括號內容：</p>
+<pre class="code"><code>Create a custom layout for my Velt vault at &lt;path to vault&gt;.
+Name: [cover]. It should look like: [a big title block, then the content in a narrow column].
+My notes use these frontmatter fields: [category, subtitle, author, date].
+
+Rules (Velt layout system):
+- Write only &lt;vault&gt;/.mdview/templates/&lt;name&gt;.html and &lt;name&gt;.css. Do not edit anything else.
+- The HTML is a fragment (no &lt;html&gt;/&lt;body&gt;). Tokens: {{content}} (unescaped body),
+  {{toc}} (h2/h3 table of contents), {{title}}, {{fm.field}} (escaped). No conditionals or loops.
+- Wrap {{content}} in an element with class="prose".
+- CSS is global: start every selector with my root class (e.g. .layout-cover). Never style
+  html/body/.content/sidebar. Use theme variables (var(--fg), var(--bg), var(--accent),
+  var(--border), var(--muted), var(--card-bg)...) so dark mode works. No hard-coded colours for text/background.
+- No &lt;script&gt;, no on*= attributes, no remote resources (fonts, images, @import).
+- Views/cards: style .qv-card, .qv-col, table.qv-table; keep board cards draggable.
+- Then give me a test note with layout: &lt;name&gt; and the frontmatter it needs (quote dates).</code></pre>
+<p class="en">Then open the test note in Velt and check: the toolbar chip shows your layout name, there is no error panel, no <code>{{…}}</code> is left on screen, and other notes and the sidebar look unchanged. The repository also contains a compact English rule sheet for AI assistants (<code>docs/AI-LAYOUT-GUIDE.md</code> in the app source) that covers the same points in more detail.</p>
+<p class="zh">接著在 Velt 開啟測試筆記確認：工具列標籤顯示你的版型名稱、沒有錯誤面板、畫面上沒有殘留的 <code>{{…}}</code>、其他筆記與側邊欄外觀沒變。App 原始碼中也有一份給 AI 助手的英文精簡規則表（<code>docs/AI-LAYOUT-GUIDE.md</code>），涵蓋同樣的重點並更詳細。</p>
+
+<nav class="pager"><a class="prev" href="query-views.html"><small><span class="en">Previous</span><span class="zh">上一頁</span></small><span class="en">Query views</span><span class="zh">查詢視圖</span></a><a class="next" href="search-and-more.html"><small><span class="en">Next</span><span class="zh">下一頁</span></small><span class="en">Search, file watching, dark mode, printing</span><span class="zh">搜尋、檔案監看、深色模式、列印</span></a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jerry Lai</span>
+    <a href="../index.html"><span class="en">Home</span><span class="zh">首頁</span></a>
+    <a href="../privacy.html"><span class="en">Privacy policy</span><span class="zh">隱私權政策</span></a>
+    <a href="https://github.com/zackjtl/velt-site/releases"><span class="en">Releases</span><span class="zh">所有版本</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Getting started — Velt Docs" data-zh="快速上手 — Velt 使用說明">Getting started — Velt Docs</title>
+<meta name="description" content="Install Velt, open your first vault, and manage notes.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://zackjtl.github.io/velt-site/docs/getting-started.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="docs.css?v=1">
+<script src="../lang.js?v=3"></script>
+<script src="docs.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="30" height="30">Velt</a>
+    <nav class="main">
+      <a class="hide-sm" href="../index.html#features"><span class="en">Features</span><span class="zh">功能</span></a>
+      <a class="hide-sm" href="./" aria-current="page"><span class="en">Docs</span><span class="zh">使用說明</span></a>
+      <a href="../index.html#download"><span class="en">Download</span><span class="zh">下載</span></a>
+      <button id="lang-btn" class="lang-btn" type="button">繁體中文</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs wrap">
+  <button class="docs-menu-btn" id="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav"><span class="en">☰ Docs menu</span><span class="zh">☰ 說明目錄</span></button>
+  <aside class="docs-side"><nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul><li><a href="./"><span class="en">Overview</span><span class="zh">總覽</span></a></li><li><a href="getting-started.html" class="active" aria-current="page"><span class="en">Getting started</span><span class="zh">快速上手</span></a></li><li><a href="writing-notes.html"><span class="en">Writing notes</span><span class="zh">撰寫筆記</span></a></li><li><a href="links-embeds.html"><span class="en">Links and embeds</span><span class="zh">連結與嵌入</span></a></li><li><a href="obsidian-syntax.html"><span class="en">Obsidian syntax</span><span class="zh">Obsidian 語法</span></a></li><li><a href="query-views.html"><span class="en">Query views</span><span class="zh">查詢視圖</span></a></li><li><a href="layouts.html"><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></a></li><li><a href="search-and-more.html"><span class="en">Search, file watching, dark mode, printing</span><span class="zh">搜尋、檔案監看、深色模式、列印</span></a></li><li><a href="updates.html"><span class="en">Updates and privacy</span><span class="zh">更新與隱私</span></a></li><li><a href="shortcuts.html"><span class="en">Keyboard shortcuts</span><span class="zh">鍵盤快速鍵</span></a></li><li><a href="faq.html"><span class="en">FAQ and troubleshooting</span><span class="zh">常見問題與疑難排解</span></a></li></ul></nav></aside>
+  <main class="docs-main" id="top">
+    <h1><span class="en">Getting started</span><span class="zh">快速上手</span></h1>
+    <p class="lead"><span class="en">Install Velt, open your first vault, and manage notes.</span><span class="zh">安裝 Velt、開啟第一個 vault，以及管理筆記。</span></p>
+<h2 id="install"><a class="anchor" href="#install" aria-hidden="true">#</a><span class="en">Install</span><span class="zh">安裝</span></h2>
+<ul class="en"><li>Download <code>Velt-Setup-x64.exe</code> from the <a href="../index.html#download">download page</a> (an <code>.msi</code> is also offered).</li><li>Requires Windows 10 or 11, 64-bit. It installs for the current user only, so no administrator rights are needed.</li><li>Velt uses Microsoft Edge WebView2. If it is missing, the installer sets it up automatically.</li></ul>
+<ul class="zh"><li>從<a href="../index.html#download">下載區</a>取得 <code>Velt-Setup-x64.exe</code>（也有 <code>.msi</code>）。</li><li>需要 Windows 10 或 11、64 位元。只為目前使用者安裝，不需要系統管理員權限。</li><li>Velt 使用 Microsoft Edge WebView2；若電腦上沒有，安裝程式會自動安裝。</li></ul>
+<h3 id="smartscreen"><a class="anchor" href="#smartscreen" aria-hidden="true">#</a><span class="en">Windows SmartScreen warning</span><span class="zh">Windows SmartScreen 警告</span></h3>
+<p class="en">The installer is not code-signed yet, so Windows may show “Windows protected your PC”. Click <strong>More info</strong>, then <strong>Run anyway</strong>. If you want to be sure the file is intact, compare its SHA-256 with <a href="https://github.com/zackjtl/velt-site/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a> from the release.</p>
+<p class="zh">安裝程式目前尚未做程式碼簽章，Windows 可能顯示「Windows 已保護您的電腦」。請按<strong>其他資訊</strong>，再按<strong>仍要執行</strong>。若想確認檔案完整，可拿它的 SHA-256 和發佈頁的 <a href="https://github.com/zackjtl/velt-site/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a> 比對。</p>
+<p class="en">The installer also registers Velt for <code>.md</code> and <code>.markdown</code> files, so you can open a note straight from Explorer.</p>
+<p class="zh">安裝程式也會把 <code>.md</code> 與 <code>.markdown</code> 關聯到 Velt，可以直接從檔案總管開啟筆記。</p>
+<h2 id="open-vault"><a class="anchor" href="#open-vault" aria-hidden="true">#</a><span class="en">Open a vault</span><span class="zh">開啟 vault</span></h2>
+<p class="en">A vault is just a folder that contains Markdown files (sub-folders are fine). Nothing needs to be set up inside it first.</p>
+<p class="zh">Vault 就是一個放著 Markdown 檔案的資料夾（可以有子資料夾），開啟前不需要先在裡面做任何設定。</p>
+<ol class="en"><li>Start Velt. With no vault open you see the <strong>welcome screen</strong>.</li><li>Click <strong>Open folder… (開啟資料夾…)</strong> and choose your vault folder.</li><li>The file tree appears in the left sidebar. Click a note to open it.</li></ol>
+<ol class="zh"><li>啟動 Velt。還沒開啟任何 vault 時會看到<strong>歡迎畫面</strong>。</li><li>按<strong>開啟資料夾…</strong>，選擇你的 vault 資料夾。</li><li>左側邊欄會出現檔案樹，點一份筆記就會開啟。</li></ol>
+<p class="en">Inside a vault, the sidebar button <strong>Open Vault (開啟 Vault)</strong> switches to another folder. If the current note has unsaved changes, Velt asks before discarding them.</p>
+<p class="zh">已開啟 vault 時，側邊欄的<strong>開啟 Vault</strong>可切換到另一個資料夾；若目前筆記有未儲存的變更，Velt 會先詢問是否捨棄。</p>
+<div class="callout callout-note"><div class="callout-title"><span class="en">Note</span><span class="zh">備註</span></div><div class="en">The file tree only lists <code>.md</code> files. Folders and files whose names start with <code>.</code> or <code>~</code> (such as <code>.obsidian</code>, <code>.git</code>, <code>.mdview</code>) are hidden and ignored by search and queries. Images and other attachments are not in the tree but can be used by notes (see <a href="links-embeds.html">Links and embeds</a>).</div><div class="zh">檔案樹只列出 <code>.md</code> 檔。名稱以 <code>.</code> 或 <code>~</code> 開頭的資料夾與檔案（例如 <code>.obsidian</code>、<code>.git</code>、<code>.mdview</code>）會被隱藏，搜尋與查詢也會略過。圖片與其他附件不會出現在樹中，但筆記可以引用（見<a href="links-embeds.html">連結與嵌入</a>）。</div></div>
+<h2 id="welcome"><a class="anchor" href="#welcome" aria-hidden="true">#</a><span class="en">Welcome screen and recent vaults</span><span class="zh">歡迎畫面與最近開啟</span></h2>
+<ul class="en"><li>Velt remembers the last <strong>10</strong> vaults you opened and lists them on the welcome screen. Click one to reopen it; click <strong>✕</strong> to remove it from the list.</li><li>On start-up Velt automatically reopens the most recent vault that still exists. Folders that were deleted or moved are dropped from the list.</li><li>The <strong>⌂</strong> button at the top of the sidebar goes back to the welcome screen.</li><li>The list is stored locally inside the app (not in your vault) and is never sent anywhere.</li></ul>
+<ul class="zh"><li>Velt 會記住最近開啟的 <strong>10</strong> 個 vault，列在歡迎畫面上。點一下即可重新開啟；按 <strong>✕</strong> 可從清單移除。</li><li>啟動時 Velt 會自動重新開啟最近一個仍然存在的 vault；已刪除或搬走的資料夾會自動從清單剔除。</li><li>側邊欄最上方的 <strong>⌂</strong> 可回到歡迎畫面。</li><li>這份清單存在 app 本機（不在你的 vault 裡），也不會傳到任何地方。</li></ul>
+<h2 id="open-from-explorer"><a class="anchor" href="#open-from-explorer" aria-hidden="true">#</a><span class="en">Open a .md file directly</span><span class="zh">直接開啟 .md 檔</span></h2>
+<p class="en">Double-click a <code>.md</code> file (or choose <em>Open with → Velt</em>). Velt picks the vault like this: if a vault is already open and contains the file, it keeps that vault; otherwise it uses the nearest parent folder that has a <code>.mdview</code> folder; if there is none, the file’s own folder becomes the vault. If Velt is already running, the file opens in the existing window.</p>
+<p class="zh">雙擊 <code>.md</code> 檔（或「開啟檔案 → Velt」）。Velt 決定 vault 的方式：已開啟的 vault 若包含該檔，就沿用；否則取最近的、含 <code>.mdview</code> 資料夾的上層資料夾；都沒有就以檔案所在資料夾當 vault。Velt 已在執行時，檔案會在既有視窗中開啟。</p>
+<h2 id="new-note"><a class="anchor" href="#new-note" aria-hidden="true">#</a><span class="en">Create, rename, delete notes</span><span class="zh">新增、改名、刪除筆記</span></h2>
+<ul class="en"><li><strong>New:</strong> click <strong>＋</strong> in the sidebar and type <code>folder/note name</code>. Missing sub-folders are created and <code>.md</code> may be left off. The new note opens with a <code>title</code> already in its frontmatter.</li><li><strong>Rename / move:</strong> right-click a file → <strong>Rename / move (改名／移動)</strong> and type the new relative path. Links to it are updated for you (see <a href="links-embeds.html#rename">Rename updates links</a>).</li><li><strong>Delete:</strong> right-click → <strong>Delete (刪除)</strong>. The file goes to the Windows Recycle Bin, so you can get it back. Velt never hard-deletes.</li><li>Absolute paths, <code>..</code>, names starting with <code>.</code> or <code>~</code>, characters Windows does not allow, and overwriting an existing file are all refused.</li></ul>
+<ul class="zh"><li><strong>新增：</strong>按側邊欄的 <strong>＋</strong>，輸入 <code>資料夾/筆記名稱</code>。不存在的子資料夾會自動建立，<code>.md</code> 可省略。新筆記開啟時 frontmatter 已帶有 <code>title</code>。</li><li><strong>改名／移動：</strong>在檔案上按右鍵 →<strong>改名／移動</strong>，輸入新的相對路徑。指向它的連結會自動更新（見<a href="links-embeds.html#rename">改名自動更新連結</a>）。</li><li><strong>刪除：</strong>右鍵 →<strong>刪除（移到資源回收桶）</strong>。檔案會進 Windows 資源回收桶，可以救回；Velt 不做硬刪除。</li><li>絕對路徑、<code>..</code>、以 <code>.</code> 或 <code>~</code> 開頭的名稱、Windows 不允許的字元，以及覆蓋既有檔案，一律會被拒絕。</li></ul>
+<figure class="docshot"><a href="../img/shot-note.webp" target="_blank" rel="noopener"><img src="../img/shot-note.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="A roadmap note showing callouts, a table, highlighted code and a table of contents on the right" data-alt-en="A roadmap note showing callouts, a table, highlighted code and a table of contents on the right" data-alt-zh="路線圖筆記，顯示 callout、表格、程式碼上色，右側為頁內目錄"></a><figcaption><span class="en">A rendered note in read mode.</span><span class="zh">閱讀模式下的筆記。</span></figcaption></figure>
+
+<nav class="pager"><a class="prev" href="./"><small><span class="en">Previous</span><span class="zh">上一頁</span></small><span class="en">Velt documentation</span><span class="zh">Velt 使用說明</span></a><a class="next" href="writing-notes.html"><small><span class="en">Next</span><span class="zh">下一頁</span></small><span class="en">Writing notes</span><span class="zh">撰寫筆記</span></a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jerry Lai</span>
+    <a href="../index.html"><span class="en">Home</span><span class="zh">首頁</span></a>
+    <a href="../privacy.html"><span class="en">Privacy policy</span><span class="zh">隱私權政策</span></a>
+    <a href="https://github.com/zackjtl/velt-site/releases"><span class="en">Releases</span><span class="zh">所有版本</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

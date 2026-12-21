@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Writing notes — Velt Docs" data-zh="撰寫筆記 — Velt 使用說明">Writing notes — Velt Docs</title>
+<meta name="description" content="Markdown, frontmatter, read/split/edit modes and saving in Velt.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://zackjtl.github.io/velt-site/docs/writing-notes.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="docs.css?v=1">
+<script src="../lang.js?v=3"></script>
+<script src="docs.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="30" height="30">Velt</a>
+    <nav class="main">
+      <a class="hide-sm" href="../index.html#features"><span class="en">Features</span><span class="zh">功能</span></a>
+      <a class="hide-sm" href="./" aria-current="page"><span class="en">Docs</span><span class="zh">使用說明</span></a>
+      <a href="../index.html#download"><span class="en">Download</span><span class="zh">下載</span></a>
+      <button id="lang-btn" class="lang-btn" type="button">繁體中文</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs wrap">
+  <button class="docs-menu-btn" id="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav"><span class="en">☰ Docs menu</span><span class="zh">☰ 說明目錄</span></button>
+  <aside class="docs-side"><nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul><li><a href="./"><span class="en">Overview</span><span class="zh">總覽</span></a></li><li><a href="getting-started.html"><span class="en">Getting started</span><span class="zh">快速上手</span></a></li><li><a href="writing-notes.html" class="active" aria-current="page"><span class="en">Writing notes</span><span class="zh">撰寫筆記</span></a></li><li><a href="links-embeds.html"><span class="en">Links and embeds</span><span class="zh">連結與嵌入</span></a></li><li><a href="obsidian-syntax.html"><span class="en">Obsidian syntax</span><span class="zh">Obsidian 語法</span></a></li><li><a href="query-views.html"><span class="en">Query views</span><span class="zh">查詢視圖</span></a></li><li><a href="layouts.html"><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></a></li><li><a href="search-and-more.html"><span class="en">Search, file watching, dark mode, printing</span><span class="zh">搜尋、檔案監看、深色模式、列印</span></a></li><li><a href="updates.html"><span class="en">Updates and privacy</span><span class="zh">更新與隱私</span></a></li><li><a href="shortcuts.html"><span class="en">Keyboard shortcuts</span><span class="zh">鍵盤快速鍵</span></a></li><li><a href="faq.html"><span class="en">FAQ and troubleshooting</span><span class="zh">常見問題與疑難排解</span></a></li></ul></nav></aside>
+  <main class="docs-main" id="top">
+    <h1><span class="en">Writing notes</span><span class="zh">撰寫筆記</span></h1>
+    <p class="lead"><span class="en">Markdown, frontmatter, read/split/edit modes and saving in Velt.</span><span class="zh">在 Velt 中撰寫筆記：Markdown、frontmatter、閱讀／分屏／編輯模式與儲存。</span></p>
+<h2 id="markdown"><a class="anchor" href="#markdown" aria-hidden="true">#</a><span class="en">Markdown</span><span class="zh">Markdown</span></h2>
+<p class="en">Velt renders CommonMark plus GitHub-style extras: tables, task lists (<code>- [ ]</code> / <code>- [x]</code>), fenced code blocks and auto-linked URLs. Headings automatically get anchor ids.</p>
+<p class="zh">Velt 渲染 CommonMark，加上 GitHub 風格的擴充：表格、任務清單（<code>- [ ]</code> / <code>- [x]</code>）、圍欄程式碼區塊與網址自動連結。標題會自動補上錨點 id。</p>
+<pre class="code"><code># Heading
+
+| Name | Qty |
+| ---- | --- |
+| Pen  | 2   |
+
+- [x] done
+- [ ] to do
+
+Visit https://example.com or ![a picture](images/pic.png)</code></pre>
+<ul class="en"><li><strong>Raw HTML is not rendered.</strong> A <code>&lt;div&gt;</code> typed in a note appears as text. HTML only appears in layout templates (see <a href="layouts.html">Layouts</a>).</li><li>Task-list checkboxes are display-only; change them by editing the Markdown.</li><li>Relative image paths (<code>![](images/pic.png)</code>) are resolved from the note’s folder. Remote <code>https:</code> images load as usual.</li><li><code>http(s)</code> links open in your default browser. <code>#anchor</code> links scroll within the note.</li></ul>
+<ul class="zh"><li><strong>不會渲染原始 HTML。</strong>在筆記裡打 <code>&lt;div&gt;</code> 只會當成文字顯示。HTML 只出現在版型模板中（見<a href="layouts.html">版型</a>）。</li><li>任務清單的核取方塊只用來顯示；要改狀態請直接編輯 Markdown。</li><li>相對路徑的圖片（<code>![](images/pic.png)</code>）以筆記所在資料夾為基準；遠端 <code>https:</code> 圖片照常載入。</li><li><code>http(s)</code> 連結會交給預設瀏覽器開啟；<code>#錨點</code>連結則在筆記內捲動。</li></ul>
+<h3 id="highlight"><a class="anchor" href="#highlight" aria-hidden="true">#</a><span class="en">Code highlighting</span><span class="zh">程式碼上色</span></h3>
+<p class="en">Put the language name after the opening fence and the code is syntax-highlighted (via highlight.js). A missing or unknown language is shown as plain monospace text.</p>
+<p class="zh">在開頭圍欄後面寫上語言名稱，程式碼就會上色（使用 highlight.js）。沒寫或不認得的語言則以一般等寬文字顯示。</p>
+<pre class="code"><code>```python
+def hello(name):
+    return f"hi {name}"
+```</code></pre>
+<h2 id="frontmatter"><a class="anchor" href="#frontmatter" aria-hidden="true">#</a><span class="en">Frontmatter</span><span class="zh">Frontmatter</span></h2>
+<p class="en">A YAML block between two <code>---</code> lines at the very top of a note holds its metadata. Velt uses it for the note title, the layout, and for queries (see <a href="query-views.html">Query views</a>). Other fields are yours to define.</p>
+<p class="zh">筆記最上方兩行 <code>---</code> 之間的 YAML 區塊放的是中繼資料。Velt 用它來決定筆記標題、版型與查詢（見<a href="query-views.html">查詢視圖</a>）；其他欄位由你自己定義。</p>
+<pre class="code"><code>---
+title: Fix export timeout
+type: task
+status: doing
+priority: high
+due: 2026-12-30
+tags: [bug, export]
+---
+
+The export job times out after 30 s ...</code></pre>
+<ul class="en"><li>The frontmatter block itself is not displayed in the rendered note.</li><li>If the YAML is broken, Velt shows a warning and renders the whole file as text instead of silently dropping anything.</li><li><code>layout</code> chooses the page layout, <code>view</code> / <code>query</code> turn the note into a view, <code>title</code> sets the displayed title in cards and templates. Everything else is free-form.</li></ul>
+<ul class="zh"><li>Frontmatter 區塊本身不會顯示在渲染結果中。</li><li>YAML 寫壞時，Velt 會顯示警告並把整份檔案當文字渲染，不會默默吞掉內容。</li><li><code>layout</code> 決定頁面版型，<code>view</code>／<code>query</code> 讓筆記變成視圖，<code>title</code> 決定卡片與模板顯示的標題；其餘欄位完全自由。</li></ul>
+<h2 id="modes"><a class="anchor" href="#modes" aria-hidden="true">#</a><span class="en">Read, split and edit modes</span><span class="zh">閱讀、分屏與編輯模式</span></h2>
+<p class="en">The toolbar has three mode buttons for the open note:</p>
+<p class="zh">工具列上有三個模式按鈕，作用於目前開啟的筆記：</p>
+<div class="tablewrap en"><table><tr><th>Mode</th><th>What you see</th></tr><tr><td><strong>Read (閱讀)</strong></td><td>Rendered note only. This is the default when you open a note.</td></tr><tr><td><strong>Split (分屏)</strong></td><td>Editor on the left, live preview on the right. The preview refreshes about 0.3 s after you stop typing.</td></tr><tr><td><strong>Edit (編輯)</strong></td><td>Editor only, full width.</td></tr></table></div>
+<div class="tablewrap zh"><table><tr><th>模式</th><th>畫面</th></tr><tr><td><strong>閱讀 (Read)</strong></td><td>只顯示渲染結果。開啟筆記時預設為此模式。</td></tr><tr><td><strong>分屏 (Split)</strong></td><td>左邊編輯器、右邊即時預覽；停止打字約 0.3 秒後預覽更新。</td></tr><tr><td><strong>編輯 (Edit)</strong></td><td>只顯示編輯器，滿版。</td></tr></table></div>
+<p class="en">The editor is CodeMirror 6 with line numbers, Markdown syntax highlighting, line wrapping and the usual editing shortcuts (undo, redo, find in the editor…).</p>
+<p class="zh">編輯器是 CodeMirror 6，有行號、Markdown 語法標示、自動換行，以及常見的編輯快速鍵（復原、重做、在編輯器內搜尋…）。</p>
+<figure class="docshot"><a href="../img/shot-split.webp" target="_blank" rel="noopener"><img src="../img/shot-split.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Split view with the Markdown source editor on the left and the rendered note on the right" data-alt-en="Split view with the Markdown source editor on the left and the rendered note on the right" data-alt-zh="分屏模式，左側為 Markdown 原始碼編輯器，右側為渲染後的筆記"></a><figcaption><span class="en">Split mode: source on the left, live preview on the right.</span><span class="zh">分屏模式：左邊原始碼，右邊即時預覽。</span></figcaption></figure>
+<h2 id="saving"><a class="anchor" href="#saving" aria-hidden="true">#</a><span class="en">Saving</span><span class="zh">儲存</span></h2>
+<ul class="en"><li>Press <kbd>Ctrl</kbd>+<kbd>S</kbd> or click <strong>Save (儲存)</strong>. A dot <strong>●</strong> next to the file name means there are unsaved changes.</li><li>Files are written as UTF-8 <em>without</em> BOM, and the note’s original line endings (LF or CRLF) are preserved.</li><li>Saving is atomic: Velt writes a temporary file in the same folder and then renames it, so a crash cannot leave half a file behind.</li><li>Velt only writes to files that already exist inside your vault (or files you create with ＋).</li><li>Nothing autosaves. Velt asks before discarding unsaved changes when you switch vaults or apply an update.</li></ul>
+<ul class="zh"><li>按 <kbd>Ctrl</kbd>+<kbd>S</kbd> 或點<strong>儲存</strong>。檔名旁出現 <strong>●</strong> 表示有未儲存的變更。</li><li>檔案以 UTF-8 <em>無 BOM</em> 寫入，並保留筆記原本的換行格式（LF 或 CRLF）。</li><li>儲存是原子寫入：先在同資料夾寫暫存檔再改名，即使當機也不會留下半截檔案。</li><li>Velt 只會寫入 vault 內已存在的檔案（或你用 ＋ 新增的檔案）。</li><li>不會自動儲存。切換 vault 或套用更新時，若有未儲存變更，Velt 會先詢問。</li></ul>
+<div class="callout callout-note"><div class="callout-title"><span class="en">Note</span><span class="zh">備註</span></div><div class="en">If you have unsaved edits and the same note is changed on disk by another program, Velt does not overwrite anything. A bar appears with two choices: <strong>load the disk version</strong> (discarding your edits) or <strong>keep my edits</strong>.</div><div class="zh">若你有未儲存的編輯，而同一份筆記又被別的程式在磁碟上修改，Velt 不會覆蓋任何一邊，而是顯示提示列讓你選：<strong>載入磁碟版本</strong>（捨棄你的編輯）或<strong>保留我的編輯</strong>。</div></div>
+<h2 id="navigation"><a class="anchor" href="#navigation" aria-hidden="true">#</a><span class="en">Back and forward</span><span class="zh">上一頁與下一頁</span></h2>
+<p class="en">The toolbar <strong>←</strong> / <strong>→</strong> buttons, <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> and the mouse side buttons move through the notes you visited. Going back restores the scroll position; renamed notes are followed and deleted notes drop out of the history.</p>
+<p class="zh">工具列的 <strong>←</strong>／<strong>→</strong>、<kbd>Alt</kbd>+<kbd>←</kbd>／<kbd>Alt</kbd>+<kbd>→</kbd> 與滑鼠側鍵可在你看過的筆記間前後移動。回到上一頁會還原捲動位置；改名的筆記會被跟隨，刪除的筆記會從歷史中移除。</p>
+
+<nav class="pager"><a class="prev" href="getting-started.html"><small><span class="en">Previous</span><span class="zh">上一頁</span></small><span class="en">Getting started</span><span class="zh">快速上手</span></a><a class="next" href="links-embeds.html"><small><span class="en">Next</span><span class="zh">下一頁</span></small><span class="en">Links and embeds</span><span class="zh">連結與嵌入</span></a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jerry Lai</span>
+    <a href="../index.html"><span class="en">Home</span><span class="zh">首頁</span></a>
+    <a href="../privacy.html"><span class="en">Privacy policy</span><span class="zh">隱私權政策</span></a>
+    <a href="https://github.com/zackjtl/velt-site/releases"><span class="en">Releases</span><span class="zh">所有版本</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

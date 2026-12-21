@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Query views — Velt Docs" data-zh="查詢視圖 — Velt 使用說明">Query views — Velt Docs</title>
+<meta name="description" content="Build boards, card walls, tables and dashboards from note frontmatter, with copy-paste examples.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://zackjtl.github.io/velt-site/docs/query-views.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="docs.css?v=1">
+<script src="../lang.js?v=3"></script>
+<script src="docs.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="30" height="30">Velt</a>
+    <nav class="main">
+      <a class="hide-sm" href="../index.html#features"><span class="en">Features</span><span class="zh">功能</span></a>
+      <a class="hide-sm" href="./" aria-current="page"><span class="en">Docs</span><span class="zh">使用說明</span></a>
+      <a href="../index.html#download"><span class="en">Download</span><span class="zh">下載</span></a>
+      <button id="lang-btn" class="lang-btn" type="button">繁體中文</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs wrap">
+  <button class="docs-menu-btn" id="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav"><span class="en">☰ Docs menu</span><span class="zh">☰ 說明目錄</span></button>
+  <aside class="docs-side"><nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul><li><a href="./"><span class="en">Overview</span><span class="zh">總覽</span></a></li><li><a href="getting-started.html"><span class="en">Getting started</span><span class="zh">快速上手</span></a></li><li><a href="writing-notes.html"><span class="en">Writing notes</span><span class="zh">撰寫筆記</span></a></li><li><a href="links-embeds.html"><span class="en">Links and embeds</span><span class="zh">連結與嵌入</span></a></li><li><a href="obsidian-syntax.html"><span class="en">Obsidian syntax</span><span class="zh">Obsidian 語法</span></a></li><li><a href="query-views.html" class="active" aria-current="page"><span class="en">Query views</span><span class="zh">查詢視圖</span></a></li><li><a href="layouts.html"><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></a></li><li><a href="search-and-more.html"><span class="en">Search, file watching, dark mode, printing</span><span class="zh">搜尋、檔案監看、深色模式、列印</span></a></li><li><a href="updates.html"><span class="en">Updates and privacy</span><span class="zh">更新與隱私</span></a></li><li><a href="shortcuts.html"><span class="en">Keyboard shortcuts</span><span class="zh">鍵盤快速鍵</span></a></li><li><a href="faq.html"><span class="en">FAQ and troubleshooting</span><span class="zh">常見問題與疑難排解</span></a></li></ul></nav></aside>
+  <main class="docs-main" id="top">
+    <h1><span class="en">Query views</span><span class="zh">查詢視圖</span></h1>
+    <p class="lead"><span class="en">Build boards, card walls, tables and dashboards from note frontmatter, with copy-paste examples.</span><span class="zh">用筆記的 frontmatter 產生看板、卡片牆、表格與儀表板，附可直接複製的範例。</span></p>
+<p class="en">A <em>view</em> is a normal note whose frontmatter says “show me the notes that match this query, as a board / cards / table”. The data stays in your other notes; the view is only a rendering of the result. It updates when those notes change.</p>
+<p class="zh"><em>視圖</em>就是一份普通筆記，只是它的 frontmatter 寫著「把符合這個查詢的筆記，用看板／卡片牆／表格顯示給我」。資料仍留在各自的筆記裡，視圖只是查詢結果的呈現；那些筆記一變，視圖就跟著更新。</p>
+<h2 id="example-notes"><a class="anchor" href="#example-notes" aria-hidden="true">#</a><span class="en">The notes being queried</span><span class="zh">被查詢的筆記</span></h2>
+<p class="en">Each task is an ordinary note with frontmatter fields (the names are up to you):</p>
+<p class="zh">每個任務都是一份普通筆記，欄位名稱由你自訂：</p>
+<pre class="code"><code>---
+title: Dark mode polish
+type: task
+status: doing
+priority: medium
+due: 2026-12-30
+assignee: Marcus
+tags: [design, ui]
+---
+
+Audit contrast on cards and tables.</code></pre>
+<h2 id="board"><a class="anchor" href="#board" aria-hidden="true">#</a><span class="en">Board</span><span class="zh">看板（board）</span></h2>
+<pre class="code"><code>---
+title: Task Board
+view: board
+query:
+  from: Tasks
+  where:
+    type: task
+  group_by: status
+  columns: [todo, doing, review, done]
+  fields: [priority, due, assignee]
+  sort: due
+---
+
+# Task Board
+
+Anything written here is shown above the board.</code></pre>
+<p class="en">One column per value of <code>group_by</code>, each note a card. <code>columns</code> sets the column order and draws those columns even if they are empty; other values that appear in the data are added after them, and notes without the field go to “（未分類）”.</p>
+<p class="zh"><code>group_by</code> 的每個值是一欄，每份筆記是一張卡片。<code>columns</code> 決定欄位順序，且即使是空欄也會畫出來；資料中出現的其他值接在後面，沒有該欄位的筆記歸入「（未分類）」。</p>
+<figure class="docshot"><a href="../img/shot-board.webp" target="_blank" rel="noopener"><img src="../img/shot-board.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Kanban board with todo, doing, review and done columns; card edges are colored by priority" data-alt-en="Kanban board with todo, doing, review and done columns; card edges are colored by priority" data-alt-zh="含 todo、doing、review、done 欄的看板，卡片邊色依優先度區分"></a><figcaption><span class="en">A board built from the example above.</span><span class="zh">依上面範例產生的看板。</span></figcaption></figure>
+<h3 id="drag"><a class="anchor" href="#drag" aria-hidden="true">#</a><span class="en">Drag a card to update the note</span><span class="zh">拖曳卡片來更新筆記</span></h3>
+<p class="en">Drag a card to another column and Velt writes the new value of the <code>group_by</code> field back into that note’s frontmatter. Only that one line changes: field order, comments and the rest of the file stay byte-for-byte the same. If the field does not exist yet, it is added at the end of the frontmatter. If the field is a multi-line value (a nested list or block), Velt refuses and says so instead of risking your file.</p>
+<p class="zh">把卡片拖到另一欄，Velt 會把 <code>group_by</code> 欄位的新值寫回該筆記的 frontmatter。只會改那一行：欄位順序、註解與檔案其餘內容原封不動。欄位還不存在時會加在 frontmatter 結尾；若該欄位是多行值（巢狀清單或區塊），Velt 會拒絕並說明，而不是冒險弄壞檔案。</p>
+<div class="callout callout-warn"><div class="callout-title"><span class="en">Heads-up</span><span class="zh">注意</span></div><div class="en">Dragging modifies the note file on disk. Boards embedded in other notes (dashboards) can be dragged too. Only boards have draggable cards; cards and tables do not.</div><div class="zh">拖曳會直接修改磁碟上的筆記檔案。嵌入在其他筆記（儀表板）裡的看板同樣可以拖曳。只有看板的卡片能拖曳；卡片牆與表格不行。</div></div>
+<h2 id="cards-table"><a class="anchor" href="#cards-table" aria-hidden="true">#</a><span class="en">Cards and table</span><span class="zh">卡片牆與表格</span></h2>
+<pre class="code"><code>---
+title: High Priority
+view: cards          # or: table
+query:
+  from: Tasks
+  where:
+    type: task
+    priority: [high]
+    status: [todo, doing, review]
+  fields: [status, priority, due]
+  sort: due
+---</code></pre>
+<ul class="en"><li><strong>cards:</strong> a wall of cards, each with the note title (a link) and the <code>fields</code> that have a value.</li><li><strong>table:</strong> one row per note. The first column is always the title (a link), followed by one column per entry in <code>fields</code>.</li><li>The title shown is the note’s <code>title</code> frontmatter, or the file name if there is none. Clicking it opens the note.</li><li>The view note’s own body is shown above the view. A note with <code>view:</code> and no <code>layout</code> uses the wide layout automatically. A view never lists itself.</li></ul>
+<ul class="zh"><li><strong>cards：</strong>卡片牆，每張卡片有筆記標題（連結）與有值的 <code>fields</code>。</li><li><strong>table：</strong>每份筆記一列。第一欄固定是標題（連結），之後每個 <code>fields</code> 項目一欄。</li><li>顯示的標題是筆記 frontmatter 的 <code>title</code>，沒有就用檔名。點擊即開啟該筆記。</li><li>視圖筆記自己的正文顯示在視圖上方。有 <code>view:</code> 但沒寫 <code>layout</code> 的筆記會自動用 wide 版型。視圖不會把自己列進結果。</li></ul>
+<h2 id="query-ref"><a class="anchor" href="#query-ref" aria-hidden="true">#</a><span class="en">Query reference</span><span class="zh">query 參考</span></h2>
+<div class="tablewrap en"><table><tr><th>Key</th><th>Meaning</th></tr><tr><td><code>from</code></td><td>Limits which notes are searched. A folder (<code>Tasks</code>) matches notes inside that folder and its sub-folders; a glob like <code>Projects/**</code> or <code>Projects/*/Issues</code> uses <code>**</code> (any depth), <code>*</code> (one level), <code>?</code> (one character). Paths are relative to the vault, case-insensitive. Omit it to search the whole vault.</td></tr><tr><td><code>where</code></td><td>Conditions on frontmatter fields; all of them must hold. See below.</td></tr><tr><td><code>sort</code></td><td>A field name; prefix <code>-</code> for descending (<code>-due</code>). <code>file.name</code> and <code>file.mtime</code> (last modified) also work. Notes missing the field always go last.</td></tr><tr><td><code>limit</code></td><td>Maximum number of results (a positive integer).</td></tr><tr><td><code>fields</code></td><td>Which fields to show on cards / as table columns. <code>file.name</code> and <code>file.path</code> are available too.</td></tr><tr><td><code>group_by</code></td><td>Board only, required: the field that defines the columns.</td></tr><tr><td><code>columns</code></td><td>Board only: the column order.</td></tr></table></div>
+<div class="tablewrap zh"><table><tr><th>鍵</th><th>意義</th></tr><tr><td><code>from</code></td><td>限制搜尋範圍。資料夾（<code>Tasks</code>）會比對該資料夾與其子資料夾內的筆記；glob 如 <code>Projects/**</code> 或 <code>Projects/*/Issues</code> 中，<code>**</code> 跨任意層、<code>*</code> 單層、<code>?</code> 單一字元。路徑相對於 vault、不分大小寫。省略則搜尋整個 vault。</td></tr><tr><td><code>where</code></td><td>對 frontmatter 欄位的條件，全部都要成立。見下。</td></tr><tr><td><code>sort</code></td><td>欄位名稱；前面加 <code>-</code> 為降冪（<code>-due</code>）。也可用 <code>file.name</code>、<code>file.mtime</code>（最後修改時間）。缺少該欄位的筆記一律排最後。</td></tr><tr><td><code>limit</code></td><td>結果上限（正整數）。</td></tr><tr><td><code>fields</code></td><td>卡片／表格要顯示哪些欄位。也可用 <code>file.name</code>、<code>file.path</code>。</td></tr><tr><td><code>group_by</code></td><td>僅看板，必填：決定欄位分組的欄位。</td></tr><tr><td><code>columns</code></td><td>僅看板：欄位順序。</td></tr></table></div>
+<h3 id="where"><a class="anchor" href="#where" aria-hidden="true">#</a><span class="en">where: matching rules</span><span class="zh">where：比對規則</span></h3>
+<pre class="code"><code>where:
+  type: task                 # equals
+  priority: [high, medium]   # a list = any of these
+  tags: design               # if the note's field is a list, "contains"
+  due: "&lt;= 2026-12-31"       # range: &gt;  &lt;  &gt;=  &lt;=  !=
+  status: "!= done"
+  estimate: "&gt;= 3"
+  label: "= &gt;weird"          # '=' prefix: match the text literally</code></pre>
+<ul class="en"><li>Several keys are combined with AND. A list value means “any of”.</li><li>When the note’s field is itself a list (like <code>tags: [a, b]</code>), it matches if the list <em>contains</em> the value.</li><li><strong>Range operators</strong> <code>&gt; &lt; &gt;= &lt;= !=</code> go inside the value as a string, so <em>quote it</em>. Comparison tries number, then date, then text. Unquoted YAML dates such as <code>2026-12-30</code> work.</li><li>A note that lacks the field never matches a range condition (<code>!=</code> also needs the field to exist).</li><li>To match a value that really starts with one of those symbols, write it with the <code>=</code> prefix: <code>"= >weird"</code>.</li><li><code>1</code> and <code>"1"</code> are treated as equal. A range operator with nothing after it (<code>"&lt;"</code>) is an error.</li><li><code>where</code> reads frontmatter fields only. <code>file.*</code> works in <code>sort</code> and <code>fields</code>, not in <code>where</code>.</li></ul>
+<ul class="zh"><li>多個鍵以 AND 結合；值寫成清單代表「任一個」。</li><li>當筆記的欄位本身是清單（如 <code>tags: [a, b]</code>）時，只要清單<em>包含</em>該值就算符合。</li><li><strong>範圍運算子</strong> <code>&gt; &lt; &gt;= &lt;= !=</code> 寫在值的字串裡，所以<em>一定要加引號</em>。比較順序為：數字 → 日期 → 文字。YAML 未加引號的日期（如 <code>2026-12-30</code>）也能用。</li><li>缺少該欄位的筆記不會符合任何範圍條件（<code>!=</code> 也要求欄位存在）。</li><li>想比對的值本身就以這些符號開頭時，用 <code>=</code> 前綴：<code>"= >weird"</code>。</li><li><code>1</code> 與 <code>"1"</code> 視為相同。範圍運算子後面沒有值（<code>"&lt;"</code>）會報錯。</li><li><code>where</code> 只讀 frontmatter 欄位。<code>file.*</code> 可用在 <code>sort</code> 與 <code>fields</code>，不能用在 <code>where</code>。</li></ul>
+<p class="en">Example — tasks due by the end of the year that are not finished yet:</p>
+<p class="zh">範例：年底前到期、還沒完成的任務：</p>
+<pre class="code"><code>---
+title: Due soon
+view: table
+query:
+  from: Tasks
+  where:
+    type: task
+    status: "!= done"
+    due: "&lt;= 2026-12-31"
+  fields: [status, priority, due, assignee]
+  sort: due
+---</code></pre>
+<div class="callout callout-note"><div class="callout-title"><span class="en">Note</span><span class="zh">備註</span></div><div class="en">Mistakes in a view are reported in a clear error panel (unknown <code>view</code> name, missing <code>query</code>, a board without <code>group_by</code>, bad <code>limit</code>…). An empty result says so and tells you to check <code>from</code> / <code>where</code>.</div><div class="zh">視圖的設定有誤時會顯示明確的錯誤面板（不認得的 <code>view</code> 名稱、缺少 <code>query</code>、看板沒有 <code>group_by</code>、<code>limit</code> 不合法…）。結果為空時也會說明並提醒你檢查 <code>from</code>／<code>where</code>。</div></div>
+<div class="callout callout-tip"><div class="callout-title"><span class="en">Tip</span><span class="zh">小技巧</span></div><div class="en">If you changed files outside Velt, the view updates by itself (file watching). The sidebar button ⟳ rebuilds the file tree and the query index manually if you ever need it. Saving inside Velt refreshes the index immediately.</div><div class="zh">在 Velt 外修改檔案時，視圖會自動更新（檔案監看）。若需要手動刷新，可按側邊欄的 ⟳ 重建檔案樹與查詢索引。在 Velt 內儲存會立即更新索引。</div></div>
+<h2 id="dashboards"><a class="anchor" href="#dashboards" aria-hidden="true">#</a><span class="en">Dashboards: embed views into a page</span><span class="zh">儀表板：把視圖嵌進一頁</span></h2>
+<p class="en">Since a view is just a note, you can embed it with <code>![[…]]</code> (the view is shown instead of the note’s text). Combine that with the <code>dashboard</code> layout, which turns every <code>## Heading</code> section into a card in a responsive grid:</p>
+<p class="zh">視圖本身就是筆記，所以可以用 <code>![[…]]</code> 嵌入（顯示的是視圖，而不是筆記文字）。再搭配 <code>dashboard</code> 版型——它會把每個 <code>## 標題</code> 區段變成響應式格線裡的一張卡片：</p>
+<pre class="code"><code>---
+title: Project Dashboard
+layout: dashboard
+---
+
+# Atlas Project Dashboard
+
+## Task board
+
+![[Task Board]]
+
+## High priority
+
+![[High Priority]]</code></pre>
+<figure class="docshot"><a href="../img/shot-dashboard.webp" target="_blank" rel="noopener"><img src="../img/shot-dashboard.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Velt dashboard note with an embedded kanban board and a card wall of high-priority tasks" data-alt-en="Velt dashboard note with an embedded kanban board and a card wall of high-priority tasks" data-alt-zh="Velt 儀表板筆記，內嵌看板與高優先任務卡片牆"></a><figcaption><span class="en">The dashboard above, rendered.</span><span class="zh">上面這個儀表板的渲染結果。</span></figcaption></figure>
+<p class="en">The text before the first <code>##</code> (including the <code>#</code> title) becomes the dashboard header. You can mix views with ordinary text, tables and images under any heading. Embedded boards stay draggable.</p>
+<p class="zh">第一個 <code>##</code> 之前的內容（含 <code>#</code> 標題）會成為儀表板的頁首。每個標題底下可以混放視圖、一般文字、表格與圖片；嵌入的看板仍可拖曳。</p>
+<h2 id="colour"><a class="anchor" href="#colour" aria-hidden="true">#</a><span class="en">Colour cards by field value</span><span class="zh">依欄位值替卡片上色</span></h2>
+<p class="en">Every card and table row carries <code>data-fm-&lt;field&gt;="value"</code> attributes for its frontmatter fields, so plain CSS can colour them. Velt ships with a coloured left edge for <code>priority</code> values <code>high</code> (red), <code>medium</code> (orange) and <code>low</code> (grey). For your own fields, add CSS in a custom layout (see <a href="layouts.html">Layouts</a>):</p>
+<p class="zh">每張卡片與表格列都帶有其 frontmatter 欄位的 <code>data-fm-&lt;欄位&gt;="值"</code> 屬性，因此純 CSS 就能上色。Velt 內建 <code>priority</code> 的 <code>high</code>（紅）、<code>medium</code>（橙）、<code>low</code>（灰）左邊色條。自己的欄位則在自訂版型裡加 CSS（見<a href="layouts.html">版型</a>）：</p>
+<pre class="code"><code>.layout-mine .qv-card[data-fm-status="review"] { background: #fff8e6; }
+.layout-mine .qv-card[data-fm-tags~="design"]  { outline: 1px solid teal; }  /* one item of a list */</code></pre>
+<p class="en">Field names are lower-cased; only fields made of letters, digits, <code>-</code>, <code>_</code> or CJK characters are exposed; list values are joined with spaces (so use <code>~=</code>); empty values and values over 120 characters are skipped.</p>
+<p class="zh">欄位名稱會轉成小寫；只有由英數字、<code>-</code>、<code>_</code> 或中日韓文字組成的欄位會輸出；清單值以空格相接（所以用 <code>~=</code> 比對）；空值與超過 120 字元的值會略過。</p>
+
+<nav class="pager"><a class="prev" href="obsidian-syntax.html"><small><span class="en">Previous</span><span class="zh">上一頁</span></small><span class="en">Obsidian syntax</span><span class="zh">Obsidian 語法</span></a><a class="next" href="layouts.html"><small><span class="en">Next</span><span class="zh">下一頁</span></small><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jerry Lai</span>
+    <a href="../index.html"><span class="en">Home</span><span class="zh">首頁</span></a>
+    <a href="../privacy.html"><span class="en">Privacy policy</span><span class="zh">隱私權政策</span></a>
+    <a href="https://github.com/zackjtl/velt-site/releases"><span class="en">Releases</span><span class="zh">所有版本</span></a>
+  </div>
+</footer>
+
+</body>
+</html>
