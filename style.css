@@ -37,7 +37,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--link); }
-img { max-width: 100%; }
+img { max-width: 100%; height: auto; }
 code { background: rgba(127,127,127,.16); padding: .1em .38em; border-radius: 6px; font-size: .9em; }
 
 /* language toggle: markup carries both languages; the active one is chosen by <html lang> */
@@ -105,7 +105,7 @@ h2::after { /* hand-drawn-ish brush arc under headings */
 /* screenshots */
 .shot-grid { display: grid; gap: 22px; grid-template-columns: repeat(2, 1fr); }
 .shot-grid .hero { grid-column: 1 / -1; }
-.shots img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
 @media (max-width: 640px) { .shot-grid { grid-template-columns: 1fr; } }
 .shots figure { margin: 0; }
 .shots figcaption { margin-top: 8px; color: var(--muted); font-size: .9rem; text-align: center; }
