@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="stylesheet" href="../style.css?v=3">
 <link rel="stylesheet" href="docs.css?v=1">
-<script src="../lang.js?v=3"></script>
+<script src="../lang.js?v=4"></script>
 <script src="docs.js?v=1" defer></script>
 </head>
 <body>
@@ -68,7 +68,7 @@ query:
 Anything written here is shown above the board.</code></pre>
 <p class="en">One column per value of <code>group_by</code>, each note a card. <code>columns</code> sets the column order and draws those columns even if they are empty; other values that appear in the data are added after them, and notes without the field go to “(Uncategorized)”.</p>
 <p class="zh"><code>group_by</code> 的每個值是一欄，每份筆記是一張卡片。<code>columns</code> 決定欄位順序，且即使是空欄也會畫出來；資料中出現的其他值接在後面，沒有該欄位的筆記歸入「（未分類）」。</p>
-<figure class="docshot"><a href="../img/shot-board.webp" target="_blank" rel="noopener"><img src="../img/shot-board.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Kanban board with todo, doing, review and done columns; card edges are colored by priority" data-alt-en="Kanban board with todo, doing, review and done columns; card edges are colored by priority" data-alt-zh="含 todo、doing、review、done 欄的看板，卡片邊色依優先度區分"></a><figcaption><span class="en">A board built from the example above.</span><span class="zh">依上面範例產生的看板。</span></figcaption></figure>
+<figure class="docshot"><a href="../img/en/shot-board.webp" target="_blank" rel="noopener"><img src="../img/en/shot-board.webp" data-src-en="../img/en/shot-board.webp" data-src-zh="../img/zh-TW/shot-board.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Kanban board with todo, doing, review and done columns; card edges are colored by priority" data-alt-en="Kanban board with todo, doing, review and done columns; card edges are colored by priority" data-alt-zh="含 todo、doing、review、done 欄的看板，卡片邊色依優先度區分"></a><figcaption><span class="en">A board built from the example above.</span><span class="zh">依上面範例產生的看板。</span></figcaption></figure>
 <h3 id="drag"><a class="anchor" href="#drag" aria-hidden="true">#</a><span class="en">Drag a card to update the note</span><span class="zh">拖曳卡片來更新筆記</span></h3>
 <p class="en">Drag a card to another column and Velt writes the new value of the <code>group_by</code> field back into that note’s frontmatter. Only that one line changes: field order, comments and the rest of the file stay byte-for-byte the same. If the field does not exist yet, it is added at the end of the frontmatter. If the field is a multi-line value (a nested list or block), Velt refuses and says so instead of risking your file.</p>
 <p class="zh">把卡片拖到另一欄，Velt 會把 <code>group_by</code> 欄位的新值寫回該筆記的 frontmatter。只會改那一行：欄位順序、註解與檔案其餘內容原封不動。欄位還不存在時會加在 frontmatter 結尾；若該欄位是多行值（巢狀清單或區塊），Velt 會拒絕並說明，而不是冒險弄壞檔案。</p>
@@ -135,7 +135,7 @@ layout: dashboard
 ## High priority
 
 ![[High Priority]]</code></pre>
-<figure class="docshot"><a href="../img/shot-dashboard.webp" target="_blank" rel="noopener"><img src="../img/shot-dashboard.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Velt dashboard note with an embedded kanban board and a card wall of high-priority tasks" data-alt-en="Velt dashboard note with an embedded kanban board and a card wall of high-priority tasks" data-alt-zh="Velt 儀表板筆記，內嵌看板與高優先任務卡片牆"></a><figcaption><span class="en">The dashboard above, rendered.</span><span class="zh">上面這個儀表板的渲染結果。</span></figcaption></figure>
+<figure class="docshot"><a href="../img/en/shot-dashboard.webp" target="_blank" rel="noopener"><img src="../img/en/shot-dashboard.webp" data-src-en="../img/en/shot-dashboard.webp" data-src-zh="../img/zh-TW/shot-dashboard.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Velt dashboard note with an embedded kanban board and a card wall of high-priority tasks" data-alt-en="Velt dashboard note with an embedded kanban board and a card wall of high-priority tasks" data-alt-zh="Velt 儀表板筆記，內嵌看板與高優先任務卡片牆"></a><figcaption><span class="en">The dashboard above, rendered.</span><span class="zh">上面這個儀表板的渲染結果。</span></figcaption></figure>
 <p class="en">The text before the first <code>##</code> (including the <code>#</code> title) becomes the dashboard header. You can mix views with ordinary text, tables and images under any heading. Embedded boards stay draggable.</p>
 <p class="zh">第一個 <code>##</code> 之前的內容（含 <code>#</code> 標題）會成為儀表板的頁首。每個標題底下可以混放視圖、一般文字、表格與圖片；嵌入的看板仍可拖曳。</p>
 <h2 id="colour"><a class="anchor" href="#colour" aria-hidden="true">#</a><span class="en">Colour cards by field value</span><span class="zh">依欄位值替卡片上色</span></h2>

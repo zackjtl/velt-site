@@ -15,6 +15,13 @@
     if (t) t.textContent = t.getAttribute(l === "en" ? "data-en" : "data-zh") || t.textContent;
     var imgs = document.querySelectorAll("img[data-alt-en]");
     for (var i = 0; i < imgs.length; i++) imgs[i].alt = imgs[i].getAttribute(l === "en" ? "data-alt-en" : "data-alt-zh");
+    var shots = document.querySelectorAll("img[data-src-en]");
+    for (var j = 0; j < shots.length; j++) {
+      var src = shots[j].getAttribute(l === "en" ? "data-src-en" : "data-src-zh");
+      if (shots[j].getAttribute("src") !== src) shots[j].setAttribute("src", src);
+      var link = shots[j].parentNode;
+      if (link && link.tagName === "A") link.setAttribute("href", src);
+    }
     var b = document.getElementById("lang-btn");
     if (b) {
       b.textContent = l === "en" ? "繁體中文" : "English";
