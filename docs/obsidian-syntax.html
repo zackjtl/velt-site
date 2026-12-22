@@ -64,6 +64,32 @@ that spans several lines.
 <p class="en">Text between <code>%%</code> markers is not displayed, both inline and as a multi-line block. An opening <code>%%</code> that is never closed is treated as ordinary text, so it cannot swallow the rest of your note.</p>
 <p class="zh"><code>%%</code> 之間的文字不會顯示，行內與多行區塊都可以。沒有收尾的 <code>%%</code> 會被當成一般文字，不會把後面整份筆記吞掉。</p>
 
+<h2 id="footnotes"><a class="anchor" href="#footnotes" aria-hidden="true">#</a><span class="en">Footnotes</span><span class="zh">註腳</span></h2>
+<div class="callout callout-note"><div class="callout-title"><span class="en">Coming in the next version</span><span class="zh">下一版推出</span></div><div class="en">Footnote support is <strong>coming in the next version</strong> (after 0.1.3). It is not in the version you can download today.</div><div class="zh">註腳功能<strong>將在下一個版本（0.1.3 之後）推出</strong>，目前可下載的版本還沒有。</div></div>
+<pre class="code"><code>A claim that needs a source.[^1] Another one.[^book]
+An inline footnote.^[Written right where it is used.]
+
+[^1]: The first source.
+
+    Indent by four spaces to add more paragraphs.
+[^book]: Named labels work too.</code></pre>
+<ul class="en"><li>References become superscript numbers, numbered in the order they are first used. The footnotes are listed at the end of the note, each with a link back to where it was used.</li><li>Hover over a number, or click it, to read the footnote in a small popover. From the keyboard, <kbd>Tab</kbd> to the number and press <kbd>Enter</kbd>; <kbd>Esc</kbd> closes it.</li><li>An embedded note keeps its own footnotes inside the embed box, so numbers never collide. Printing keeps footnotes at the end.</li></ul>
+<ul class="zh"><li>引用處顯示為上標數字，依第一次引用的順序編號。註腳列在筆記結尾，每則都有回到引用處的連結。</li><li>滑鼠停在數字上或點一下，會以小窗顯示註腳內容。用鍵盤時以 <kbd>Tab</kbd> 移到數字上按 <kbd>Enter</kbd>，<kbd>Esc</kbd> 關閉。</li><li>嵌入的筆記，註腳留在自己的嵌入框內，編號不會互撞。列印時註腳印在最後。</li></ul>
+<h2 id="block-ids"><a class="anchor" href="#block-ids" aria-hidden="true">#</a><span class="en">Block ids</span><span class="zh">區塊 id</span></h2>
+<div class="callout callout-note"><div class="callout-title"><span class="en">Coming in the next version</span><span class="zh">下一版推出</span></div><div class="en">Block ids are <strong>coming in the next version</strong> (after 0.1.3). It is not in the version you can download today.</div><div class="zh">區塊 id <strong>將在下一個版本（0.1.3 之後）推出</strong>，目前可下載的版本還沒有。</div></div>
+<pre class="code"><code>A paragraph you want to link to. ^key-point
+
+- A list item ^step-1
+
+&gt; A quote or callout: put the id at the end of its last line. ^quote-1
+
+| A | B |
+|---|---|
+| 1 | 2 |
+
+^table-1</code></pre>
+<p class="en">An id is made of Latin letters, digits and <code>-</code>. Put it at the end of a paragraph, list item, quote or callout, or on its own line after a table, code block or list. It is hidden in read mode. See <a href="links-embeds.html#block-links">Block links</a> for linking and embedding.</p>
+<p class="zh">id 只能用英文字母、數字與 <code>-</code>。放在段落、清單項目、引用或 callout 的行尾，或放在表格、程式碼區塊、清單之後單獨一行。閱讀模式不顯示。連結與嵌入方式見<a href="links-embeds.html#block-links">區塊連結</a>。</p>
 <nav class="pager"><a class="prev" href="links-embeds.html"><small><span class="en">Previous</span><span class="zh">上一頁</span></small><span class="en">Links and embeds</span><span class="zh">連結與嵌入</span></a><a class="next" href="query-views.html"><small><span class="en">Next</span><span class="zh">下一頁</span></small><span class="en">Query views</span><span class="zh">查詢視圖</span></a></nav>
   </main>
 </div>
