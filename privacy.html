@@ -29,7 +29,7 @@
 <ul class="meta">
   <li>Publisher: Jerry Lai</li>
   <li>Contact: <a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a></li>
-  <li>Effective date: 2026-12-21</li>
+  <li>Effective date: 2026-12-23</li>
 </ul>
 
 <h3>Summary</h3>
@@ -40,11 +40,11 @@
 <thead><tr><th>Data</th><th>Purpose</th><th>Where it lives</th></tr></thead>
 <tbody>
 <tr><td>Markdown files, images and attachments in the "vault" folder you choose</td><td>Show the file tree, render, query views, edit and save</td><td>Your own file system; Velt reads/writes only when you act</td></tr>
-<tr><td>Path of the last opened vault folder</td><td>Reopen it on next launch</td><td>Local storage of the embedded WebView (localStorage), on your device only</td></tr>
-<tr><td>Custom layouts/CSS in the vault's <code>.mdview/</code> folder (if you create them)</td><td>Apply your custom appearance</td><td>Files in your vault</td></tr>
+<tr><td>Paths of vault folders you opened, tabs, recent notes and commands, panel and language preferences</td><td>Restore them on next launch</td><td>Local storage of the embedded WebView (localStorage), on your device only</td></tr>
+<tr><td>Custom layouts/CSS in the vault's <code>.mdview/</code> folder (if you create them) and vault settings</td><td>Apply your custom appearance, attachment and daily-note settings</td><td>Files in your vault</td></tr>
 </tbody>
 </table>
-<p>Velt writes files only for actions you take explicitly: saving an open note, creating a note, rename/move (and the resulting link rewrites), and writing a board card's frontmatter value after a drag. Deleting moves items to the system Recycle Bin.</p>
+<p>Velt writes files only for actions you take explicitly: saving a note, creating a note or daily note, editing properties or ticking a task, pasting or dropping an attachment, rename/move (and the resulting link rewrites), dragging a board card, and changing vault settings. Deleting moves items to the system Recycle Bin.</p>
 
 <h3>2. What we do not do</h3>
 <ul>
@@ -61,11 +61,11 @@
 <li><strong>Remote images</strong>: if a Markdown file contains an <code>https://</code> image URL, the embedded WebView requests it from that host when the document is shown; that host may see your IP address and ordinary request metadata.</li>
 <li><strong>External links</strong>: clicking an <code>http(s)</code> link opens it in your default browser; what happens next is governed by that site and browser.</li>
 <li><strong>WebView2 runtime</strong>: Velt renders with Microsoft Edge WebView2. Its own data handling (cache, Microsoft-provided updates) is governed by the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a> and is outside Velt's control.</li>
-<li><strong>Microsoft Store version</strong>: if installed from the Microsoft Store, downloads and updates are handled by the Store (the update check above is not used) under Microsoft's terms and privacy statement.</li>
+<li><strong>Microsoft Store version</strong>: if installed from the Microsoft Store, downloads and updates are handled by the Store; this version does not contain the update check above and does not contact <code>github.com</code> for updates. Microsoft may process installation and usage data under its own terms and privacy statement, and gives the publisher aggregated statistics that do not identify you (for example download and crash counts).</li>
 </ul>
 
 <h3>4. Retention and deletion</h3>
-<p>Your documents stay in your file system under your control. Uninstalling Velt removes the remembered vault path (stored in the app's local WebView data). We hold no server-side data to delete.</p>
+<p>Your documents stay in your file system under your control. The paths and preferences Velt remembers are stored in its local WebView data: uninstalling the Microsoft Store version removes them; for the direct-download version, tick the option to delete application data when uninstalling, or delete <code>%LOCALAPPDATA%\com.velt.app</code> yourself. We hold no server-side data to delete.</p>
 
 <h3>5. Children</h3>
 <p>Velt collects no data from anyone, including children under 13.</p>
@@ -83,7 +83,7 @@
 <ul class="meta">
   <li>發行者：Jerry Lai</li>
   <li>聯絡信箱：<a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a></li>
-  <li>生效日期：2026-12-21</li>
+  <li>生效日期：2026-12-23</li>
 </ul>
 
 <h3>一句話摘要</h3>
@@ -94,11 +94,11 @@
 <thead><tr><th>資料</th><th>用途</th><th>儲存位置</th></tr></thead>
 <tbody>
 <tr><td>您選擇的「vault」資料夾內的 Markdown 檔案、圖片與附件</td><td>顯示檔案樹、渲染、查詢視圖、編輯與儲存</td><td>您自己的檔案系統；Velt 只在您操作時讀寫</td></tr>
-<tr><td>最後開啟的 vault 資料夾路徑</td><td>下次啟動時自動重開</td><td>應用程式內建 WebView 的本機儲存（localStorage），僅存於本機</td></tr>
-<tr><td>vault 內 <code>.mdview/</code> 資料夾的自訂版型／CSS（若您自行建立）</td><td>套用您的自訂外觀</td><td>您 vault 內的檔案</td></tr>
+<tr><td>開啟過的 vault 資料夾路徑、分頁、最近開啟的筆記與命令、面板與語言偏好</td><td>下次啟動時還原</td><td>應用程式內建 WebView 的本機儲存（localStorage），僅存於本機</td></tr>
+<tr><td>vault 內 <code>.mdview/</code> 資料夾的自訂版型／CSS（若您自行建立）與 vault 設定</td><td>套用您的自訂外觀、附件與每日筆記設定</td><td>您 vault 內的檔案</td></tr>
 </tbody>
 </table>
-<p>Velt 對檔案的寫入僅限於您明確的操作：儲存已開啟的筆記、新增筆記、改名／移動（並依此更新連結）、看板拖曳寫回 frontmatter。刪除是移到系統資源回收桶。</p>
+<p>Velt 對檔案的寫入僅限於您明確的操作：儲存筆記、新增筆記與每日筆記、編輯屬性或勾選任務、貼上或拖入附件、改名／移動（並依此更新連結）、看板拖曳寫回，以及變更 vault 設定。刪除是移到系統資源回收桶。</p>
 
 <h3>2. 我們不做的事</h3>
 <ul>
@@ -115,11 +115,11 @@
 <li><strong>外部圖片</strong>：若您的 Markdown 內含 <code>https://</code> 圖片網址，顯示該文件時，內建的 WebView 會向該圖片所在的伺服器請求圖片，該伺服器可能因此看到您的 IP 位址與一般瀏覽器請求資訊。</li>
 <li><strong>外部連結</strong>：點擊文件中的 <code>http(s)</code> 連結時，會交由系統預設瀏覽器開啟；之後的資料處理由該網站與瀏覽器決定。</li>
 <li><strong>WebView2 執行階段</strong>：Velt 使用 Microsoft Edge WebView2 顯示內容。WebView2 本身的資料處理（例如其快取、Microsoft 提供的更新機制）受 <a href="https://privacy.microsoft.com/privacystatement">Microsoft 隱私權聲明</a> 規範，不由 Velt 控制。</li>
-<li><strong>Microsoft Store 版本</strong>：若從 Microsoft Store 安裝，下載與更新由 Microsoft Store 處理（不使用上述更新檢查），受 Microsoft 的條款與隱私權聲明規範。</li>
+<li><strong>Microsoft Store 版本</strong>：若從 Microsoft Store 安裝，下載與更新由 Microsoft Store 處理；此版本不含上述更新檢查，也不會為了更新連線到 <code>github.com</code>。Microsoft 可能依其條款與隱私權聲明處理安裝與使用資料，並向發行者提供不具名的彙總統計（例如下載次數與當機次數）。</li>
 </ul>
 
 <h3>4. 資料保存與刪除</h3>
-<p>您的文件始終在您的檔案系統中，由您完全掌控。要清除 Velt 記住的 vault 路徑，解除安裝應用程式即可（會一併移除其本機 WebView 資料）。我們沒有伺服器端資料可供刪除。</p>
+<p>您的文件始終在您的檔案系統中，由您完全掌控。Velt 記住的路徑與偏好存在本機 WebView 資料中：Microsoft Store 版解除安裝時會一併移除；直接下載版請在解除安裝時勾選刪除應用程式資料，或自行刪除 <code>%LOCALAPPDATA%\com.velt.app</code>。我們沒有伺服器端資料可供刪除。</p>
 
 <h3>5. 兒童</h3>
 <p>Velt 不蒐集任何人的資料，包含 13 歲以下兒童。</p>
