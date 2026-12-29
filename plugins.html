@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Plugins — Velt" data-zh="外掛 — Velt">Plugins — Velt</title>
+<meta name="description" content="Plugins for Velt: add panels, tabs, commands and code-block cards. Download Reading Stats, a sandboxed plugin that shows word count, reading time and an outline.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://zackjtl.github.io/velt-site/plugins.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="docs/docs.css?v=1">
+<script src="lang.js?v=4"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.png" alt="" width="30" height="30">Velt</a>
+    <nav class="main">
+      <a class="hide-sm" href="index.html#features"><span class="en">Features</span><span class="zh">功能</span></a>
+      <a class="hide-sm" href="plugins.html" aria-current="page"><span class="en">Plugins</span><span class="zh">外掛</span></a>
+      <a href="docs/"><span class="en">Docs</span><span class="zh">使用說明</span></a>
+      <a href="index.html#download"><span class="en">Download</span><span class="zh">下載</span></a>
+      <button id="lang-btn" class="lang-btn" type="button">繁體中文</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <h1><span class="en">Plugins</span><span class="zh">外掛</span></h1>
+    <p class="pitch">
+      <span class="en">Velt does not ship with any plugins installed. Add the ones you want: a side panel, a custom tab, a command, or a card that appears wherever you write a code block. Every plugin runs in a sandbox and asks for permissions you can read before you trust it.</span>
+      <span class="zh">Velt 安裝後不附帶任何外掛，需要什麼再自己加：側邊面板、自訂分頁、命令，或是在你寫的程式碼區塊位置顯示的卡片。每個外掛都在沙盒裡執行，並且在你信任它之前，會先列出它要求的權限讓你看過。</span>
+    </p>
+  </div>
+</section>
+
+<section class="alt" id="reading-stats">
+  <div class="wrap">
+    <h2><span class="en">Reading Stats</span><span class="zh">Reading Stats（閱讀統計）</span></h2>
+    <p>
+      <span class="en">A sample plugin that shows how much you have written and how long a note takes to read. Version 1.0.0, needs Velt 0.1.5 or newer.</span>
+      <span class="zh">示範外掛：顯示你寫了多少字、一篇筆記要讀多久。版本 1.0.0，需要 Velt 0.1.5 或更新版本。</span>
+    </p>
+    <div class="grid">
+      <div class="card"><h3><span class="en">Side panel</span><span class="zh">側邊面板</span></h3>
+        <p><span class="en">Live word count for the open note (Chinese and English counted separately), estimated reading time and a heading outline. It follows your light or dark theme and your language.</span><span class="zh">即時顯示目前筆記的字數（中文與英文分開統計）、預估閱讀時間與標題大綱，並跟著淺色／深色主題與介面語言切換。</span></p></div>
+      <div class="card"><h3><span class="en">Vault overview tab</span><span class="zh">Vault 總覽分頁</span></h3>
+        <p><span class="en">A tab that lists the notes and tag counts in your vault. Click a note to open it; Ctrl-click opens it in a new tab.</span><span class="zh">一個分頁，列出 vault 裡的筆記與標籤統計。點筆記就會開啟，Ctrl+點擊則開在新分頁。</span></p></div>
+      <div class="card"><h3><span class="en">Stats card in your notes</span><span class="zh">筆記內的統計卡片</span></h3>
+        <p><span class="en">Write a code block with the language <code>reading-stats</code> and the word <code>current</code> inside, and a statistics card appears in its place.</span><span class="zh">寫一個語言為 <code>reading-stats</code>、內容為 <code>current</code> 的程式碼區塊，就會在原處顯示統計卡片。</span></p></div>
+    </div>
+
+    <p style="margin-top:1.6rem">
+      <a class="btn" href="plugins/reading-stats-1.0.0.zip" download>
+        <span class="en">Download Reading Stats</span><span class="zh">下載 Reading Stats</span>
+        <small>v1.0.0 · 10 KB · .zip</small>
+      </a>
+    </p>
+    <p class="sub">
+      <span class="en">SHA-256: <code>14b92e0855b21a67efcaa980db57f409c06e704d4e4fa1425a9b0adfb5d576dd</code></span>
+      <span class="zh">SHA-256：<code>14b92e0855b21a67efcaa980db57f409c06e704d4e4fa1425a9b0adfb5d576dd</code></span>
+    </p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2><span class="en">Install a plugin</span><span class="zh">安裝外掛</span></h2>
+    <ol>
+      <li>
+        <span class="en">Unzip the download so you have a folder named <code>reading-stats</code>, then copy that whole folder into <code>&lt;your vault&gt;/.mdview/plugins/</code>. The plugin then works in that vault only.</span>
+        <span class="zh">解壓縮後會得到名為 <code>reading-stats</code> 的資料夾，把整個資料夾複製到 <code>&lt;你的 vault&gt;/.mdview/plugins/</code>。這樣外掛只對該 vault 有效。</span>
+      </li>
+      <li>
+        <span class="en">In Velt, open <strong>Extensions → Plugins</strong> (or press <kbd>Ctrl</kbd>+<kbd>P</kbd> and run <em>Manage external plugins…</em>).</span>
+        <span class="zh">在 Velt 開啟<strong>擴充 → 外部外掛</strong>（或按 <kbd>Ctrl</kbd>+<kbd>P</kbd>，執行<em>管理外部外掛…</em>）。</span>
+      </li>
+      <li>
+        <span class="en">Restricted Mode is on by default. Choose <strong>Disable Restricted Mode</strong>, then <strong>Trust &amp; Enable</strong> on Reading Stats. Velt shows the plugin&rsquo;s location, its SHA-256 fingerprint and its permissions in a system dialog; enable it only if they look right.</span>
+        <span class="zh">安全模式（Restricted Mode）預設為開啟。請選「關閉安全模式」，再對 Reading Stats 選「授權並啟用」。Velt 會用系統對話框顯示外掛的位置、SHA-256 指紋與權限，確認無誤再啟用。</span>
+      </li>
+      <li>
+        <span class="en">Open the panel or the overview tab from the same dialog, or add the <code>reading-stats</code> code block to a note.</span>
+        <span class="zh">在同一個對話框開啟面板或總覽分頁，或在筆記裡加入 <code>reading-stats</code> 程式碼區塊。</span>
+      </li>
+    </ol>
+
+    <div class="callout callout-note"><div class="callout-title"><span class="en">What Reading Stats is allowed to do</span><span class="zh">Reading Stats 被允許做什麼</span></div>
+      <div class="en">It asks to read your notes and the vault&rsquo;s file list, register commands, process code blocks, show a panel and a tab, receive app events and keep its own small settings. It does not ask for permission to write or change your notes.</div>
+      <div class="zh">它要求的權限是：讀取筆記與 vault 檔案清單、註冊命令、處理程式碼區塊、顯示面板與分頁、接收應用程式事件，以及保存自己的少量設定。它不要求寫入或修改你的筆記。</div></div>
+
+    <div class="callout callout-warn"><div class="callout-title"><span class="en">Only trust plugins you can verify</span><span class="zh">只信任你能確認來源的外掛</span></div>
+      <div class="en">A plugin is code. Velt runs it in a sandbox and remembers a fingerprint of what you approved, so a plugin that changes later has to be approved again.</div>
+      <div class="zh">外掛就是程式碼。Velt 會在沙盒中執行它，並記住你核准當時的內容指紋；外掛內容之後若有變動，需要重新核准。</div></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jerry Lai</span>
+    <a href="docs/"><span class="en">Docs</span><span class="zh">使用說明</span></a>
+    <a href="privacy.html"><span class="en">Privacy policy</span><span class="zh">隱私權政策</span></a>
+    <a href="https://github.com/zackjtl/velt-site/releases"><span class="en">Releases</span><span class="zh">所有版本</span></a>
+    <span class="sp"><span class="en">No tracking, no cookies, no external requests on this page.</span><span class="zh">本頁沒有追蹤、沒有 cookie、沒有外部請求。</span></span>
+  </div>
+</footer>
+
+</body>
+</html>
