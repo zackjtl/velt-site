@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Canvas whiteboards — Velt Docs" data-zh="Canvas 白板 — Velt 使用說明">Canvas whiteboards — Velt Docs</title>
+<meta name="description" content="Arrange notes, images, links and text on a whiteboard, and connect them with lines.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://zackjtl.github.io/velt-site/docs/canvas.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="docs.css?v=1">
+<script src="../lang.js?v=4"></script>
+<script src="docs.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="30" height="30">Velt</a>
+    <nav class="main">
+      <a class="hide-sm" href="../index.html#layouts"><span class="en">Features</span><span class="zh">功能</span></a>
+      <a class="hide-sm" href="./" aria-current="page"><span class="en">Docs</span><span class="zh">使用說明</span></a>
+      <a href="../index.html#download"><span class="en">Download</span><span class="zh">下載</span></a>
+      <button id="lang-btn" class="lang-btn" type="button">繁體中文</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs wrap">
+  <button class="docs-menu-btn" id="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav"><span class="en">☰ Docs menu</span><span class="zh">☰ 說明目錄</span></button>
+  <aside class="docs-side"><nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul><li><a href="./"><span class="en">Overview</span><span class="zh">總覽</span></a></li><li><a href="getting-started.html"><span class="en">Getting started</span><span class="zh">快速上手</span></a></li><li><a href="writing-notes.html"><span class="en">Writing notes</span><span class="zh">撰寫筆記</span></a></li><li><a href="links-embeds.html"><span class="en">Links and embeds</span><span class="zh">連結與嵌入</span></a></li><li><a href="obsidian-syntax.html"><span class="en">Obsidian syntax</span><span class="zh">Obsidian 語法</span></a></li><li><a href="canvas.html" class="active" aria-current="page"><span class="en">Canvas whiteboards</span><span class="zh">Canvas 白板</span></a></li><li><a href="query-views.html"><span class="en">Query views</span><span class="zh">查詢視圖</span></a></li><li><a href="layouts.html"><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></a></li><li><a href="search-and-more.html"><span class="en">Quick switcher, command palette, search, file watching, dark mode, printing</span><span class="zh">快速切換器、命令面板、搜尋、檔案監看、深色模式、列印</span></a></li><li><a href="updates.html"><span class="en">Updates and privacy</span><span class="zh">更新與隱私</span></a></li><li><a href="shortcuts.html"><span class="en">Keyboard shortcuts</span><span class="zh">鍵盤快速鍵</span></a></li><li><a href="faq.html"><span class="en">FAQ and troubleshooting</span><span class="zh">常見問題與疑難排解</span></a></li></ul></nav></aside>
+  <main class="docs-main" id="top">
+    <h1><span class="en">Canvas whiteboards</span><span class="zh">Canvas 白板</span></h1>
+    <p class="lead"><span class="en">Arrange notes, images, links and text on a whiteboard, and connect them with lines.</span><span class="zh">在白板上排列筆記、圖片、連結與文字，再用線把它們連起來。</span></p>
+<p class="en">A whiteboard is a <code>.canvas</code> file in your vault, in the open JSON Canvas 1.0 format. Velt opens, creates and edits these files, and keeps extra fields written by other tools when it saves.</p>
+<p class="zh">白板是 vault 裡的一個 <code>.canvas</code> 檔，採用開放的 JSON Canvas 1.0 格式。Velt 可以開啟、新建與編輯，存檔時也會保留其他工具寫入的額外欄位。</p>
+<figure class="docshot"><a href="../img/en/feature-canvas.webp" target="_blank" rel="noopener"><img src="../img/en/feature-canvas.webp" data-src-en="../img/en/feature-canvas.webp" data-src-zh="../img/zh-TW/feature-canvas.webp" width="2000" height="1036" style="aspect-ratio:2000/1036" loading="lazy" decoding="async" alt="A Velt whiteboard with a note, a link, two text cards, an image and a to-do list joined by labelled lines" data-alt-en="A Velt whiteboard with a note, a link, two text cards, an image and a to-do list joined by labelled lines" data-alt-zh="Velt 白板：筆記、連結、兩張文字卡片、圖片與待辦清單，以帶標籤的線相連"></a><figcaption><span class="en">A whiteboard with all four kinds of items: text, files, a link and groups.</span><span class="zh">一張用到四種項目的白板：文字、檔案、連結與群組。</span></figcaption></figure>
+<h2 id="create"><a class="anchor" href="#create" aria-hidden="true">#</a><span class="en">Create or open a whiteboard</span><span class="zh">新建或開啟白板</span></h2>
+<ul class="en"><li><strong>Create</strong>: choose <strong>＋ → New canvas</strong> in the sidebar, right-click a folder and choose <strong>New canvas here</strong>, or run <strong>New canvas</strong> from the command palette.</li><li><strong>Open</strong>: click the <code>.canvas</code> file in the file tree, or find it with the quick switcher.</li><li><strong>Link from a note</strong>: write <code>[[Board.canvas]]</code>. <code>![[Board.canvas]]</code> shows a card that opens the whiteboard; it does not draw the board inside the note.</li></ul>
+<ul class="zh"><li><strong>新建</strong>：在側欄選<strong>＋ → 新增畫布</strong>、在資料夾上按右鍵選<strong>在此資料夾新增畫布</strong>，或從命令面板執行<strong>新增畫布</strong>。</li><li><strong>開啟</strong>：在檔案樹點選 <code>.canvas</code> 檔，或用快速切換器尋找。</li><li><strong>從筆記連過來</strong>：寫 <code>[[白板.canvas]]</code>。<code>![[白板.canvas]]</code> 會顯示一張可開啟白板的卡片，不會把整張白板畫在筆記裡。</li></ul>
+<h2 id="items"><a class="anchor" href="#items" aria-hidden="true">#</a><span class="en">What you can put on it</span><span class="zh">可以放什麼</span></h2>
+<div class="tablewrap en"><table><tr><th>Item</th><th>What it does</th></tr><tr><td>Text</td><td>Markdown text. Double-click to edit it.</td></tr><tr><td>File</td><td>A file from your vault. Notes show their content, and you can limit a card to one heading or block. Images show a preview. Other files show a card that opens them.</td></tr><tr><td>Link</td><td>An <code>http://</code> or <code>https://</code> address that opens in your browser.</td></tr><tr><td>Group</td><td>A labelled frame. Moving it also moves the items inside.</td></tr></table></div>
+<div class="tablewrap zh"><table><tr><th>項目</th><th>說明</th></tr><tr><td>文字</td><td>Markdown 文字，雙擊即可編輯。</td></tr><tr><td>檔案</td><td>vault 裡的檔案。筆記會直接顯示內容，也可以只顯示某個標題或區塊；圖片會顯示預覽；其他檔案則顯示可開啟的卡片。</td></tr><tr><td>連結</td><td><code>http://</code> 或 <code>https://</code> 網址，會在瀏覽器開啟。</td></tr><tr><td>群組</td><td>有名稱的外框，移動時會一併帶動框內的項目。</td></tr></table></div>
+<h2 id="connect"><a class="anchor" href="#connect" aria-hidden="true">#</a><span class="en">Connect items</span><span class="zh">用線連起來</span></h2>
+<p class="en">Move the pointer to the edge of an item, then drag from one of the four dots to another item. Select a line to add a label, change its colour or choose the arrow direction. Drag either end to reconnect it.</p>
+<p class="zh">把游標移到項目邊緣，從四個圓點之一拖到另一個項目即可連線。選取線條後，可以加上標籤、換顏色或選擇箭頭方向；拖曳任一端點可改接到別的項目。</p>
+<h2 id="move"><a class="anchor" href="#move" aria-hidden="true">#</a><span class="en">Move around and arrange</span><span class="zh">瀏覽與排列</span></h2>
+<div class="tablewrap en"><table><tr><th>To do this</th><th>Do this</th></tr><tr><td>Pan</td><td>Drag empty space in Pan mode, hold <kbd>Space</kbd> and drag, or drag with the middle button</td></tr><tr><td>Zoom</td><td>Mouse wheel (10% to 400%). Over a card that scrolls, hold <kbd>Ctrl</kbd>/<kbd>Cmd</kbd></td></tr><tr><td>See everything</td><td><strong>Fit</strong>, bottom right</td></tr><tr><td>Select several items</td><td><kbd>Shift</kbd>+click, or drag a box in Select mode</td></tr><tr><td>Resize</td><td>Drag the handles of a selected item</td></tr><tr><td>Line things up</td><td>Turn on <strong>Snap</strong></td></tr><tr><td>Delete</td><td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td></tr><tr><td>Undo / redo</td><td><kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td></tr></table></div>
+<div class="tablewrap zh"><table><tr><th>想做的事</th><th>操作</th></tr><tr><td>平移</td><td>在平移模式拖曳空白處、按住 <kbd>Space</kbd> 拖曳，或用滑鼠中鍵拖曳</td></tr><tr><td>縮放</td><td>滑鼠滾輪（10% 到 400%）；游標在可捲動的卡片上時，按住 <kbd>Ctrl</kbd>/<kbd>Cmd</kbd></td></tr><tr><td>看到全部內容</td><td>右下角的<strong>符合視窗</strong></td></tr><tr><td>選取多個項目</td><td><kbd>Shift</kbd>＋點擊，或在選取模式拖曳框選</td></tr><tr><td>調整大小</td><td>拖曳已選取項目的控制點</td></tr><tr><td>對齊</td><td>開啟<strong>對齊格線</strong></td></tr><tr><td>刪除</td><td><kbd>Delete</kbd> 或 <kbd>Backspace</kbd></td></tr><tr><td>復原／重做</td><td><kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Z</kbd>／<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td></tr></table></div>
+<h2 id="save"><a class="anchor" href="#save" aria-hidden="true">#</a><span class="en">Save</span><span class="zh">儲存</span></h2>
+<p class="en">Press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>S</kbd> or <strong>Save</strong> in the toolbar. Whiteboards are not saved automatically; a <code>●</code> marks unsaved changes. A whiteboard file can be up to 10 MB.</p>
+<p class="zh">按 <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>S</kbd> 或工具列的<strong>儲存</strong>。白板不會自動存檔，有未儲存的變更時會顯示 <code>●</code>。單一白板檔上限為 10 MB。</p>
+
+<nav class="pager"><a class="prev" href="obsidian-syntax.html"><small><span class="en">Previous</span><span class="zh">上一頁</span></small><span class="en">Obsidian syntax</span><span class="zh">Obsidian 語法</span></a><a class="next" href="query-views.html"><small><span class="en">Next</span><span class="zh">下一頁</span></small><span class="en">Query views</span><span class="zh">查詢視圖</span></a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jerry Lai</span>
+    <a href="../index.html"><span class="en">Home</span><span class="zh">首頁</span></a>
+    <a href="../privacy.html"><span class="en">Privacy policy</span><span class="zh">隱私權政策</span></a>
+    <a href="https://github.com/zackjtl/velt-site/releases"><span class="en">Releases</span><span class="zh">所有版本</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

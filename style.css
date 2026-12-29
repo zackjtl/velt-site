@@ -115,7 +115,7 @@ h2::after { /* hand-drawn-ish brush arc under headings */
 .card p { margin: 0; color: var(--muted); font-size: .96rem; }
 
 /* custom layouts: one note, two looks */
-.layouts .intro { max-width: 760px; text-wrap: pretty; margin: -8px 0 26px; color: var(--muted); }
+.layouts .intro, .feature .intro { max-width: 760px; text-wrap: pretty; margin: -8px 0 26px; color: var(--muted); }
 .lay-grid { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .lay-grid figure { margin: 0; display: flex; flex-direction: column; min-width: 0; }
 .lay-grid pre, .pv { flex: 1; margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
@@ -132,8 +132,22 @@ h2::after { /* hand-drawn-ish brush arc under headings */
 .pv-cover .pv-kicker { color: var(--link); font-size: .78rem; letter-spacing: .15em; text-transform: uppercase; }
 .pv-cover .pv-title { color: var(--fg); font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
 .pv-cover .pv-by { font-size: .82rem; margin-bottom: 0; }
-.layouts .more { margin: 22px 0 0; color: var(--muted); font-size: .95rem; }
+.layouts .more, .feature .more { margin: 22px 0 0; color: var(--muted); font-size: .95rem; }
 @media (max-width: 860px) { .lay-grid { grid-template-columns: 1fr; } }
+
+/* feature sections with real app screens */
+.screen { margin: 0; }
+.screen a { display: block; }
+.screen img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.writeback { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 36px; }
+.writeback h3 { margin: 0 0 6px; font-size: 1.25rem; line-height: 1.35; }
+.writeback p { margin: 0 0 16px; color: var(--muted); }
+.writeback pre { margin: 0; padding: 18px; overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; font: .85rem/1.65 ui-monospace, "Cascadia Code", Consolas, monospace; }
+.writeback pre code { background: none; padding: 0; font: inherit; }
+.writeback del { color: var(--muted); }
+.writeback ins { color: var(--link); font-weight: 700; text-decoration: none; background: color-mix(in srgb, var(--brand-2) 22%, transparent); border-radius: 4px; padding: .1em .3em; margin-left: -.3em; }
+@media (max-width: 720px) { .writeback { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+.grid.pairs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 
 /* screenshots */
 .shot-grid { display: grid; gap: 22px; grid-template-columns: repeat(2, 1fr); }

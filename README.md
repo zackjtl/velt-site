@@ -8,6 +8,7 @@ https://zackjtl.github.io/velt-site/ ; installers are GitHub Releases of this re
 - `style.css` — shared styles; the palette is a handful of CSS variables at the top (brush blue `#1e63d6`, light blue `#6fa8f5`)
 - `lang.js` — language toggle (browser language by default, choice kept in localStorage)
 - `icon.png` / `favicon.png` — the app icon, single swappable files (copy of `docs/icon/velt-icon-hero-512.png` / `velt-favicon-32.png` in MDView). Replace them to change the icon site-wide.
+- `img/<lang>/feature-*.webp` — crops of the real app (fictional demo vault) used by the landing page's Canvas and dashboard sections; `-m` files are the phone versions.
 - Screenshot slots on the landing page are placeholders marked `TODO(screenshot)`.
 
 Download links use `https://github.com/zackjtl/velt-site/releases/latest/download/<stable name>`

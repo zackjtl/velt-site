@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <!-- TODO(icon): favicon.png and icon.png are single swappable files; replace them to change the icon site-wide. -->
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script src="lang.js?v=4"></script>
 </head>
 <body>
@@ -17,7 +17,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><img src="icon.png" alt="" width="30" height="30">Velt</a>
     <nav class="main">
-      <a class="hide-sm" href="#features"><span class="en">Features</span><span class="zh">功能</span></a>
+      <a class="hide-sm" href="#layouts"><span class="en">Features</span><span class="zh">功能</span></a>
       <a class="hide-sm" href="#screenshots"><span class="en">Screenshots</span><span class="zh">截圖</span></a>
       <a class="hide-sm" href="plugins.html"><span class="en">Plugins</span><span class="zh">外掛</span></a>
       <a href="docs/"><span class="en">Docs</span><span class="zh">使用說明</span></a>
@@ -104,26 +104,85 @@ date: "2026-12-29"
   </div>
 </section>
 
+<section id="canvas" class="alt feature">
+  <div class="wrap">
+    <h2><span class="en">Lay out your ideas and see how they connect</span><span class="zh">把想法攤開來，一眼看懂關聯</span></h2>
+    <p class="intro"><span class="en">Put notes, images, links and loose thoughts on one whiteboard, then draw lines between them. Note cards show the real note, so nothing has to be copied over.</span><span class="zh">把筆記、圖片、連結和零散的想法放在同一張白板上，再用線連起來。筆記卡片顯示的就是原本那份筆記，不必另外複製貼上。</span></p>
+    <figure class="screen">
+      <a class="en" href="img/en/feature-canvas.webp" target="_blank" rel="noopener">
+        <picture>
+          <source media="(max-width: 640px)" srcset="img/en/feature-canvas-m.webp" width="784" height="1556">
+          <img src="img/en/feature-canvas.webp" width="2000" height="1036" loading="lazy" decoding="async" alt="A Velt whiteboard: an interview note and a link lead to an idea card, which connects to a sketch and a to-do list">
+        </picture></a>
+      <a class="zh" href="img/zh-TW/feature-canvas.webp" target="_blank" rel="noopener">
+        <picture>
+          <source media="(max-width: 640px)" srcset="img/zh-TW/feature-canvas-m.webp" width="784" height="1556">
+          <img src="img/zh-TW/feature-canvas.webp" width="2000" height="1036" loading="lazy" decoding="async" alt="Velt 白板：訪談筆記與連結帶出一張想法卡片，再連到首頁草圖與待辦清單">
+        </picture></a>
+    </figure>
+    <p class="more"><span class="en">Each whiteboard is a standard <code>.canvas</code> file. Open one you already have, or create and edit new ones in Velt. <a href="docs/canvas.html">How to use Canvas →</a></span><span class="zh">每張白板都是標準的 <code>.canvas</code> 檔，可以開啟現有的檔案，也能在 Velt 新建與編輯。<a href="docs/canvas.html">Canvas 使用教學 →</a></span></p>
+  </div>
+</section>
+
+<section id="dashboards" class="feature">
+  <div class="wrap">
+    <h2><span class="en">Turn your notes into a live project overview</span><span class="zh">筆記照常寫，專案進度一頁看完</span></h2>
+    <p class="intro"><span class="en">Combine boards, card walls and tables on one page. They all read the properties in your notes, so the page updates when a note changes.</span><span class="zh">把多個看板、卡片牆和表格組合在同一頁。資料直接來自筆記的屬性，筆記一改，畫面就跟著更新。</span></p>
+    <figure class="screen">
+      <a class="en" href="img/en/feature-dashboard.webp" target="_blank" rel="noopener">
+        <picture>
+          <source media="(max-width: 640px)" srcset="img/en/feature-dashboard-m.webp" width="900" height="1150">
+          <img src="img/en/feature-dashboard.webp" width="2000" height="1363" loading="lazy" decoding="async" alt="A project dashboard in Velt with a board of tasks in progress, cards for high-priority tasks and a table of upcoming tasks">
+        </picture></a>
+      <a class="zh" href="img/zh-TW/feature-dashboard.webp" target="_blank" rel="noopener">
+        <picture>
+          <source media="(max-width: 640px)" srcset="img/zh-TW/feature-dashboard-m.webp" width="900" height="1150">
+          <img src="img/zh-TW/feature-dashboard.webp" width="2000" height="1363" loading="lazy" decoding="async" alt="Velt 專案儀表板：進行中的任務看板、高優先任務卡片，以及接下來的任務表格">
+        </picture></a>
+    </figure>
+    <div class="writeback">
+      <figure class="screen">
+      <a class="en" href="img/en/feature-drag.webp" target="_blank" rel="noopener">
+        <picture>
+          <img src="img/en/feature-drag.webp" width="1044" height="932" loading="lazy" decoding="async" alt="The same board after the drag: Offline sync prototype is now in the review column">
+        </picture></a>
+      <a class="zh" href="img/zh-TW/feature-drag.webp" target="_blank" rel="noopener">
+        <picture>
+          <img src="img/zh-TW/feature-drag.webp" width="1044" height="892" loading="lazy" decoding="async" alt="拖曳後的同一個看板：「離線同步原型」已移到審核欄">
+        </picture></a>
+      </figure>
+      <div>
+        <h3><span class="en">Drag a card, and the note is updated</span><span class="zh">拖曳卡片，筆記同步更新</span></h3>
+        <p><span class="en">Here, “Offline sync prototype” was moved from doing to review. Velt changed one line in that note and left the rest as it was.</span><span class="zh">這裡把「離線同步原型」從進行中拖到審核。Velt 只改了那份筆記的一行，其他內容維持原樣。</span></p>
+        <pre class="en" tabindex="0"><code>---
+title: Offline sync prototype
+type: task
+<del>status: doing</del>
+<ins>status: review</ins>
+priority: high
+due: 2027-01-08</code></pre><pre class="zh" tabindex="0"><code>---
+title: 離線同步原型
+type: task
+<del>status: 進行中</del>
+<ins>status: 審核</ins>
+priority: high
+due: 2027-01-08</code></pre>
+      </div>
+    </div>
+    <p class="more"><span class="en">Similar to Obsidian Bases, but every view is defined in an ordinary <code>.md</code> note. <a href="docs/query-views.html#dashboards">How to build a dashboard →</a></span><span class="zh">類似 Obsidian Bases，但每個視圖都直接寫在一般的 <code>.md</code> 筆記裡。<a href="docs/query-views.html#dashboards">如何製作儀表板 →</a></span></p>
+  </div>
+</section>
+
 <section id="features" class="alt">
   <div class="wrap">
-    <h2><span class="en">What you get</span><span class="zh">功能特色</span></h2>
-    <div class="grid">
+    <h2><span class="en">Also included</span><span class="zh">還有這些功能</span></h2>
+    <div class="grid pairs">
       <div class="card"><h3><span class="en">Markdown notes</span><span class="zh">Markdown 筆記</span></h3>
         <p><span class="en">Plain <code>.md</code> files with a live split preview. Open any note straight from Explorer or Finder.</span><span class="zh">純 <code>.md</code> 檔案，分屏即時預覽，可直接從檔案總管或 Finder 開啟。</span></p></div>
-      <div class="card"><h3><span class="en">Canvas whiteboards</span><span class="zh">Canvas 白板</span></h3>
-        <p><span class="en">Open, create and edit standard <code>.canvas</code> files. Arrange text, notes, images and links, then connect them.</span><span class="zh">開啟、新建與編輯標準 <code>.canvas</code> 檔，自由排列文字、筆記、圖片與連結，再用線連起來。</span></p></div>
-      <div class="card"><h3><span class="en">Data views</span><span class="zh">資料視圖</span></h3>
-        <p><span class="en">See your notes as boards, card walls and tables, similar to Obsidian Bases but defined in a normal <code>.md</code> note. Drag a card to update its note.</span><span class="zh">把筆記呈現為看板、卡片牆與表格，類似 Obsidian Bases，但直接寫在一般 <code>.md</code> 筆記裡；拖曳卡片就會回寫筆記。</span></p></div>
-      <div class="card"><h3><span class="en">Dashboards</span><span class="zh">儀表板</span></h3>
-        <p><span class="en">Combine views into project dashboards that update as your notes change.</span><span class="zh">把多個視圖組成專案儀表板，筆記一改就即時更新。</span></p></div>
-      <div class="card"><h3><span class="en">Custom layouts</span><span class="zh">自訂版型</span></h3>
-        <p><span class="en">Per-note layouts with your own HTML and CSS — make a note look exactly how you want.</span><span class="zh">每份筆記可指定版型，用你自己的 HTML 與 CSS 決定外觀。</span></p></div>
       <div class="card"><h3><span class="en">Obsidian-style links</span><span class="zh">Obsidian 風格連結</span></h3>
         <p><span class="en"><code>[[wiki links]]</code> and <code>![[embeds]]</code>, with rename-aware link updates.</span><span class="zh"><code>[[雙向連結]]</code> 與 <code>![[嵌入]]</code>，改名時連結自動跟著更新。</span></p></div>
       <div class="card"><h3><span class="en">Fast search</span><span class="zh">快速搜尋</span></h3>
         <p><span class="en">Find files by name and full text across the whole vault (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>).</span><span class="zh">跨整個 vault 搜尋檔名與內文（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>）。</span></p></div>
-      <div class="card"><h3><span class="en">Dark mode</span><span class="zh">深色模式</span></h3>
-        <p><span class="en">Follows your system theme, light or dark.</span><span class="zh">跟隨系統的淺色／深色佈景主題。</span></p></div>
       <div class="card"><h3><span class="en">Your files stay local</span><span class="zh">檔案留在本機</span></h3>
         <p><span class="en">No account, no cloud, no analytics. Velt reads and writes only the folder you open. Deleting goes to the Recycle Bin or Trash.</span><span class="zh">沒有帳號、沒有雲端、沒有分析。Velt 只讀寫你開啟的資料夾，刪除會進資源回收桶或垃圾桶。</span></p></div>
     </div>
@@ -134,14 +193,6 @@ date: "2026-12-29"
   <div class="wrap">
     <h2><span class="en">Screenshots</span><span class="zh">畫面截圖</span></h2>
     <div class="shot-grid">
-      <figure class="shot-hero">
-        <a href="img/en/shot-dashboard.webp" target="_blank" rel="noopener"><img src="img/en/shot-dashboard.webp" data-src-en="img/en/shot-dashboard.webp" data-src-zh="img/zh-TW/shot-dashboard.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Velt dashboard note with an embedded kanban board and a card wall of high-priority tasks" data-alt-en="Velt dashboard note with an embedded kanban board and a card wall of high-priority tasks" data-alt-zh="Velt 儀表板筆記，內嵌看板與高優先任務卡片牆"></a>
-        <figcaption><span class="en">One note, live views: boards and cards embedded in a dashboard</span><span class="zh">一份筆記，多個即時視圖：看板與卡片嵌進儀表板</span></figcaption>
-      </figure>
-      <figure>
-        <a href="img/en/shot-board.webp" target="_blank" rel="noopener"><img src="img/en/shot-board.webp" data-src-en="img/en/shot-board.webp" data-src-zh="img/zh-TW/shot-board.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Kanban board with todo, doing, review and done columns; card edges are colored by priority" data-alt-en="Kanban board with todo, doing, review and done columns; card edges are colored by priority" data-alt-zh="含待辦、進行中、審核、完成欄的看板，卡片邊色依優先度區分"></a>
-        <figcaption><span class="en">Boards from frontmatter. Drag a card to update its status</span><span class="zh">由 frontmatter 產生的看板，拖曳卡片即更新狀態</span></figcaption>
-      </figure>
       <figure>
         <a href="img/en/shot-note.webp" target="_blank" rel="noopener"><img src="img/en/shot-note.webp" data-src-en="img/en/shot-note.webp" data-src-zh="img/zh-TW/shot-note.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="A roadmap note with a callout, a flowchart, a formula, highlighted code, a table of contents and the backlinks panel" data-alt-en="A roadmap note with a callout, a flowchart, a formula, highlighted code, a table of contents and the backlinks panel" data-alt-zh="路線圖筆記，含 callout、流程圖、公式、程式碼上色、目錄與反向連結面板"></a>
         <figcaption><span class="en">Callouts, math, Mermaid diagrams, code and backlinks</span><span class="zh">Callout、數學公式、Mermaid 圖表、程式碼與反向連結</span></figcaption>
@@ -154,9 +205,9 @@ date: "2026-12-29"
         <a href="img/en/shot-vaults.webp" target="_blank" rel="noopener"><img src="img/en/shot-vaults.webp" data-src-en="img/en/shot-vaults.webp" data-src-zh="img/zh-TW/shot-vaults.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Vault drop-down listing three vaults above a kanban board" data-alt-en="Vault drop-down listing three vaults above a kanban board" data-alt-zh="vault 下拉選單列出三個 vault，後方為看板"></a>
         <figcaption><span class="en">Several vaults in one window</span><span class="zh">同一視窗開多個 vault</span></figcaption>
       </figure>
-      <figure class="shot-hero">
+      <figure>
         <a href="img/en/shot-dark.webp" target="_blank" rel="noopener"><img src="img/en/shot-dark.webp" data-src-en="img/en/shot-dark.webp" data-src-zh="img/zh-TW/shot-dark.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Dark theme with the command palette open over a dashboard" data-alt-en="Dark theme with the command palette open over a dashboard" data-alt-zh="深色主題，儀表板上開啟命令面板"></a>
-        <figcaption><span class="en">Dark mode and the command palette</span><span class="zh">深色模式與命令面板</span></figcaption>
+        <figcaption><span class="en">Dark mode that follows your system theme, and a command palette</span><span class="zh">跟隨系統佈景主題的深色模式，以及命令面板</span></figcaption>
       </figure>    </div>
   </div>
 </section>
