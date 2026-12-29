@@ -69,6 +69,13 @@ nav.main a:hover { color: var(--fg); }
 .btn small { font-weight: 500; font-size: .8rem; opacity: .9; }
 .btn.ghost { background: transparent; color: var(--link); box-shadow: none; border: 2px solid var(--brand-2); padding: 10px 24px; font-size: 1rem; }
 
+/* download pair: equal columns (and rows when stacked), sized by the longer label in any language */
+.downloads { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: fit-content; max-width: 100%; margin: 0 auto; }
+.downloads .btn { padding: 14px 30px; font-size: 1.2rem; border: 2px solid transparent; }
+.downloads .btn.ghost { border-color: var(--brand-2); }
+.downloads .btn small { line-height: 1.4; }
+@media (max-width: 720px) { .downloads { grid-template-columns: 1fr; grid-auto-rows: 1fr; } }
+
 /* hero */
 .hero { position: relative; overflow: hidden; text-align: center; padding: 72px 0 92px; }
 .hero::before { /* soft brush-blue glow */
