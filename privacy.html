@@ -40,11 +40,12 @@
 <thead><tr><th>Data</th><th>Purpose</th><th>Where it lives</th></tr></thead>
 <tbody>
 <tr><td>Markdown files, images and attachments in the "vault" folder you choose</td><td>Show the file tree, render, query views, edit and save</td><td>Your own file system; Velt reads/writes only when you act</td></tr>
-<tr><td>Paths of vault folders you opened, tabs, recent notes and commands, panel and language preferences</td><td>Restore them on next launch</td><td>Local storage of the embedded WebView (localStorage), on your device only. On macOS this is under <code>~/Library/<wbr>WebKit/<wbr>com.velt.app</code>, and the list of vault folders you approved is also saved in <code>~/Library/<wbr>Application Support/<wbr>com.velt.app</code></td></tr>
+<tr><td>Paths of vault folders you opened, tabs, recent notes and commands, panel and language preferences</td><td>Restore them on next launch</td><td>Local storage of the embedded WebView (localStorage), on your device only; see section 4 for the folders</td></tr>
+<tr><td>Access list (the vault folders Velt may access) and, if you use plugins, plugin approvals and settings, data saved by plugins, and plugins you placed there for all vaults</td><td>Limit file access to those folders; run the plugins you approved</td><td>Velt's application data folder, on your device only; see section 4 for the folders</td></tr>
 <tr><td>Custom layouts/CSS in the vault's <code>.mdview/</code> folder (if you create them) and vault settings</td><td>Apply your custom appearance, attachment and daily-note settings</td><td>Files in your vault</td></tr>
 </tbody>
 </table>
-<p>Velt writes files only for actions you take explicitly: saving a note, creating a note or daily note, editing properties or ticking a task, pasting or dropping an attachment, rename/move (and the resulting link rewrites), dragging a board card, and changing vault settings. Deleting moves items to the system Recycle Bin (the Trash on macOS).</p>
+<p>Velt writes files in your vault only for actions you take explicitly: saving a note or canvas, creating a note, daily note, canvas or folder, editing properties or ticking a task, pasting or dropping an attachment, rename/move (and the resulting link rewrites), dragging a board card, and changing vault settings (including turning CSS snippets on or off). If you turn off Restricted Mode and approve a plugin that asks for permission to write notes, that plugin can also create and modify notes. Deleting moves items to the system Recycle Bin (the Trash on macOS). Outside your vault, Velt saves the access list, plugin approvals and settings, plugin data, and remembered paths and preferences in the locations listed in section 4.</p>
 
 <h3>2. What we do not do</h3>
 <ul>
@@ -66,14 +67,21 @@
 </ul>
 
 <h3>4. Retention and deletion</h3>
-<p>Your documents stay in your file system under your control. The paths and preferences Velt remembers are stored in its local WebView data: uninstalling the Microsoft Store version removes them; for the direct-download version, tick the option to delete application data when uninstalling, or delete <code>%LOCALAPPDATA%\com.velt.app</code> yourself. We hold no server-side data to delete.</p>
-<p>On macOS there is no uninstaller, and removing Velt from the Applications folder does not remove this data. To delete it, quit Velt and delete the following yourself; your vault folders are not affected:</p>
+<p>Your documents stay in your file system under your control. What Velt remembers is kept on your device in two places: the embedded WebView's data (remembered paths, tabs and preferences) and Velt's application data folder (the access list, and plugin approvals, settings and data). We hold no server-side data to delete.</p>
+<p><strong>Microsoft Store version</strong>: uninstalling it removes both.</p>
+<p><strong>Windows direct-download version</strong>: if you installed it with <code>Velt-Setup-x64.exe</code>, tick the option to delete application data when uninstalling. Otherwise, quit Velt and delete the following yourself:</p>
+<ul>
+<li><code>%LOCALAPPDATA%\<wbr>com.velt.app</code>: WebView2 data, including remembered paths, tabs and preferences (localStorage)</li>
+<li><code>%APPDATA%\<wbr>com.velt.app</code>: the access list and, if you use plugins, plugin approvals and settings, data saved by plugins, and plugins you placed there for all vaults</li>
+</ul>
+<p><strong>macOS</strong>: there is no uninstaller, and removing Velt from the Applications folder does not remove this data. To delete it, quit Velt and delete the following yourself:</p>
 <ul>
 <li><code>~/Library/<wbr>WebKit/<wbr>com.velt.app</code>: remembered paths, tabs and preferences (localStorage)</li>
-<li><code>~/Library/<wbr>Application Support/<wbr>com.velt.app</code>: the list of vault folders you approved and, if you use plugins, your plugin approvals, data saved by plugins, and plugins installed for all vaults</li>
+<li><code>~/Library/<wbr>Application Support/<wbr>com.velt.app</code>: the access list and, if you use plugins, plugin approvals and settings, data saved by plugins, and plugins you placed there for all vaults</li>
 <li><code>~/Library/<wbr>Caches/<wbr>com.velt.app</code>: WebKit cache</li>
 <li><code>~/Library/<wbr>Preferences/<wbr>com.velt.app.plist</code>: the app's macOS preferences file</li>
 </ul>
+<p>Deleting these folders does not delete the notes in your vault folders.</p>
 
 <h3>5. Children</h3>
 <p>Velt collects no data from anyone, including children under 13.</p>
@@ -102,11 +110,12 @@
 <thead><tr><th>資料</th><th>用途</th><th>儲存位置</th></tr></thead>
 <tbody>
 <tr><td>您選擇的「vault」資料夾內的 Markdown 檔案、圖片與附件</td><td>顯示檔案樹、渲染、查詢視圖、編輯與儲存</td><td>您自己的檔案系統；Velt 只在您操作時讀寫</td></tr>
-<tr><td>開啟過的 vault 資料夾路徑、分頁、最近開啟的筆記與命令、面板與語言偏好</td><td>下次啟動時還原</td><td>應用程式內建 WebView 的本機儲存（localStorage），僅存於本機。macOS 上位於 <code>~/Library/<wbr>WebKit/<wbr>com.velt.app</code>，您授權過的 vault 資料夾清單另存於 <code>~/Library/<wbr>Application Support/<wbr>com.velt.app</code></td></tr>
+<tr><td>開啟過的 vault 資料夾路徑、分頁、最近開啟的筆記與命令、面板與語言偏好</td><td>下次啟動時還原</td><td>應用程式內建 WebView 的本機儲存（localStorage），僅存於本機；資料夾位置見第 4 節</td></tr>
+<tr><td>授權清單（Velt 可存取的 vault 資料夾）；若您使用外掛，還包括外掛授權與設定、外掛儲存的資料，以及您放在該處供所有 vault 使用的外掛</td><td>將檔案存取限制在這些資料夾；執行您授權的外掛</td><td>Velt 的應用程式資料夾，僅存於本機；資料夾位置見第 4 節</td></tr>
 <tr><td>vault 內 <code>.mdview/</code> 資料夾的自訂版型／CSS（若您自行建立）與 vault 設定</td><td>套用您的自訂外觀、附件與每日筆記設定</td><td>您 vault 內的檔案</td></tr>
 </tbody>
 </table>
-<p>Velt 對檔案的寫入僅限於您明確的操作：儲存筆記、新增筆記與每日筆記、編輯屬性或勾選任務、貼上或拖入附件、改名／移動（並依此更新連結）、看板拖曳寫回，以及變更 vault 設定。刪除是移到系統資源回收桶（macOS 為「垃圾桶」）。</p>
+<p>Velt 對 vault 內檔案的寫入僅限於您明確的操作：儲存筆記或 Canvas、新增筆記、每日筆記、Canvas 或資料夾、編輯屬性或勾選任務、貼上或拖入附件、改名／移動（並依此更新連結）、看板拖曳寫回，以及變更 vault 設定（包括啟用或停用 CSS 樣式片段）。若您關閉安全模式並授權了要求寫入筆記權限的外掛，該外掛也可以新增與修改筆記。刪除是移到系統資源回收桶（macOS 為「垃圾桶」）。在 vault 以外，Velt 會把授權清單、外掛授權與設定、外掛資料，以及記住的路徑與偏好存放在第 4 節所列的位置。</p>
 
 <h3>2. 我們不做的事</h3>
 <ul>
@@ -128,14 +137,21 @@
 </ul>
 
 <h3>4. 資料保存與刪除</h3>
-<p>您的文件始終在您的檔案系統中，由您完全掌控。Velt 記住的路徑與偏好存在本機 WebView 資料中：Microsoft Store 版解除安裝時會一併移除；直接下載版請在解除安裝時勾選刪除應用程式資料，或自行刪除 <code>%LOCALAPPDATA%\com.velt.app</code>。我們沒有伺服器端資料可供刪除。</p>
-<p>macOS 版沒有解除安裝程式，從「應用程式」資料夾移除 Velt 不會移除這些資料。若要刪除，請先結束 Velt，再自行刪除下列項目；您的 vault 資料夾不受影響：</p>
+<p>您的文件始終在您的檔案系統中，由您完全掌控。Velt 記住的資料存放在您裝置上的兩個地方：內建 WebView 的資料（記住的路徑、分頁與偏好），以及 Velt 的應用程式資料夾（授權清單，以及外掛的授權、設定與資料）。我們沒有伺服器端資料可供刪除。</p>
+<p><strong>Microsoft Store 版</strong>：解除安裝時兩者會一併移除。</p>
+<p><strong>Windows 直接下載版</strong>：若以 <code>Velt-Setup-x64.exe</code> 安裝，請在解除安裝時勾選刪除應用程式資料；否則請先結束 Velt，再自行刪除下列資料夾：</p>
+<ul>
+<li><code>%LOCALAPPDATA%\<wbr>com.velt.app</code>：WebView2 資料，包括記住的路徑、分頁與偏好（localStorage）</li>
+<li><code>%APPDATA%\<wbr>com.velt.app</code>：授權清單；若您使用外掛，還包括外掛授權與設定、外掛儲存的資料，以及您放在該處供所有 vault 使用的外掛</li>
+</ul>
+<p><strong>macOS</strong>：沒有解除安裝程式，從「應用程式」資料夾移除 Velt 不會移除這些資料。若要刪除，請先結束 Velt，再自行刪除下列項目：</p>
 <ul>
 <li><code>~/Library/<wbr>WebKit/<wbr>com.velt.app</code>：記住的路徑、分頁與偏好（localStorage）</li>
-<li><code>~/Library/<wbr>Application Support/<wbr>com.velt.app</code>：您授權過的 vault 資料夾清單；若您使用外掛，還包括外掛授權紀錄、外掛儲存的資料，以及供所有 vault 使用的外掛</li>
+<li><code>~/Library/<wbr>Application Support/<wbr>com.velt.app</code>：授權清單；若您使用外掛，還包括外掛授權與設定、外掛儲存的資料，以及您放在該處供所有 vault 使用的外掛</li>
 <li><code>~/Library/<wbr>Caches/<wbr>com.velt.app</code>：WebKit 快取</li>
 <li><code>~/Library/<wbr>Preferences/<wbr>com.velt.app.plist</code>：App 的 macOS 偏好設定檔</li>
 </ul>
+<p>刪除這些資料夾不會刪除您 vault 資料夾中的筆記。</p>
 
 <h3>5. 兒童</h3>
 <p>Velt 不蒐集任何人的資料，包含 13 歲以下兒童。</p>
