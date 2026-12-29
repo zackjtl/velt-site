@@ -147,7 +147,48 @@ h2::after { /* hand-drawn-ish brush arc under headings */
 .writeback del { color: var(--muted); }
 .writeback ins { color: var(--link); font-weight: 700; text-decoration: none; background: color-mix(in srgb, var(--brand-2) 22%, transparent); border-radius: 4px; padding: .1em .3em; margin-left: -.3em; }
 @media (max-width: 720px) { .writeback { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
-.grid.pairs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+/* rename: text + the same panel before and after */
+.screen figcaption, .files figcaption { margin-top: 8px; color: var(--muted); font-size: .9rem; text-align: center; }
+.rename { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr); gap: 24px; align-items: center; }
+.rename-text p { margin: 0; color: var(--muted); }
+.rename-text code { white-space: nowrap; }
+.rename-text p + p { margin-top: 12px; }
+@media (max-width: 860px) { .rename { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } .rename-text { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .rename { grid-template-columns: minmax(0, 1fr); } }
+
+/* typed text next to its result, as one two-column sheet */
+.typed { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+.typed-head, .typed-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.typed-head { background: var(--bg-alt); color: var(--muted); font-size: .88rem; font-weight: 600; }
+.typed-head > span { padding: 8px 20px; }
+.typed-row { border-top: 1px solid var(--line); }
+.typed pre { margin: 0; padding: 18px 20px; overflow-x: auto; align-self: center; font: .85rem/1.65 ui-monospace, "Cascadia Code", Consolas, monospace; }
+.typed pre code { background: none; padding: 0; font: inherit; }
+.typed-out { display: grid; place-items: center; padding: 16px 20px; background: #fdfdfa; } /* the app's own light page color, to match the captures */
+.typed-out img { display: block; }
+.typed-out img[src*="formula"] { width: 270px; }
+@media (max-width: 720px) { .typed-head { display: none; } .typed-row { grid-template-columns: minmax(0, 1fr); } .typed-out { padding: 14px; } }
+
+/* the same folder in a file manager (drawn) and in Velt (real screen) */
+.files { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 24px; align-items: center; }
+.files figure { margin: 0; min-width: 0; }
+@media (max-width: 720px) { .files { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+.fm { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; font-size: .88rem; line-height: 1.4; }
+.fm-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: var(--bg-alt); border-bottom: 1px solid var(--line); }
+.fm-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.fm-bar b { margin-left: 8px; }
+.fm-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 14px; }
+.fm-row > span:last-child { flex: none; color: var(--muted); }
+.fm-head { color: var(--muted); font-size: .8rem; border-bottom: 1px solid var(--line); }
+.fm-in { padding-left: 34px; }
+@media (min-width: 721px) and (max-width: 940px) { .fm-row > span:last-child { display: none; } }
+.fm-dir::before, .fm-doc::before { content: ""; display: inline-block; margin-right: 8px; vertical-align: -2px; }
+.fm-dir::before { width: 15px; height: 12px; border-radius: 2px 5px 3px 3px; background: var(--brand-2); }
+.fm-doc::before { width: 11px; height: 14px; margin-left: 2px; border: 1.5px solid var(--muted); border-radius: 2px; }
+.fm-on { background: color-mix(in srgb, var(--brand-2) 24%, transparent); font-weight: 600; }
+.points { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; color: var(--muted); font-size: .96rem; line-height: 1.6; }
+.points strong, .shots figcaption strong { display: block; color: var(--fg); }
+@media (max-width: 720px) { .points { grid-template-columns: minmax(0, 1fr); } }
 
 /* screenshots */
 .shot-grid { display: grid; gap: 22px; grid-template-columns: repeat(2, 1fr); }

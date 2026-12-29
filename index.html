@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <!-- TODO(icon): favicon.png and icon.png are single swappable files; replace them to change the icon site-wide. -->
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script src="lang.js?v=4"></script>
 </head>
 <body>
@@ -173,42 +173,108 @@ due: 2027-01-08</code></pre>
   </div>
 </section>
 
-<section id="features" class="alt">
+<section id="links" class="alt feature">
   <div class="wrap">
-    <h2><span class="en">Also included</span><span class="zh">還有這些功能</span></h2>
-    <div class="grid pairs">
-      <div class="card"><h3><span class="en">Markdown notes</span><span class="zh">Markdown 筆記</span></h3>
-        <p><span class="en">Plain <code>.md</code> files with a live split preview. Open any note straight from Explorer or Finder.</span><span class="zh">純 <code>.md</code> 檔案，分屏即時預覽，可直接從檔案總管或 Finder 開啟。</span></p></div>
-      <div class="card"><h3><span class="en">Obsidian-style links</span><span class="zh">Obsidian 風格連結</span></h3>
-        <p><span class="en"><code>[[wiki links]]</code> and <code>![[embeds]]</code>, with rename-aware link updates.</span><span class="zh"><code>[[雙向連結]]</code> 與 <code>![[嵌入]]</code>，改名時連結自動跟著更新。</span></p></div>
-      <div class="card"><h3><span class="en">Fast search</span><span class="zh">快速搜尋</span></h3>
-        <p><span class="en">Find files by name and full text across the whole vault (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>).</span><span class="zh">跨整個 vault 搜尋檔名與內文（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>）。</span></p></div>
-      <div class="card"><h3><span class="en">Your files stay local</span><span class="zh">檔案留在本機</span></h3>
-        <p><span class="en">No account, no cloud, no analytics. Velt reads and writes only the folder you open. Deleting goes to the Recycle Bin or Trash.</span><span class="zh">沒有帳號、沒有雲端、沒有分析。Velt 只讀寫你開啟的資料夾，刪除會進資源回收桶或垃圾桶。</span></p></div>
+    <h2><span class="en">Rename a note. Your links keep working</span><span class="zh">筆記改了名字，連結也不會斷</span></h2>
+    <div class="rename">
+      <div class="rename-text">
+        <p><span class="en">Rename or move a note in Velt, and the <code>[[links]]</code> and <code>![[embeds]]</code> that point to it in your other notes are updated. Link text and headings stay as you wrote them.</span><span class="zh">在 Velt 裡幫筆記改名或搬移，其他筆記裡指向它的 <code>[[連結]]</code> 和 <code>![[嵌入]]</code> 會一起更新，你設定的顯示文字和標題也會保留。</span></p>
+        <p><span class="en">The backlinks panel shows which notes link to the one you are reading, with the text around each link.</span><span class="zh">反向連結面板會列出哪些筆記連到目前這一份，並附上前後文。</span></p>
+      </div>
+      <figure class="screen">
+        <a class="en" href="img/en/feature-rename-before.webp" target="_blank" rel="noopener"><img src="img/en/feature-rename-before.webp" width="760" height="461" loading="lazy" decoding="async" alt="Backlinks panel before renaming: three notes link to Draft plan, one through a heading and one as an embed"></a>
+        <a class="zh" href="img/zh-TW/feature-rename-before.webp" target="_blank" rel="noopener"><img src="img/zh-TW/feature-rename-before.webp" width="760" height="524" loading="lazy" decoding="async" alt="改名前的反向連結面板：三份筆記連到「企劃草稿」，包含標題連結與嵌入"></a>
+        <figcaption><span class="en">Before: <code>Draft plan.md</code></span><span class="zh">改名前：<code>企劃草稿.md</code></span></figcaption>
+      </figure>
+      <figure class="screen">
+        <a class="en" href="img/en/feature-rename-after.webp" target="_blank" rel="noopener"><img src="img/en/feature-rename-after.webp" width="760" height="461" loading="lazy" decoding="async" alt="The same panel after renaming: all three links now say Launch plan"></a>
+        <a class="zh" href="img/zh-TW/feature-rename-after.webp" target="_blank" rel="noopener"><img src="img/zh-TW/feature-rename-after.webp" width="760" height="524" loading="lazy" decoding="async" alt="改名後的同一個面板：三處連結都變成「上市計畫」"></a>
+        <figcaption><span class="en">After: <code>Launch plan.md</code></span><span class="zh">改名後：<code>上市計畫.md</code></span></figcaption>
+      </figure>
     </div>
+    <p class="more"><span class="en">Some links are not updated: note cards on a whiteboard, standard Markdown links such as <code>[text](note.md)</code>, and anything you rename outside Velt. <a href="docs/links-embeds.html#rename">How links and backlinks work →</a></span><span class="zh">有些情況不會跟著更新：白板上的筆記卡片、<code>[文字](筆記.md)</code> 這類標準 Markdown 連結，以及在 Velt 以外的地方改名。<a href="docs/links-embeds.html#rename">連結與反向連結教學 →</a></span></p>
   </div>
 </section>
 
-<section id="screenshots" class="shots">
+<section id="syntax" class="feature">
   <div class="wrap">
-    <h2><span class="en">Screenshots</span><span class="zh">畫面截圖</span></h2>
+    <h2><span class="en">Type your formulas and diagrams</span><span class="zh">公式和流程圖，用打字就能完成</span></h2>
+    <div class="typed">
+      <div class="typed-head" aria-hidden="true"><span><span class="en">What you type</span><span class="zh">你輸入的文字</span></span><span><span class="en">What you see</span><span class="zh">Velt 顯示的結果</span></span></div>
+      <div class="typed-row">
+        <pre class="en" tabindex="0"><code>$$
+M = P \cdot
+  \frac{r(1+r)^n}{(1+r)^n - 1}
+$$</code></pre><pre class="zh" tabindex="0"><code>$$
+M = P \cdot
+  \frac{r(1+r)^n}{(1+r)^n - 1}
+$$</code></pre>
+        <div class="typed-out"><img class="en" src="img/en/feature-formula.webp" width="540" height="124" loading="lazy" decoding="async" alt="The loan payment formula, typeset as a fraction"><img class="zh" src="img/zh-TW/feature-formula.webp" width="540" height="124" loading="lazy" decoding="async" alt="排版後的貸款還款公式，以分數呈現"></div>
+      </div>
+      <div class="typed-row">
+        <pre class="en" tabindex="0"><code>```mermaid
+flowchart LR
+  A[Draft] --&gt; B{Ready?}
+  B --&gt;|yes| C[Publish]
+  B --&gt;|no| A
+```</code></pre><pre class="zh" tabindex="0"><code>```mermaid
+flowchart LR
+  A[草稿] --&gt; B{可以了嗎？}
+  B --&gt;|是| C[發布]
+  B --&gt;|否| A
+```</code></pre>
+        <div class="typed-out"><img class="en" src="img/en/feature-flowchart.webp" width="1272" height="380" loading="lazy" decoding="async" alt="A flowchart: Draft leads to Ready?, yes leads to Publish, no goes back to Draft"><img class="zh" src="img/zh-TW/feature-flowchart.webp" width="1272" height="380" loading="lazy" decoding="async" alt="流程圖：草稿接到「可以了嗎？」，是就發布，否則回到草稿"></div>
+      </div>
+    </div>
+    <p class="more"><span class="en">KaTeX and Mermaid are built in, so both work offline. Callouts, highlights, footnotes and code coloring work the same way, and longer notes can get an automatic table of contents. <a href="docs/obsidian-syntax.html#math">All the syntax, with examples →</a></span><span class="zh">KaTeX 與 Mermaid 都已內建，離線也能使用。Callout 提示框、標示、註腳和程式碼上色也是打字就有，較長的筆記還能自動產生目錄。<a href="docs/obsidian-syntax.html#math">完整語法與範例 →</a></span></p>
+  </div>
+</section>
+
+<section id="files" class="alt feature">
+  <div class="wrap">
+    <h2><span class="en">Your notes are just files on your computer</span><span class="zh">你的筆記，就是你電腦裡的檔案</span></h2>
+    <div class="files">
+      <figure>
+        <div class="en fm"><div class="fm-bar"><i></i><i></i><i></i><b>Atlas</b></div><div class="fm-row fm-head"><span>Name</span><span>Kind</span></div><div class="fm-row"><span class="fm-dir">Notes</span><span>Folder</span></div><div class="fm-row fm-in"><span class="fm-doc">Design notes.md</span><span>Markdown</span></div><div class="fm-row fm-in"><span class="fm-doc">Monday meeting.md</span><span>Markdown</span></div><div class="fm-row fm-in"><span class="fm-doc">Pricing model.md</span><span>Markdown</span></div><div class="fm-row"><span class="fm-dir">Reading</span><span>Folder</span></div><div class="fm-row fm-in"><span class="fm-doc">Small Steps, Often.md</span><span>Markdown</span></div><div class="fm-row"><span class="fm-doc">Home.md</span><span>Markdown</span></div><div class="fm-row fm-on"><span class="fm-doc">Launch plan.md</span><span>Markdown</span></div></div>
+        <div class="zh fm"><div class="fm-bar"><i></i><i></i><i></i><b>Atlas 專案</b></div><div class="fm-row fm-head"><span>名稱</span><span>種類</span></div><div class="fm-row"><span class="fm-dir">筆記</span><span>檔案夾</span></div><div class="fm-row fm-in"><span class="fm-doc">定價試算.md</span><span>Markdown</span></div><div class="fm-row fm-in"><span class="fm-doc">設計筆記.md</span><span>Markdown</span></div><div class="fm-row fm-in"><span class="fm-doc">週一會議.md</span><span>Markdown</span></div><div class="fm-row"><span class="fm-dir">讀書</span><span>檔案夾</span></div><div class="fm-row fm-in"><span class="fm-doc">每天前進一點.md</span><span>Markdown</span></div><div class="fm-row fm-on"><span class="fm-doc">上市計畫.md</span><span>Markdown</span></div><div class="fm-row"><span class="fm-doc">首頁.md</span><span>Markdown</span></div></div>
+        <figcaption><span class="en">In Finder or File Explorer (illustration)</span><span class="zh">在 Finder 或檔案總管裡（示意圖）</span></figcaption>
+      </figure>
+      <figure class="screen">
+        <a class="en" href="img/en/feature-files.webp" target="_blank" rel="noopener"><img src="img/en/feature-files.webp" width="1300" height="767" loading="lazy" decoding="async" alt="The same folder in Velt: the same files in the sidebar, with Launch plan open"></a>
+        <a class="zh" href="img/zh-TW/feature-files.webp" target="_blank" rel="noopener"><img src="img/zh-TW/feature-files.webp" width="1300" height="767" loading="lazy" decoding="async" alt="同一個資料夾在 Velt 裡：側欄是相同的檔案，右側開啟「上市計畫」"></a>
+        <figcaption><span class="en">The same folder in Velt</span><span class="zh">同一個資料夾，在 Velt 裡</span></figcaption>
+      </figure>
+    </div>
+    <ul class="points">
+      <li><strong><span class="en">No account</span><span class="zh">不需要帳號</span></strong><span class="en">Pick a folder and start. No ads, no tracking.</span><span class="zh">選一個資料夾就能開始，沒有廣告，也沒有追蹤。</span></li>
+      <li><strong><span class="en">No conversion</span><span class="zh">不轉換格式</span></strong><span class="en">Notes stay plain <code>.md</code> files. You can open one in Velt straight from the folder.</span><span class="zh">筆記一直是純 <code>.md</code> 檔，也可以直接從資料夾用 Velt 開啟。</span></li>
+      <li><strong><span class="en">Any editor works</span><span class="zh">其他編輯器也能開</span></strong><span class="en">Edit the same files in another app whenever you like.</span><span class="zh">同一份檔案，隨時可以換別的軟體編輯。</span></li>
+    </ul>
+    <p class="more"><span class="en">Velt does not upload your notes. It goes online to check for updates (direct-download version) and to load web images your notes link to. Plugins are off by default, and one you approve can change notes only if you grant that permission. Deleted files go to the Recycle Bin or Trash. <a href="docs/getting-started.html#open-vault">How to open a folder →</a> <a href="privacy.html">Privacy policy →</a></span><span class="zh">Velt 不會上傳你的筆記。直接下載版會連網檢查更新；筆記裡若有網路圖片，也會連到該網站載入。外掛預設關閉，經你授權寫入的外掛才能修改筆記。刪除的檔案會移到資源回收桶或垃圾桶。<a href="docs/getting-started.html#open-vault">如何開啟資料夾 →</a> <a href="privacy.html">隱私權政策 →</a></span></p>
+  </div>
+</section>
+
+<section id="features" class="shots">
+  <div class="wrap" id="screenshots">
+    <h2><span class="en">Also included</span><span class="zh">還有這些功能</span></h2>
     <div class="shot-grid">
       <figure>
-        <a href="img/en/shot-note.webp" target="_blank" rel="noopener"><img src="img/en/shot-note.webp" data-src-en="img/en/shot-note.webp" data-src-zh="img/zh-TW/shot-note.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="A roadmap note with a callout, a flowchart, a formula, highlighted code, a table of contents and the backlinks panel" data-alt-en="A roadmap note with a callout, a flowchart, a formula, highlighted code, a table of contents and the backlinks panel" data-alt-zh="路線圖筆記，含 callout、流程圖、公式、程式碼上色、目錄與反向連結面板"></a>
-        <figcaption><span class="en">Callouts, math, Mermaid diagrams, code and backlinks</span><span class="zh">Callout、數學公式、Mermaid 圖表、程式碼與反向連結</span></figcaption>
+        <a href="img/en/shot-split.webp" target="_blank" rel="noopener"><img src="img/en/shot-split.webp" data-src-en="img/en/shot-split.webp" data-src-zh="img/zh-TW/shot-split.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Four tabs open, Markdown source on the left and the preview with the properties editor on the right" data-alt-en="Four tabs open, Markdown source on the left and the preview with the properties editor on the right" data-alt-zh="開啟四個分頁，左側為 Markdown 原始碼，右側為含屬性面板的預覽"></a>
+        <figcaption><strong><span class="en">Write and preview side by side</span><span class="zh">邊寫邊看結果</span></strong><span class="en">Live split view, tabs and a properties editor</span><span class="zh">分屏即時預覽、分頁與屬性面板</span></figcaption>
       </figure>
       <figure>
-        <a href="img/en/shot-split.webp" target="_blank" rel="noopener"><img src="img/en/shot-split.webp" data-src-en="img/en/shot-split.webp" data-src-zh="img/zh-TW/shot-split.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Four tabs open, Markdown source on the left and the preview with the properties editor on the right" data-alt-en="Four tabs open, Markdown source on the left and the preview with the properties editor on the right" data-alt-zh="開啟四個分頁，左側為 Markdown 原始碼，右側為含屬性面板的預覽"></a>
-        <figcaption><span class="en">Tabs, split editing and a properties editor</span><span class="zh">分頁、分屏編輯與屬性面板</span></figcaption>
+        <a href="img/en/shot-search.webp" target="_blank" rel="noopener"><img src="img/en/shot-search.webp" data-src-en="img/en/shot-search.webp" data-src-zh="img/zh-TW/shot-search.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Search results for roadmap in the sidebar, listed by note with the matching lines" data-alt-en="Search results for roadmap in the sidebar, listed by note with the matching lines" data-alt-zh="在側欄搜尋「路線圖」，依筆記列出符合的內容"></a>
+        <figcaption><strong><span class="en">Fast search</span><span class="zh">快速搜尋</span></strong><span class="en">File names and full text across the whole vault</span><span class="zh">整個 vault 的檔名與內文一次搜尋</span></figcaption>
       </figure>
       <figure>
         <a href="img/en/shot-vaults.webp" target="_blank" rel="noopener"><img src="img/en/shot-vaults.webp" data-src-en="img/en/shot-vaults.webp" data-src-zh="img/zh-TW/shot-vaults.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Vault drop-down listing three vaults above a kanban board" data-alt-en="Vault drop-down listing three vaults above a kanban board" data-alt-zh="vault 下拉選單列出三個 vault，後方為看板"></a>
-        <figcaption><span class="en">Several vaults in one window</span><span class="zh">同一視窗開多個 vault</span></figcaption>
+        <figcaption><strong><span class="en">Several vaults in one window</span><span class="zh">同一視窗開多個 vault</span></strong><span class="en">Switch from the menu at the top of the sidebar</span><span class="zh">從側欄最上方的選單切換</span></figcaption>
       </figure>
       <figure>
         <a href="img/en/shot-dark.webp" target="_blank" rel="noopener"><img src="img/en/shot-dark.webp" data-src-en="img/en/shot-dark.webp" data-src-zh="img/zh-TW/shot-dark.webp" width="1600" height="900" style="width:100%;height:auto;aspect-ratio:16/9" loading="lazy" decoding="async" alt="Dark theme with the command palette open over a dashboard" data-alt-en="Dark theme with the command palette open over a dashboard" data-alt-zh="深色主題，儀表板上開啟命令面板"></a>
-        <figcaption><span class="en">Dark mode that follows your system theme, and a command palette</span><span class="zh">跟隨系統佈景主題的深色模式，以及命令面板</span></figcaption>
-      </figure>    </div>
+        <figcaption><strong><span class="en">Dark mode and command palette</span><span class="zh">深色模式與命令面板</span></strong><span class="en">Follows your system theme; run any command by typing its name</span><span class="zh">跟隨系統佈景主題；輸入名稱就能執行命令</span></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
