@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-en="Velt — a local Markdown knowledge base" data-zh="Velt — 本地 Markdown 知識庫">Velt — a local Markdown knowledge base</title>
-<meta name="description" content="Velt: write in Markdown, see boards, cards, tables and dashboards, custom layouts, Obsidian-style links, search and dark mode. Your files stay on your computer. Free download for Windows and macOS.">
+<title data-en="Velt — local knowledge base: Markdown, Canvas and data views" data-zh="Velt — 本地知識庫：Markdown、Canvas 與資料視圖">Velt — local knowledge base: Markdown, Canvas and data views</title>
+<meta name="description" content="Velt is a local knowledge base for Markdown notes, Canvas whiteboards and data views (boards, cards and tables), with your own HTML/CSS layouts and Obsidian-style links. Your files stay on your computer. Free download for Windows and macOS.">
 <meta name="color-scheme" content="light dark">
 <!-- TODO(icon): favicon.png and icon.png are single swappable files; replace them to change the icon site-wide. -->
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="lang.js?v=4"></script>
 </head>
 <body>
@@ -35,9 +35,14 @@
     <img class="logo" src="icon.png" alt="Velt logo" width="168" height="168">
     <h1>Velt</h1>
     <p class="pitch">
-      <span class="en">A local Markdown knowledge base. Write in plain <code>.md</code>, see your notes as boards, cards, tables and dashboards. Your files stay on your computer.</span>
-      <span class="zh">本地 Markdown 知識庫。用純 <code>.md</code> 書寫，把筆記變成看板、卡片、表格與儀表板。檔案永遠留在你的電腦裡。</span>
+      <span class="en">A local knowledge base for notes, whiteboards and data views, all in one app. Your files stay on your computer.</span>
+      <span class="zh">筆記、白板與資料視圖，都在同一個本地知識庫。檔案永遠留在你的電腦裡。</span>
     </p>
+    <ul class="kinds">
+      <li><strong><span class="en">Markdown notes</span><span class="zh">Markdown 筆記</span></strong><span class="en">Plain <code>.md</code> files</span><span class="zh">純 <code>.md</code> 檔案</span></li>
+      <li><strong><span class="en">Canvas whiteboards</span><span class="zh">Canvas 白板</span></strong><span class="en">Open and edit <code>.canvas</code></span><span class="zh">開啟與編輯 <code>.canvas</code></span></li>
+      <li><strong><span class="en">Data views</span><span class="zh">資料視圖</span></strong><span class="en">Boards, cards and tables</span><span class="zh">看板、卡片牆與表格</span></li>
+    </ul>
     <a class="btn" id="download-btn" href="https://github.com/zackjtl/velt-site/releases/latest/download/Velt-Setup-x64.exe">
       <span class="en">Download for Windows</span><span class="zh">下載 Windows 版</span>
       <small>v0.1.8 · 4.7 MB · Windows 10 / 11 (x64)</small>
@@ -53,14 +58,60 @@
   </div>
 </section>
 
+<section id="layouts" class="layouts">
+  <div class="wrap">
+    <h2><span class="en">One note, your own design</span><span class="zh">同一份筆記，用你自己的版型</span></h2>
+    <p class="intro"><span class="en">Design a layout in plain HTML and CSS, then add one line, <code>layout: cover</code>, to a note. The text you wrote stays exactly the same; only the way it is shown changes.</span><span class="zh">用 HTML 與 CSS 做好版型，再到筆記加一行 <code>layout: cover</code> 就會套用。你寫的內容完全不變，改變的只有呈現方式。</span></p>
+    <div class="lay-grid">
+      <figure><pre class="en" tabindex="0"><code>---
+title: Product Roadmap
+<b>layout: cover</b>
+category: Planning
+subtitle: What we ship this year
+author: Alex Chen
+date: "2026-12-29"
+---
+# Product Roadmap
+
+Three releases, less friction.
+
+## Goals
+- Faster search
+- Better boards</code></pre><pre class="zh" tabindex="0"><code>---
+title: 產品路線圖
+<b>layout: cover</b>
+category: 規劃
+subtitle: 今年要完成的事
+author: 陳小安
+date: "2026-12-29"
+---
+# 產品路線圖
+
+三次發布，一個主題：更順手。
+
+## 目標
+- 更快的搜尋
+- 更好用的看板</code></pre>
+        <figcaption><span class="en">The note: a plain <code>.md</code> file</span><span class="zh">筆記：一份純 <code>.md</code> 檔案</span></figcaption></figure>
+      <figure><div class="pv"><div class="en"><p class="pv-h1">Product Roadmap</p><p>Three releases, less friction.</p><p class="pv-h2">Goals</p><ul><li>Faster search</li><li>Better boards</li></ul></div><div class="zh"><p class="pv-h1">產品路線圖</p><p>三次發布，一個主題：更順手。</p><p class="pv-h2">目標</p><ul><li>更快的搜尋</li><li>更好用的看板</li></ul></div></div>
+        <figcaption><span class="en">Without that line: the default layout</span><span class="zh">不加那一行：預設版型</span></figcaption></figure>
+      <figure><div class="pv"><div class="en"><div class="pv-cover"><p class="pv-kicker">Planning</p><p class="pv-title">Product Roadmap</p><p>What we ship this year</p><p class="pv-by">Alex Chen · 2026-12-29</p></div><p>Three releases, less friction.</p><p class="pv-h2">Goals</p><ul><li>Faster search</li><li>Better boards</li></ul></div><div class="zh"><div class="pv-cover"><p class="pv-kicker">規劃</p><p class="pv-title">產品路線圖</p><p>今年要完成的事</p><p class="pv-by">陳小安 · 2026-12-29</p></div><p>三次發布，一個主題：更順手。</p><p class="pv-h2">目標</p><ul><li>更快的搜尋</li><li>更好用的看板</li></ul></div></div>
+        <figcaption><span class="en">With your <code>cover</code> layout</span><span class="zh">套用你做的 <code>cover</code> 版型</span></figcaption></figure>
+    </div>
+    <p class="more"><span class="en">Previews are simplified. A layout is an HTML file, plus an optional CSS file, in <code>.mdview/templates/</code>. <a href="docs/layouts.html">How to make a layout, or have your AI make one →</a></span><span class="zh">預覽為簡化示意。版型就是 <code>.mdview/templates/</code> 裡的一個 HTML 檔，可再搭配同名 CSS 檔。<a href="docs/layouts.html">如何製作版型，或請 AI 幫你做 →</a></span></p>
+  </div>
+</section>
+
 <section id="features" class="alt">
   <div class="wrap">
     <h2><span class="en">What you get</span><span class="zh">功能特色</span></h2>
     <div class="grid">
-      <div class="card"><h3><span class="en">Write in Markdown</span><span class="zh">用 Markdown 書寫</span></h3>
-        <p><span class="en">Plain <code>.md</code> files with a live split preview. Open any note straight from Explorer.</span><span class="zh">純 <code>.md</code> 檔案，分屏即時預覽，可直接從檔案總管開啟。</span></p></div>
-      <div class="card"><h3><span class="en">Boards, cards &amp; tables</span><span class="zh">看板、卡片與表格</span></h3>
-        <p><span class="en">Query your notes' frontmatter and see them as kanban boards, card galleries and tables. Drag a card to update the note.</span><span class="zh">以 frontmatter 查詢筆記，呈現為看板、卡片牆與表格；拖曳卡片就會回寫筆記。</span></p></div>
+      <div class="card"><h3><span class="en">Markdown notes</span><span class="zh">Markdown 筆記</span></h3>
+        <p><span class="en">Plain <code>.md</code> files with a live split preview. Open any note straight from Explorer or Finder.</span><span class="zh">純 <code>.md</code> 檔案，分屏即時預覽，可直接從檔案總管或 Finder 開啟。</span></p></div>
+      <div class="card"><h3><span class="en">Canvas whiteboards</span><span class="zh">Canvas 白板</span></h3>
+        <p><span class="en">Open, create and edit standard <code>.canvas</code> files. Arrange text, notes, images and links, then connect them.</span><span class="zh">開啟、新建與編輯標準 <code>.canvas</code> 檔，自由排列文字、筆記、圖片與連結，再用線連起來。</span></p></div>
+      <div class="card"><h3><span class="en">Data views</span><span class="zh">資料視圖</span></h3>
+        <p><span class="en">See your notes as boards, card walls and tables, similar to Obsidian Bases but defined in a normal <code>.md</code> note. Drag a card to update its note.</span><span class="zh">把筆記呈現為看板、卡片牆與表格，類似 Obsidian Bases，但直接寫在一般 <code>.md</code> 筆記裡；拖曳卡片就會回寫筆記。</span></p></div>
       <div class="card"><h3><span class="en">Dashboards</span><span class="zh">儀表板</span></h3>
         <p><span class="en">Combine views into project dashboards that update as your notes change.</span><span class="zh">把多個視圖組成專案儀表板，筆記一改就即時更新。</span></p></div>
       <div class="card"><h3><span class="en">Custom layouts</span><span class="zh">自訂版型</span></h3>
@@ -72,7 +123,7 @@
       <div class="card"><h3><span class="en">Dark mode</span><span class="zh">深色模式</span></h3>
         <p><span class="en">Follows your system theme, light or dark.</span><span class="zh">跟隨系統的淺色／深色佈景主題。</span></p></div>
       <div class="card"><h3><span class="en">Your files stay local</span><span class="zh">檔案留在本機</span></h3>
-        <p><span class="en">No account, no cloud, no analytics. Velt reads and writes only the folder you open. Deleting goes to the Recycle Bin.</span><span class="zh">沒有帳號、沒有雲端、沒有分析。Velt 只讀寫你開啟的資料夾，刪除會進資源回收桶。</span></p></div>
+        <p><span class="en">No account, no cloud, no analytics. Velt reads and writes only the folder you open. Deleting goes to the Recycle Bin or Trash.</span><span class="zh">沒有帳號、沒有雲端、沒有分析。Velt 只讀寫你開啟的資料夾，刪除會進資源回收桶或垃圾桶。</span></p></div>
     </div>
   </div>
 </section>
