@@ -59,11 +59,11 @@
     <div class="downloads">
     <a class="btn" id="download-btn" href="https://github.com/zackjtl/velt-site/releases/latest/download/Velt-Setup-x64.exe">
       <span class="en">Download for Windows</span><span class="zh">下載 Windows 版</span>
-      <small>v0.1.9 · 4.8 MB<br>Windows 10 / 11 (x64)</small>
+      <small>v0.1.10 · 4.8 MB<br>Windows 10 / 11 (x64)</small>
     </a>
     <a class="btn ghost" id="download-btn-mac" href="https://github.com/zackjtl/velt-site/releases/latest/download/Velt-universal.dmg">
       <span class="en">Download for macOS</span><span class="zh">下載 macOS 版</span>
-      <small>v0.1.9 · 11.0 MB<br>macOS 10.15+ (Apple silicon &amp; Intel)</small>
+      <small>v0.1.10 · 11.0 MB<br>macOS 10.15+ (Apple silicon &amp; Intel)</small>
     </a>
     </div>
     <p class="sub">
@@ -323,6 +323,15 @@ flowchart LR
   <div class="wrap">
     <h2><span class="en">Changelog</span><span class="zh">更新紀錄</span></h2>
     <div class="log">
+      <h3>v0.1.10 <span class="date">2027-01-02</span></h3>
+      <ul>
+        <li><span class="en"><strong>Velt asks before replacing another program's changes.</strong> If a note or whiteboard changed on disk (for example through OneDrive or git), you choose which version to keep before it saves.</span><span class="zh"><strong>存檔前先詢問，不會蓋掉別的程式的修改。</strong>筆記或白板在磁碟上被改過時（例如 OneDrive 或 git 同步），Velt 會先問要留哪一份再存檔。</span></li>
+        <li><span class="en"><strong>Text you are still typing is kept</strong> in whiteboard cards, properties and dialogs: clicking beside a dialog or pressing Esc no longer throws it away without asking. A damaged settings file is no longer overwritten.</span><span class="zh"><strong>還在輸入的內容會保留</strong>：白板卡片、屬性與對話框裡的文字，不會再因為點到旁邊或按 Esc 就直接消失。設定檔格式有誤時，也不會再被覆蓋。</span></li>
+        <li><span class="en"><strong>Chinese, Japanese and Korean input on macOS</strong>: the Return that picks a candidate no longer submits or closes the field.</span><span class="zh"><strong>macOS 中文、日文、韓文輸入</strong>：選字時按的 Enter 不會再直接送出或關閉欄位。</span></li>
+        <li><span class="en"><strong>Confirmations default to Cancel</strong>, including deleting, discarding edits, allowing a folder and trusting a plugin. Pressing Return no longer approves them.</span><span class="zh"><strong>確認視窗預設為「取消」</strong>：刪除、捨棄修改、授權資料夾與信任外掛時，直接按 Enter 不會同意。</span></li>
+        <li><span class="en"><strong>On macOS, quitting asks about unsaved notes</strong>, also when logging out or shutting down. On Windows, signing out or shutting down still closes Velt without asking, so please save first.</span><span class="zh"><strong>macOS 結束 Velt 前會詢問未儲存的筆記</strong>，登出與關機時也會。Windows 登出或關機時仍不會詢問，Velt 會直接關閉，請先存檔。</span></li>
+        <li><span class="en">Fixed: printing in split view used only half of the page; error messages were hidden in edit mode; pasting did not work in the name field of <strong>New note from template</strong>.</span><span class="zh">修正：分屏模式列印只用到半頁寬；編輯模式看不到錯誤訊息；「從範本新增筆記」的名稱欄無法貼上。</span></li>
+      </ul>
       <h3>v0.1.9 <span class="date">2027-01-02</span></h3>
       <ul>
         <li><span class="en">Renaming or moving a note now updates every kind of link: note cards and links on Canvas whiteboards, standard Markdown links and images, and links with display text inside tables, in addition to <code>[[links]]</code> and <code>![[embeds]]</code>. Relative links inside the note you move keep working too.</span><span class="zh">筆記改名或搬移時，各種連結都會一起更新：除了 <code>[[連結]]</code> 與 <code>![[嵌入]]</code>，現在也包括 Canvas 白板上的筆記卡片與連結、標準 Markdown 連結與圖片，以及表格裡有顯示文字的連結。被搬移的筆記自己內文裡的相對連結也會維持有效。</span></li>
