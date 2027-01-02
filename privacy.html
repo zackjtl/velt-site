@@ -6,7 +6,7 @@
 <title data-en="Velt Privacy Policy" data-zh="Velt 隱私權政策">Velt Privacy Policy</title>
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=8">
 <script src="lang.js?v=3"></script>
 </head>
 <body>
@@ -36,7 +36,7 @@
 <p>Velt is a local Markdown knowledge base (file viewer/editor) that runs entirely on your computer. <strong>We do not collect, transmit or sell your personal data or document contents. There are no accounts, no ads, and no analytics or telemetry.</strong></p>
 
 <h3>1. Data handled (on your device only)</h3>
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>Data</th><th>Purpose</th><th>Where it lives</th></tr></thead>
 <tbody>
 <tr><td>Markdown files, images and attachments in the "vault" folder you choose</td><td>Show the file tree, render, query views, edit and save</td><td>Your own file system; apart from the demo vault, Velt reads/writes only when you act</td></tr>
@@ -44,7 +44,7 @@
 <tr><td>Access list (the vault folders Velt may access), a record of the demo vault and, if you use plugins, plugin approvals and settings, data saved by plugins, and plugins you placed there for all vaults</td><td>Limit file access to those folders; avoid creating the demo vault again; run the plugins you approved</td><td>Velt's application data folder, on your device only; see section 4 for the folders</td></tr>
 <tr><td>Custom layouts/CSS in the vault's <code>.mdview/</code> folder (if you create them) and vault settings</td><td>Apply your custom appearance, attachment and daily-note settings</td><td>Files in your vault</td></tr>
 </tbody>
-</table>
+</table></div>
 <p>Apart from the demo vault described below, Velt writes files in your vault only for actions you take explicitly: saving a note or canvas, creating a note, daily note, canvas or folder, editing properties or ticking a task, pasting or dropping an attachment, rename/move (and the resulting link rewrites), dragging a board card, and changing vault settings (including turning CSS snippets on or off). If you turn off Restricted Mode and approve a plugin that asks for permission to write notes, that plugin can also create and modify notes. Deleting moves items to the system Recycle Bin (the Trash on macOS). Outside your vault, Velt saves the access list, plugin approvals and settings, plugin data, and remembered paths and preferences in the locations listed in section 4.</p>
 <p><strong>Demo vault (the only files written without an action from you)</strong>: the first time you start Velt after a fresh install, and only if the device has no earlier Velt data, Velt creates a demo vault in your user folder. The folder is named <code>Velt Demo</code> (<code>Velt 示範</code> when the interface is in Traditional Chinese); if a folder with that name exists, a new numbered folder is used and nothing is overwritten. Velt also adds it to the access list. This happens automatically only once, and never when you update from an earlier version. Its contents are installed with Velt, so creating it needs no network access and sends no data. You can delete it at any time: run "Delete demo vault (move to Recycle Bin)…" from the command palette, or delete the folder yourself. It is not created again automatically after that. You can also choose to add it back.</p>
 
@@ -107,7 +107,7 @@
 <p>Velt 是完全在您電腦上運作的本地 Markdown 知識庫（檔案檢視／編輯器）。<strong>我們不收集、不傳送、不販售您的任何個人資料或文件內容；沒有帳號、沒有廣告、沒有分析或遙測。</strong></p>
 
 <h3>1. 我們處理哪些資料（全部只在您的裝置上）</h3>
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>資料</th><th>用途</th><th>儲存位置</th></tr></thead>
 <tbody>
 <tr><td>您選擇的「vault」資料夾內的 Markdown 檔案、圖片與附件</td><td>顯示檔案樹、渲染、查詢視圖、編輯與儲存</td><td>您自己的檔案系統；除示範 Vault 外，Velt 只在您操作時讀寫</td></tr>
@@ -115,7 +115,7 @@
 <tr><td>授權清單（Velt 可存取的 vault 資料夾）與示範 Vault 的建立紀錄；若您使用外掛，還包括外掛授權與設定、外掛儲存的資料，以及您放在該處供所有 vault 使用的外掛</td><td>將檔案存取限制在這些資料夾；避免重複建立示範 Vault；執行您授權的外掛</td><td>Velt 的應用程式資料夾，僅存於本機；資料夾位置見第 4 節</td></tr>
 <tr><td>vault 內 <code>.mdview/</code> 資料夾的自訂版型／CSS（若您自行建立）與 vault 設定</td><td>套用您的自訂外觀、附件與每日筆記設定</td><td>您 vault 內的檔案</td></tr>
 </tbody>
-</table>
+</table></div>
 <p>除了下述的示範 Vault，Velt 對 vault 內檔案的寫入僅限於您明確的操作：儲存筆記或 Canvas、新增筆記、每日筆記、Canvas 或資料夾、編輯屬性或勾選任務、貼上或拖入附件、改名／移動（並依此更新連結）、看板拖曳寫回，以及變更 vault 設定（包括啟用或停用 CSS 樣式片段）。若您關閉安全模式並授權了要求寫入筆記權限的外掛，該外掛也可以新增與修改筆記。刪除是移到系統資源回收桶（macOS 為「垃圾桶」）。在 vault 以外，Velt 會把授權清單、外掛授權與設定、外掛資料，以及記住的路徑與偏好存放在第 4 節所列的位置。</p>
 <p><strong>示範 Vault（唯一不需您操作的寫入）</strong>：全新安裝後第一次啟動、且這台裝置上沒有 Velt 的舊資料時，Velt 會在您的使用者資料夾建立一個示範 Vault，資料夾名稱為 <code>Velt 示範</code>（介面為英文時是 <code>Velt Demo</code>；已有同名資料夾時改用加上編號的新資料夾，不會覆寫），並把它加入授權清單。這只會自動進行一次，從舊版更新時不會建立。內容隨 Velt 一起安裝，建立時不需連網，也不會傳送任何資料。您可以隨時刪除：在命令面板執行「刪除示範 Vault（移到資源回收桶）…」，或直接刪除該資料夾；刪除後不會自動再建立。您也可以自行選擇重新加入。</p>
 

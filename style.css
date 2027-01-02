@@ -91,6 +91,7 @@ nav.main a:hover { color: var(--fg); }
 .hero p.pitch { max-width: 640px; margin: 18px auto 30px; font-size: 1.2rem; color: var(--muted); text-wrap: balance; }
 .hero .sub { margin-top: 16px; color: var(--muted); font-size: .92rem; }
 .hero .sub a { color: var(--link); }
+.sub code { overflow-wrap: anywhere; } /* long checksums wrap on phones */
 
 .kinds { list-style: none; max-width: 780px; margin: 0 auto 32px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
 .kinds li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
@@ -199,7 +200,7 @@ h2::after { /* hand-drawn-ish brush arc under headings */
 .shots figcaption { margin-top: 8px; color: var(--muted); font-size: .9rem; text-align: center; }
 
 /* info boxes */
-.two { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.two { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
 .note { border-left: 6px solid var(--brand-2); background: var(--card); border-radius: 6px 22px 22px 6px; padding: 18px 22px; border: 1px solid var(--line); border-left-width: 6px; }
 .note h3 { margin: 0 0 6px; font-size: 1.1rem; }
 .note p, .note ul { margin: 0; color: var(--muted); }
@@ -220,7 +221,8 @@ main.doc h1 { font-size: 2rem; margin: 0 0 .4em; }
 main.doc h2 { font-size: 1.4rem; margin: 2em 0 .6em; }
 main.doc h2::after { display: none; }
 main.doc h3 { font-size: 1.1rem; margin: 1.6em 0 .4em; }
-main.doc table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .95rem; }
+main.doc .tablewrap { overflow-x: auto; margin: .95rem 0; } /* a table too wide for a phone scrolls in its own box */
+main.doc table { border-collapse: collapse; width: 100%; margin: 0; font-size: .95rem; }
 main.doc th, main.doc td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
 main.doc th { background: var(--bg-alt); }
 main.doc .meta { color: var(--muted); padding-left: 0; }
