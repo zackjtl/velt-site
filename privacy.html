@@ -33,7 +33,7 @@
 </ul>
 
 <h3>Summary</h3>
-<p>Velt is a local Markdown knowledge base (file viewer/editor) that runs entirely on your computer. <strong>We do not collect, transmit or sell your personal data or document contents. There are no accounts, no ads, and no analytics or telemetry.</strong></p>
+<p>Velt is a local Markdown knowledge base (file viewer/editor) that runs entirely on your computer. <strong>We do not collect, transmit or sell your personal data or document contents. There are no accounts, no ads, and no analytics or telemetry.</strong> <strong>Only if you turn on the optional AI feature and send a message does note content go from your computer directly to the AI service you chose. It never passes through us.</strong></p>
 
 <h3>1. Data handled (on your device only)</h3>
 <div class="tablewrap"><table>
@@ -43,16 +43,18 @@
 <tr><td>Paths of vault folders you opened, tabs, recent notes and commands, panel and language preferences</td><td>Restore them on next launch</td><td>Local storage of the embedded WebView (localStorage), on your device only; see section 4 for the folders</td></tr>
 <tr><td>Access list (the vault folders Velt may access), a record of the demo vault and, if you use plugins, plugin approvals and settings, data saved by plugins, and plugins you placed there for all vaults</td><td>Limit file access to those folders; avoid creating the demo vault again; run the plugins you approved</td><td>Velt's application data folder, on your device only; see section 4 for the folders</td></tr>
 <tr><td>Custom layouts/CSS in the vault's <code>.mdview/</code> folder (if you create them) and vault settings</td><td>Apply your custom appearance, attachment and daily-note settings</td><td>Files in your vault</td></tr>
+<tr><td>AI feature settings and conversations (only if you use the AI feature): service names, addresses and models, which vaults have it turned on, and the conversations</td><td>Show conversations and continue earlier ones</td><td>The <code>ai</code> folder in Velt's application data folder, on your device only and outside your vault</td></tr>
+<tr><td>API keys you enter for AI services</td><td>Authenticate with the AI service you chose</td><td>The operating system's key store (Windows Credential Manager or macOS Keychain); never written to the vault, conversations or logs, and cannot be shown again in Velt</td></tr>
 </tbody>
 </table></div>
-<p>Apart from the demo vault described below, Velt writes files in your vault only for actions you take explicitly: saving a note or canvas, creating a note, daily note, canvas or folder, editing properties or ticking a task, pasting or dropping an attachment, rename/move (and the resulting link rewrites), dragging a board card, and changing vault settings (including turning CSS snippets on or off). If you turn off Restricted Mode and approve a plugin that asks for permission to write notes, that plugin can also create and modify notes. Deleting moves items to the system Recycle Bin (the Trash on macOS). Outside your vault, Velt saves the access list, plugin approvals and settings, plugin data, and remembered paths and preferences in the locations listed in section 4.</p>
+<p>Apart from the demo vault described below, Velt writes files in your vault only for actions you take explicitly: saving a note or canvas, creating a note, daily note, canvas or folder, editing properties or ticking a task, pasting or dropping an attachment, rename/move (and the resulting link rewrites), dragging a board card, and changing vault settings (including turning CSS snippets on or off). If you turn off Restricted Mode and approve a plugin that asks for permission to write notes, that plugin can also create and modify notes. With the AI feature, Velt modifies the open note, creates a note or saves a custom layout only after you apply the change on a confirmation screen; the AI cannot delete or rename notes. Deleting moves items to the system Recycle Bin (the Trash on macOS). Outside your vault, Velt saves the access list, plugin approvals and settings, plugin data, and remembered paths and preferences in the locations listed in section 4.</p>
 <p><strong>Demo vault (the only files written without an action from you)</strong>: the first time you start Velt after a fresh install, and only if the device has no earlier Velt data, Velt creates a demo vault in your user folder. The folder is named <code>Velt Demo</code> (<code>Velt 示範</code> when the interface is in Traditional Chinese); if a folder with that name exists, a new numbered folder is used and nothing is overwritten. Velt also adds it to the access list. This happens automatically only once, and never when you update from an earlier version. Its contents are installed with Velt, so creating it needs no network access and sends no data. You can delete it at any time: run "Delete demo vault (move to Recycle Bin)…" from the command palette, or delete the folder yourself. It is not created again automatically after that. You can also choose to add it back.</p>
 
 <h3>2. What we do not do</h3>
 <ul>
 <li>No personal data collection, no accounts or sign-in.</li>
 <li>No analytics, crash reporting, advertising or tracking.</li>
-<li>No upload of your files or document contents to any server.</li>
+<li>No upload of your files or document contents to us (we run no such server). Only the AI feature, if you turn it on, sends content to the service you choose, as described in section 3.</li>
 <li>No sharing of data with third parties (we never receive it).</li>
 </ul>
 
@@ -60,6 +62,8 @@
 <p>Apart from the update check described below, Velt does not contact the publisher or any third-party server on its own. All other network activity is triggered by your content or actions:</p>
 <ul>
 <li><strong>Update check (direct-download version)</strong>: the version installed from this website (Windows and macOS) makes one HTTPS request to <code>github.com</code> at startup (and when you choose "Check for updates") to read the public <code>latest.json</code> version file. The request contains no personal data, document contents or identifiers; GitHub, as host, may see ordinary connection metadata such as your IP address, governed by the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. If a newer version exists it is downloaded and installed only after you accept (the signature of the installer, or of the update package on macOS, is verified against a public key built into the app). Offline or failed checks are silently ignored.</li>
+<li><strong>AI feature (optional, off by default)</strong>: it is off in every vault until you turn it on for that vault. Then, only when you send a message or ask for a layout, Velt connects from your computer directly to the AI service you set up and sends: the full text of the open note (including unsaved changes), your message, earlier messages of the same conversation, Velt's built-in instructions, and the names, purposes and field names of your custom layouts (you can turn this off). If you agree to have a new layout designed, the text just written and a design brief are sent as well. Other notes are not sent, and a note with <code>ai: false</code> in its properties is never sent. Your API key is sent only to the service it belongs to. Testing the connection or listing models in the settings also connects, without any note content. Each reply shows what was sent and where.</li>
+<li><strong>How AI services handle data</strong>: the service you choose handles the data under its own terms and privacy policy, including how long it is kept, whether it is used to train models and where it is processed; it also sees your IP address. Read its terms before use, and do not send content you are not allowed to share. If you use a model running on your own computer (for example with Ollama), the content goes to that program and Velt sends it nowhere else. The publisher never receives your notes, conversations or keys.</li>
 <li><strong>Remote images</strong>: if a Markdown file contains an <code>https://</code> image URL, the embedded WebView requests it from that host when the document is shown; that host may see your IP address and ordinary request metadata.</li>
 <li><strong>External links</strong>: clicking an <code>http(s)</code> link opens it in your default browser; what happens next is governed by that site and browser.</li>
 <li><strong>WebView2 runtime (Windows)</strong>: on Windows, Velt renders with Microsoft Edge WebView2. Its own data handling (cache, Microsoft-provided updates) is governed by the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a> and is outside Velt's control.</li>
@@ -82,6 +86,7 @@
 <li><code>~/Library/<wbr>Caches/<wbr>com.velt.app</code>: WebKit cache</li>
 <li><code>~/Library/<wbr>Preferences/<wbr>com.velt.app.plist</code>: the app's macOS preferences file</li>
 </ul>
+<p><strong>AI feature data</strong>: you can delete single conversations, or all conversations of a vault, in Velt. API keys are kept in the operating system's key store, and uninstalling Velt or deleting the folders above does <strong>not</strong> remove them. Delete the service in AI settings first (this removes its key), or delete the items named <code>com.velt.app.ai</code> yourself in Windows Credential Manager or macOS Keychain Access. To delete data already sent to an AI service, follow that service's process.</p>
 <p>Deleting these folders does not delete the notes in your vault folders. Uninstalling Velt or deleting these folders does not delete the demo vault either; delete it as described in section 1. If you delete all of the folders above, the next start counts as a fresh install and the demo vault is created once more.</p>
 
 <h3>5. Children</h3>
@@ -104,7 +109,7 @@
 </ul>
 
 <h3>一句話摘要</h3>
-<p>Velt 是完全在您電腦上運作的本地 Markdown 知識庫（檔案檢視／編輯器）。<strong>我們不收集、不傳送、不販售您的任何個人資料或文件內容；沒有帳號、沒有廣告、沒有分析或遙測。</strong></p>
+<p>Velt 是完全在您電腦上運作的本地 Markdown 知識庫（檔案檢視／編輯器）。<strong>我們不收集、不傳送、不販售您的任何個人資料或文件內容；沒有帳號、沒有廣告、沒有分析或遙測。</strong><strong>只有在您自行啟用選用的 AI 功能並送出訊息時，相關筆記內容才會從您的電腦直接傳送到您選擇的 AI 服務，不經過我們。</strong></p>
 
 <h3>1. 我們處理哪些資料（全部只在您的裝置上）</h3>
 <div class="tablewrap"><table>
@@ -114,16 +119,18 @@
 <tr><td>開啟過的 vault 資料夾路徑、分頁、最近開啟的筆記與命令、面板與語言偏好</td><td>下次啟動時還原</td><td>應用程式內建 WebView 的本機儲存（localStorage），僅存於本機；資料夾位置見第 4 節</td></tr>
 <tr><td>授權清單（Velt 可存取的 vault 資料夾）與示範 Vault 的建立紀錄；若您使用外掛，還包括外掛授權與設定、外掛儲存的資料，以及您放在該處供所有 vault 使用的外掛</td><td>將檔案存取限制在這些資料夾；避免重複建立示範 Vault；執行您授權的外掛</td><td>Velt 的應用程式資料夾，僅存於本機；資料夾位置見第 4 節</td></tr>
 <tr><td>vault 內 <code>.mdview/</code> 資料夾的自訂版型／CSS（若您自行建立）與 vault 設定</td><td>套用您的自訂外觀、附件與每日筆記設定</td><td>您 vault 內的檔案</td></tr>
+<tr><td>AI 功能的設定與對話紀錄（僅在您使用 AI 功能時）：服務的名稱、網址與模型，哪些 vault 已啟用，以及對話內容</td><td>顯示對話、接續先前的對話</td><td>Velt 的應用程式資料夾內的 <code>ai</code> 資料夾，僅存於本機，不在 vault 內</td></tr>
+<tr><td>您輸入的 AI 服務 API 金鑰</td><td>向您選擇的 AI 服務驗證身分</td><td>作業系統的金鑰庫（Windows 認證管理員或 macOS 鑰匙圈）；不寫入 vault、對話紀錄或記錄檔，儲存後無法在 Velt 中再次顯示</td></tr>
 </tbody>
 </table></div>
-<p>除了下述的示範 Vault，Velt 對 vault 內檔案的寫入僅限於您明確的操作：儲存筆記或 Canvas、新增筆記、每日筆記、Canvas 或資料夾、編輯屬性或勾選任務、貼上或拖入附件、改名／移動（並依此更新連結）、看板拖曳寫回，以及變更 vault 設定（包括啟用或停用 CSS 樣式片段）。若您關閉安全模式並授權了要求寫入筆記權限的外掛，該外掛也可以新增與修改筆記。刪除是移到系統資源回收桶（macOS 為「垃圾桶」）。在 vault 以外，Velt 會把授權清單、外掛授權與設定、外掛資料，以及記住的路徑與偏好存放在第 4 節所列的位置。</p>
+<p>除了下述的示範 Vault，Velt 對 vault 內檔案的寫入僅限於您明確的操作：儲存筆記或 Canvas、新增筆記、每日筆記、Canvas 或資料夾、編輯屬性或勾選任務、貼上或拖入附件、改名／移動（並依此更新連結）、看板拖曳寫回，以及變更 vault 設定（包括啟用或停用 CSS 樣式片段）。若您關閉安全模式並授權了要求寫入筆記權限的外掛，該外掛也可以新增與修改筆記。使用 AI 功能時，Velt 只會在您於確認畫面按下套用後，才修改目前的筆記、新增筆記或存放自訂版型；AI 不能刪除或改名筆記。刪除是移到系統資源回收桶（macOS 為「垃圾桶」）。在 vault 以外，Velt 會把授權清單、外掛授權與設定、外掛資料，以及記住的路徑與偏好存放在第 4 節所列的位置。</p>
 <p><strong>示範 Vault（唯一不需您操作的寫入）</strong>：全新安裝後第一次啟動、且這台裝置上沒有 Velt 的舊資料時，Velt 會在您的使用者資料夾建立一個示範 Vault，資料夾名稱為 <code>Velt 示範</code>（介面為英文時是 <code>Velt Demo</code>；已有同名資料夾時改用加上編號的新資料夾，不會覆寫），並把它加入授權清單。這只會自動進行一次，從舊版更新時不會建立。內容隨 Velt 一起安裝，建立時不需連網，也不會傳送任何資料。您可以隨時刪除：在命令面板執行「刪除示範 Vault（移到資源回收桶）…」，或直接刪除該資料夾；刪除後不會自動再建立。您也可以自行選擇重新加入。</p>
 
 <h3>2. 我們不做的事</h3>
 <ul>
 <li>不收集個人資料，不建立帳號，不要求登入。</li>
 <li>不內建分析、崩潰回報、廣告或追蹤功能。</li>
-<li>不上傳您的檔案或文件內容到任何伺服器。</li>
+<li>不上傳您的檔案或文件內容到我們的伺服器（我們沒有這種伺服器）。只有您啟用的 AI 功能會依第 3 節傳送內容到您選擇的服務。</li>
 <li>不與第三方分享資料（因為我們根本沒有取得資料）。</li>
 </ul>
 
@@ -131,6 +138,8 @@
 <p>Velt 除了下述「更新檢查」外，不主動連線到發行者或任何第三方伺服器。其他網路活動皆由您的文件內容或操作觸發：</p>
 <ul>
 <li><strong>更新檢查（直接下載版）</strong>：從本網站安裝的版本（Windows 與 macOS）會在啟動時（及您按「檢查更新」時）對 <code>github.com</code> 發出一個 HTTPS 請求，讀取公開的 <code>latest.json</code>（版本資訊）。請求不包含您的個人資料、文件內容或任何識別碼；GitHub 作為主機可能看到一般連線資訊（例如 IP 位址），受 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隱私聲明</a> 規範。若有新版，只有在您按下更新後才會下載並安裝（安裝檔，或 macOS 的更新套件，以內建公鑰驗證簽章）。離線或失敗時靜默略過。</li>
+<li><strong>AI 功能（選用，預設關閉）</strong>：每個 vault 都預設關閉，由您逐一啟用。啟用後，只有在您送出訊息或要求設計版型時，Velt 才會從您的電腦直接連線到您設定的 AI 服務，傳送：目前開啟的筆記全文（包含尚未儲存的內容）、您的訊息、同一段對話先前的訊息、Velt 內建的說明，以及自訂版型的名稱、用途與欄位名稱（可在設定關閉）。您同意由 AI 設計新版型時，會另外傳送剛寫好的內容與設計說明。其他筆記不會傳送；屬性含 <code>ai: false</code> 的筆記一律不傳送。您的 API 金鑰只會傳送到它所屬的服務。在設定中測試連線或取得模型清單時也會連線，但不含筆記內容。每則回覆都能查看送出了什麼、送往哪裡。</li>
+<li><strong>AI 服務如何處理資料</strong>：由您選擇的服務依其條款與隱私權政策處理，包括保存期限、是否用於訓練模型，以及資料所在地區；該服務也會看到您的 IP 位址。使用前請先閱讀該服務的條款，不要傳送您無權分享的內容。若您使用在自己電腦上執行的模型（例如 Ollama），內容會送到該程式，Velt 不會把它傳到其他地方。發行者不會收到您的筆記、對話或金鑰。</li>
 <li><strong>外部圖片</strong>：若您的 Markdown 內含 <code>https://</code> 圖片網址，顯示該文件時，內建的 WebView 會向該圖片所在的伺服器請求圖片，該伺服器可能因此看到您的 IP 位址與一般瀏覽器請求資訊。</li>
 <li><strong>外部連結</strong>：點擊文件中的 <code>http(s)</code> 連結時，會交由系統預設瀏覽器開啟；之後的資料處理由該網站與瀏覽器決定。</li>
 <li><strong>WebView2 執行階段（Windows）</strong>：在 Windows 上，Velt 使用 Microsoft Edge WebView2 顯示內容。WebView2 本身的資料處理（例如其快取、Microsoft 提供的更新機制）受 <a href="https://privacy.microsoft.com/privacystatement">Microsoft 隱私權聲明</a> 規範，不由 Velt 控制。</li>
@@ -153,6 +162,7 @@
 <li><code>~/Library/<wbr>Caches/<wbr>com.velt.app</code>：WebKit 快取</li>
 <li><code>~/Library/<wbr>Preferences/<wbr>com.velt.app.plist</code>：App 的 macOS 偏好設定檔</li>
 </ul>
+<p><strong>AI 功能的資料</strong>：您可以在 Velt 中刪除單一對話或某個 vault 的全部對話。API 金鑰存在作業系統的金鑰庫，解除安裝或刪除上述資料夾<strong>不會</strong>移除它；請先在 AI 設定刪除服務（金鑰會一併移除），或自行在 Windows 認證管理員或 macOS「鑰匙圈存取」刪除名稱為 <code>com.velt.app.ai</code> 的項目。已經傳送給 AI 服務的資料，請依該服務的方式刪除。</p>
 <p>刪除這些資料夾不會刪除您 vault 資料夾中的筆記。解除安裝 Velt 或刪除這些資料夾也不會刪除示範 Vault，請依第 1 節的方式刪除。若您刪除了上述所有資料夾，下次啟動會視為全新安裝，並再建立一次示範 Vault。</p>
 
 <h3>5. 兒童</h3>

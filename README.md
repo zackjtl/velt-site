@@ -14,6 +14,7 @@ https://zackjtl.github.io/velt-site/ ; installers are GitHub Releases of this re
 
 Download links use `https://github.com/zackjtl/velt-site/releases/latest/download/<stable name>`
 (`Velt-Setup-x64.exe`, `Velt-x64.msi`, `Velt-universal.dmg`, `SHA256SUMS.txt`, `latest.json` for the in-app updater), so they always point at the newest release.
+`docs/ai.html` describes the optional AI assistant; keep it, `privacy.html` and the help vault page in step.
 When releasing, also update the version/size/changelog text in `index.html`.
 
 Plain HTML/CSS/JS, no build step, no external assets, no tracking.

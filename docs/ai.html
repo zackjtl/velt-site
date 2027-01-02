@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="AI assistant — Velt Docs" data-zh="AI 助手 — Velt 使用說明">AI assistant — Velt Docs</title>
+<meta name="description" content="Velt's optional AI assistant: connect your own service, ask about the open note, review changes before they are written, design layouts, and see what is sent.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://zackjtl.github.io/velt-site/docs/ai.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="docs.css?v=1">
+<script src="../lang.js?v=4"></script>
+<script src="docs.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="30" height="30">Velt</a>
+    <nav class="main">
+      <a class="hide-sm" href="../index.html#layouts"><span class="en">Features</span><span class="zh">功能</span></a>
+      <a class="hide-sm" href="./" aria-current="page"><span class="en">Docs</span><span class="zh">使用說明</span></a>
+      <a href="../index.html#download"><span class="en">Download</span><span class="zh">下載</span></a>
+      <button id="lang-btn" class="lang-btn" type="button">繁體中文</button>
+    </nav>
+  </div>
+</header>
+
+<div class="docs wrap">
+  <button class="docs-menu-btn" id="docs-menu-btn" type="button" aria-expanded="false" aria-controls="docs-nav"><span class="en">☰ Docs menu</span><span class="zh">☰ 說明目錄</span></button>
+  <aside class="docs-side"><nav class="docs-nav" id="docs-nav" aria-label="Documentation"><ul><li><a href="./"><span class="en">Overview</span><span class="zh">總覽</span></a></li><li><a href="getting-started.html"><span class="en">Getting started</span><span class="zh">快速上手</span></a></li><li><a href="writing-notes.html"><span class="en">Writing notes</span><span class="zh">撰寫筆記</span></a></li><li><a href="links-embeds.html"><span class="en">Links and embeds</span><span class="zh">連結與嵌入</span></a></li><li><a href="obsidian-syntax.html"><span class="en">Obsidian syntax</span><span class="zh">Obsidian 語法</span></a></li><li><a href="canvas.html"><span class="en">Canvas whiteboards</span><span class="zh">Canvas 白板</span></a></li><li><a href="query-views.html"><span class="en">Query views</span><span class="zh">查詢視圖</span></a></li><li><a href="layouts.html"><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></a></li><li><a href="ai.html" class="active" aria-current="page"><span class="en">AI assistant</span><span class="zh">AI 助手</span></a></li><li><a href="search-and-more.html"><span class="en">Quick switcher, command palette, search, file watching, dark mode, printing</span><span class="zh">快速切換器、命令面板、搜尋、檔案監看、深色模式、列印</span></a></li><li><a href="updates.html"><span class="en">Updates and privacy</span><span class="zh">更新與隱私</span></a></li><li><a href="shortcuts.html"><span class="en">Keyboard shortcuts</span><span class="zh">鍵盤快速鍵</span></a></li><li><a href="faq.html"><span class="en">FAQ and troubleshooting</span><span class="zh">常見問題與疑難排解</span></a></li></ul></nav></aside>
+  <main class="docs-main" id="top">
+    <h1><span class="en">AI assistant</span><span class="zh">AI 助手</span></h1>
+    <p class="lead"><span class="en">Optional, and off in every vault until you turn it on. Ask about the open note, have changes suggested, or design a layout. Nothing is written without your confirmation. From 0.2.0.</span><span class="zh">選用功能，每個 vault 都預設關閉。啟用後可以針對開啟中的筆記提問、請 AI 提出修改，或設計版型。所有寫入都要你確認。0.2.0 起提供。</span></p>
+<h2 id="start"><a class="anchor" href="#start" aria-hidden="true">#</a><span class="en">Getting started</span><span class="zh">開始使用</span></h2>
+<ol class="en"><li>Click <strong>AI</strong> in the toolbar (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>, or <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> on macOS), then <strong>Open AI settings</strong>.</li><li>Click <strong>Add provider…</strong>, pick a preset and paste your own API key. Any service with an OpenAI-compatible API works. Ollama on this computer works too and needs no key.</li><li>Get the list of models, tick the ones you want, then click <strong>Save and test</strong>.</li><li>On the same page click <strong>Turn on…</strong>, read what will be sent, and agree.</li></ol>
+<ol class="zh"><li>點工具列的 <strong>AI</strong>（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>，macOS 為 <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>），再點<strong>開啟 AI 設定</strong>。</li><li>點<strong>新增供應商…</strong>，選一個範本並貼上你自己的 API 金鑰。任何相容 OpenAI 格式的服務都能用；也可以用這台電腦上的 Ollama，不需要金鑰。</li><li>取得模型清單，勾選想用的模型，再點<strong>儲存並測試</strong>。</li><li>在同一頁點<strong>啟用…</strong>，讀完會送出什麼之後再同意。</li></ol>
+<p class="en">Velt does not provide, resell or relay AI. The service you choose bills you directly.</p>
+<p class="zh">Velt 不提供也不轉送 AI 服務。費用由你選的服務計算，直接向你收取。</p>
+<div class="callout callout-note"><div class="callout-title"><span class="en">Subscription plans</span><span class="zh">使用訂閱方案</span></div><div class="en">Qwen Token Plan is limited by its provider to interactive use in compatible coding and agent tools, and OpenCode says its Go plan is designed for coding agents. Before using such a plan with Velt, please check its terms yourself.</div><div class="zh">Qwen Token Plan 的供應商限定在相容的程式開發與 Agent 工具中互動使用；OpenCode 說明 Go 方案是為程式開發 Agent 設計。在 Velt 使用這類方案前，請自行確認方案條款。</div></div>
+<h2 id="ask"><a class="anchor" href="#ask" aria-hidden="true">#</a><span class="en">Ask and edit</span><span class="zh">提問與修改</span></h2>
+<ul class="en"><li><kbd>Enter</kbd> sends and <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line. Switch models at any time with the menu below the box.</li><li>When you ask for a rewrite or a new note, <strong>Review and apply…</strong> appears below the reply. You see the differences line by line and can leave out any item.</li><li>To go back after applying, click <strong>Undo changes</strong>.</li><li>If another program changed the file in the meantime, Velt does not write; it asks you to compare again.</li><li>The AI cannot delete or rename notes.</li></ul>
+<ul class="zh"><li>輸入框按 <kbd>Enter</kbd> 送出，<kbd>Shift</kbd>+<kbd>Enter</kbd> 換行。下方的選單可以隨時換模型。</li><li>請 AI 改寫或新增筆記時，回覆下方會出現<strong>檢視並套用…</strong>。你會看到逐行差異，可以取消不要的項目。</li><li>套用後想退回，點<strong>復原修改</strong>。</li><li>確認期間檔案若被其他程式改過，Velt 不會寫入，會請你重新比對。</li><li>AI 不能刪除或改名筆記。</li></ul>
+<h2 id="layouts"><a class="anchor" href="#layouts" aria-hidden="true">#</a><span class="en">Design a layout</span><span class="zh">設計版型</span></h2>
+<ul class="en"><li>Click <strong>Design layout</strong> and describe the page you want. It is first shown as a preview on your note and is not saved. Click <strong>Save…</strong> when you like it.</li><li>When the AI writes a new note it may suggest a fitting layout. It asks before designing a new one, and sends another request only if you agree. You can turn suggestions off in AI settings.</li><li>Custom layouts can be deleted in AI settings. The files go to the Recycle Bin, or the Trash on macOS.</li></ul>
+<ul class="zh"><li>點<strong>設計版型</strong>，描述想要的樣子。結果先在筆記上預覽，還沒有存檔；滿意再點<strong>存檔…</strong>。</li><li>請 AI 寫新筆記時，它可能建議合適的版型。要設計新的版型前會先問你，同意後才會再送出一次請求。不想看到建議，可以在 AI 設定關閉。</li><li>自訂版型可以在 AI 設定刪除，檔案會移到資源回收桶（macOS 為垃圾桶）。</li></ul>
+<p class="en">To write a layout by hand, see <a href="layouts.html">Layouts and custom CSS</a>.</p>
+<p class="zh">想自己寫版型，請看<a href="layouts.html">版型與自訂 CSS</a>。</p>
+<h2 id="sent"><a class="anchor" href="#sent" aria-hidden="true">#</a><span class="en">What is sent</span><span class="zh">會送出什麼</span></h2>
+<p class="en">Velt connects only when you send a message or ask for a layout, straight from your computer to the service you chose. It sends:</p>
+<p class="zh">只有在你送出訊息或要求設計版型時才會連線，直接從你的電腦送到你選的服務：</p>
+<ul class="en"><li>The full text of the open note, including unsaved changes</li><li>Your message and the earlier messages of the same conversation</li><li>The names, purposes and field names of your custom layouts (you can turn this off)</li></ul>
+<ul class="zh"><li>目前這篇筆記的全文，包含還沒儲存的內容</li><li>你的訊息，以及同一段對話先前的訊息</li><li>自訂版型的名稱、用途與欄位名稱（可以在設定關閉）</li></ul>
+<p class="en">Other notes are not sent. Every reply lets you see exactly what was sent. That service handles the data under its own terms. To keep a note from ever being sent, add this to its properties:</p>
+<p class="zh">其他筆記不會送出。每則回覆都能查看送出了什麼。送出後，資料由該服務依其條款處理。不想讓某篇筆記被送出，就在屬性加上：</p>
+<pre class="code"><code>---
+ai: false
+---</code></pre>
+<p class="en">The full statement is in the <a href="../privacy.html">Privacy Policy</a>.</p>
+<p class="zh">完整說明請見<a href="../privacy.html">隱私權政策</a>。</p>
+<h2 id="stored"><a class="anchor" href="#stored" aria-hidden="true">#</a><span class="en">Where things are kept</span><span class="zh">資料存在哪裡</span></h2>
+<ul class="en"><li>Keys are kept in Windows Credential Manager or the macOS Keychain. They cannot be shown again and are never written to your vault.</li><li>Conversations are kept in the app’s data folder on this computer, outside your vault. You can delete them at any time.</li><li>Uninstalling Velt does not remove keys. When you no longer need a provider, delete it in AI settings first; its key is removed with it.</li></ul>
+<ul class="zh"><li>金鑰存在 Windows 認證管理員或 macOS 鑰匙圈，儲存後無法再次顯示，也不會寫進 vault。</li><li>對話存在這台電腦的應用程式資料夾，不在 vault 內，可以隨時刪除。</li><li>解除安裝 Velt 不會移除金鑰。不再使用時，請先在 AI 設定刪除供應商，金鑰會一起移除。</li></ul>
+<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true">#</a><span class="en">Current limits</span><span class="zh">目前的限制</span></h2>
+<ul class="en"><li>The AI sees only the open note. It cannot search the whole vault and does not work on whiteboards.</li><li>AI answers can be wrong. Look through the differences before you apply them.</li><li>Closing Velt, signing out or shutting down asks first if a reply, an unsent message or AI settings would be lost.</li></ul>
+<ul class="zh"><li>一次只看得到開啟中的一篇筆記，不能查詢整個 vault，也不支援白板。</li><li>AI 的回答可能有錯，套用前請看過差異。</li><li>AI 還在回覆、有還沒送出的訊息，或 AI 設定填到一半時，結束 Velt、登出或關機會先問你。</li></ul>
+
+<nav class="pager"><a class="prev" href="layouts.html"><small><span class="en">Previous</span><span class="zh">上一頁</span></small><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></a><a class="next" href="search-and-more.html"><small><span class="en">Next</span><span class="zh">下一頁</span></small><span class="en">Quick switcher, command palette, search, file watching, dark mode, printing</span><span class="zh">快速切換器、命令面板、搜尋、檔案監看、深色模式、列印</span></a></nav>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jerry Lai</span>
+    <a href="../index.html"><span class="en">Home</span><span class="zh">首頁</span></a>
+    <a href="../privacy.html"><span class="en">Privacy policy</span><span class="zh">隱私權政策</span></a>
+    <a href="https://github.com/zackjtl/velt-site/releases"><span class="en">Releases</span><span class="zh">所有版本</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -21,7 +21,7 @@
 <meta name="color-scheme" content="light dark">
 <!-- TODO(icon): favicon.png and icon.png are single swappable files; replace them to change the icon site-wide. -->
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script src="lang.js?v=4"></script>
 </head>
 <body>
@@ -59,11 +59,11 @@
     <div class="downloads">
     <a class="btn" id="download-btn" href="https://github.com/zackjtl/velt-site/releases/latest/download/Velt-Setup-x64.exe">
       <span class="en">Download for Windows</span><span class="zh">下載 Windows 版</span>
-      <small>v0.1.10 · 4.8 MB<br>Windows 10 / 11 (x64)</small>
+      <small>v0.2.0 · 5.1 MB<br>Windows 10 / 11 (x64)</small>
     </a>
     <a class="btn ghost" id="download-btn-mac" href="https://github.com/zackjtl/velt-site/releases/latest/download/Velt-universal.dmg">
       <span class="en">Download for macOS</span><span class="zh">下載 macOS 版</span>
-      <small>v0.1.10 · 11.0 MB<br>macOS 10.15+ (Apple silicon &amp; Intel)</small>
+      <small>v0.2.0 · 11.8 MB<br>macOS 10.15+ (Apple silicon &amp; Intel)</small>
     </a>
     </div>
     <p class="sub">
@@ -113,7 +113,7 @@ date: "2026-12-29"
       <figure><div class="pv"><div class="en"><div class="pv-cover"><p class="pv-kicker">Planning</p><p class="pv-title">Product Roadmap</p><p>What we ship this year</p><p class="pv-by">Alex Chen · 2026-12-29</p></div><p>Three releases, less friction.</p><p class="pv-h2">Goals</p><ul><li>Faster search</li><li>Better boards</li></ul></div><div class="zh"><div class="pv-cover"><p class="pv-kicker">規劃</p><p class="pv-title">產品路線圖</p><p>今年要完成的事</p><p class="pv-by">陳小安 · 2026-12-29</p></div><p>三次發布，一個主題：更順手。</p><p class="pv-h2">目標</p><ul><li>更快的搜尋</li><li>更好用的看板</li></ul></div></div>
         <figcaption><span class="en">With your <code>cover</code> layout</span><span class="zh">套用你做的 <code>cover</code> 版型</span></figcaption></figure>
     </div>
-    <p class="more"><span class="en">Previews are simplified. A layout is an HTML file, plus an optional CSS file, in <code>.mdview/templates/</code>. <a href="docs/layouts.html">How to make a layout, or have your AI make one →</a></span><span class="zh">預覽為簡化示意。版型就是 <code>.mdview/templates/</code> 裡的一個 HTML 檔，可再搭配同名 CSS 檔。<a href="docs/layouts.html">如何製作版型，或請 AI 幫你做 →</a></span></p>
+    <p class="more"><span class="en">Previews are simplified. A layout is an HTML file, plus an optional CSS file, in <code>.mdview/templates/</code>. <a href="docs/layouts.html">How to make a layout, or have AI make one →</a></span><span class="zh">預覽為簡化示意。版型就是 <code>.mdview/templates/</code> 裡的一個 HTML 檔，可再搭配同名 CSS 檔。<a href="docs/layouts.html">如何製作版型，或請 AI 幫你做 →</a></span></p>
   </div>
 </section>
 
@@ -209,7 +209,21 @@ due: 2027-01-08</code></pre>
   </div>
 </section>
 
-<section id="syntax" class="feature">
+<section id="ai" class="feature">
+  <div class="wrap">
+    <h2><span class="en">Your own AI, right next to your note</span><span class="zh">用你自己的 AI，不離開筆記</span></h2>
+    <p class="intro"><span class="en">Ask about the note you have open, let the AI suggest edits, or describe a page and have it design the layout. Connect your own AI service, or Ollama on your computer.</span><span class="zh">針對開啟中的筆記提問、請 AI 提出修改，或描述一句話讓它設計版型。接上你自己的 AI 服務，或這台電腦上的 Ollama。</span></p>
+    <ul class="points two-up">
+      <li><strong><span class="en">Off in every vault</span><span class="zh">每個 vault 預設關閉</span></strong><span class="en">Nothing happens until you turn it on.</span><span class="zh">由你決定要不要啟用。</span></li>
+      <li><strong><span class="en">See the differences first</span><span class="zh">先看差異再套用</span></strong><span class="en">Nothing is written without your confirmation, and the AI cannot delete or rename notes.</span><span class="zh">沒有你的確認，不會寫入任何檔案；AI 也不能刪除或改名筆記。</span></li>
+      <li><strong><span class="en">See what was sent</span><span class="zh">看得到送出了什麼</span></strong><span class="en">Only the open note and the current conversation are sent, plus the names of your custom layouts (you can turn that off). Notes marked <code>ai: false</code> never are.</span><span class="zh">只送目前這篇筆記與這段對話，以及自訂版型的名稱等資訊（可關閉）；加上 <code>ai: false</code> 的筆記不會送出。</span></li>
+      <li><strong><span class="en">A direct connection that does not pass through us</span><span class="zh">直接連線，不經過我們</span></strong><span class="en">Velt does not sell AI or charge for it; your chosen service bills you.</span><span class="zh">Velt 不提供 AI 服務，也不收費；費用由你選的服務計算。</span></li>
+    </ul>
+    <p class="more"><span class="en">You need a service with an OpenAI-compatible API, and usually your own API key. That service handles what you send under its own terms. <a href="docs/ai.html">How to set up the AI assistant →</a></span><span class="zh">需要自備相容 OpenAI 格式的服務，通常也要有自己的 API 金鑰。送出的內容由該服務依其條款處理。<a href="docs/ai.html">如何設定 AI 助手 →</a></span></p>
+  </div>
+</section>
+
+<section id="syntax" class="alt feature">
   <div class="wrap">
     <h2><span class="en">Type your formulas and diagrams</span><span class="zh">公式和流程圖，用打字就能完成</span></h2>
     <div class="typed">
@@ -243,7 +257,7 @@ flowchart LR
   </div>
 </section>
 
-<section id="files" class="alt feature">
+<section id="files" class="feature">
   <div class="wrap">
     <h2><span class="en">Your notes are just files on your computer</span><span class="zh">你的筆記，就是你電腦裡的檔案</span></h2>
     <div class="files">
@@ -263,7 +277,7 @@ flowchart LR
       <li><strong><span class="en">No conversion</span><span class="zh">不轉換格式</span></strong><span class="en">Notes stay plain <code>.md</code> files. You can open one in Velt straight from the folder.</span><span class="zh">筆記一直是純 <code>.md</code> 檔，也可以直接從資料夾用 Velt 開啟。</span></li>
       <li><strong><span class="en">Any editor works</span><span class="zh">其他編輯器也能開</span></strong><span class="en">Edit the same files in another app whenever you like.</span><span class="zh">同一份檔案，隨時可以換別的軟體編輯。</span></li>
     </ul>
-    <p class="more"><span class="en">Velt does not upload your notes. It goes online to check for updates (direct-download version) and to load web images your notes link to. Plugins are off by default, and one you approve can change notes only if you grant that permission. Deleted files go to the Recycle Bin or Trash. <a href="docs/getting-started.html#open-vault">How to open a folder →</a> <a href="privacy.html">Privacy policy →</a></span><span class="zh">Velt 不會上傳你的筆記。直接下載版會連網檢查更新；筆記裡若有網路圖片，也會連到該網站載入。外掛預設關閉，經你授權寫入的外掛才能修改筆記。刪除的檔案會移到資源回收桶或垃圾桶。<a href="docs/getting-started.html#open-vault">如何開啟資料夾 →</a> <a href="privacy.html">隱私權政策 →</a></span></p>
+    <p class="more"><span class="en">Works offline. Your notes stay on your computer unless you turn on the optional AI feature and send a message. Velt also goes online to check for updates (direct-download version) and to load web images your notes link to. Plugins are off by default, and one you approve can change notes only if you grant that permission. Deleted files go to the Recycle Bin or Trash. <a href="docs/getting-started.html#open-vault">How to open a folder →</a> <a href="privacy.html">Privacy policy →</a></span><span class="zh">可離線使用。除非你啟用選用的 AI 功能並送出訊息，筆記不會離開你的電腦。直接下載版另外會連網檢查更新；筆記裡若有網路圖片，也會連到該網站載入。外掛預設關閉，經你授權寫入的外掛才能修改筆記。刪除的檔案會移到資源回收桶或垃圾桶。<a href="docs/getting-started.html#open-vault">如何開啟資料夾 →</a> <a href="privacy.html">隱私權政策 →</a></span></p>
   </div>
 </section>
 
@@ -301,7 +315,7 @@ flowchart LR
           <li><span class="en">Windows 10 or 11, 64-bit (x64)</span><span class="zh">Windows 10 或 11，64 位元（x64）</span></li>
           <li><span class="en">macOS 10.15 or later, one download for Apple silicon and Intel; signed and notarized by Apple, so it opens normally (drag Velt to Applications)</span><span class="zh">macOS 10.15 或更新版本，同一個下載檔支援 Apple silicon 與 Intel；已通過 Apple 簽章與公證，可正常開啟（把 Velt 拖進「應用程式」）</span></li>
           <li><span class="en">Microsoft Edge WebView2 (installed automatically if missing)</span><span class="zh">Microsoft Edge WebView2（缺少時自動安裝）</span></li>
-          <li><span class="en">Per-user install, no administrator rights needed; about 4.8 MB to download</span><span class="zh">以使用者身分安裝，不需系統管理員權限；下載約 4.8 MB</span></li>
+          <li><span class="en">Per-user install, no administrator rights needed; about 5.1 MB to download</span><span class="zh">以使用者身分安裝，不需系統管理員權限；下載約 5.1 MB</span></li>
           <li><span class="en">Updates itself: checks for a new version on start and asks before installing</span><span class="zh">內建自動更新：啟動時檢查新版，安裝前會先詢問</span></li>
         </ul>
       </div>
@@ -323,6 +337,18 @@ flowchart LR
   <div class="wrap">
     <h2><span class="en">Changelog</span><span class="zh">更新紀錄</span></h2>
     <div class="log">
+      <h3>v0.2.0 <span class="date">2027-01-02</span></h3>
+      <ul>
+        <li><span class="en"><strong>An optional AI assistant, off by default.</strong> After updating, everything works as before and no new connections are made. To use it, have an API key for an AI service ready, or install Ollama on your computer. <a href="docs/ai.html">How to set it up</a></span><span class="zh"><strong>加入選用的 AI 助手，預設關閉。</strong>從舊版更新後，一切照舊，不會多出任何連線。要使用時，請先準備一個 AI 服務的 API 金鑰，或在電腦上安裝 Ollama。<a href="docs/ai.html">如何設定</a></span></li>
+        <li><span class="en">Ask about the open note, or have the AI suggest edits and new notes. You see the differences and choose what to apply, and can undo it. The AI cannot delete or rename notes.</span><span class="zh">針對開啟中的筆記提問，或請 AI 提出修改、寫新筆記。你會先看到差異，選擇要套用的項目，也能復原。AI 不能刪除或改名筆記。</span></li>
+        <li><span class="en">Describe a page and have a layout designed. It is previewed on your note before you save it. Custom layouts can now be deleted in AI settings.</span><span class="zh">描述想要的樣子，讓 AI 設計版型；先在筆記上預覽，滿意再存檔。自訂版型現在可以在 AI 設定刪除。</span></li>
+        <li><span class="en">When you send a message, the open note goes from your computer directly to the service you chose. Notes marked <code>ai: false</code> are never sent. Keys are kept in Windows Credential Manager or the macOS Keychain.</span><span class="zh">送出訊息時，目前的筆記會從你的電腦直接傳到你選的服務。加上 <code>ai: false</code> 的筆記不會送出。金鑰存在 Windows 認證管理員或 macOS 鑰匙圈。</span></li>
+        <li><span class="en">Custom layouts can show a cover image that a note names in a property.</span><span class="zh">自訂版型可以顯示筆記屬性指定的封面圖片。</span></li>
+      </ul>
+      <h3>v0.1.11 <span class="date">2027-01-02</span></h3>
+      <ul>
+        <li><span class="en"><strong>On Windows, signing out, restarting or shutting down asks about unsaved notes.</strong> Windows shows that Velt is holding up the shutdown; choose <strong>Cancel</strong> there to go back to Velt and save. If you shut down anyway, or Windows forces it, unsaved text is still lost.</span><span class="zh"><strong>Windows 登出、重新啟動或關機前，會詢問未儲存的筆記。</strong>系統會顯示 Velt 正在阻止關機；在那個畫面按<strong>取消</strong>，就能回到 Velt 存檔。若選擇仍要關機，或系統強制關機，未儲存的內容仍會遺失。</span></li>
+      </ul>
       <h3>v0.1.10 <span class="date">2027-01-02</span></h3>
       <ul>
         <li><span class="en"><strong>Velt asks before replacing another program's changes.</strong> If a note or whiteboard changed on disk (for example through OneDrive or git), you choose which version to keep before it saves.</span><span class="zh"><strong>存檔前先詢問，不會蓋掉別的程式的修改。</strong>筆記或白板在磁碟上被改過時（例如 OneDrive 或 git 同步），Velt 會先問要留哪一份再存檔。</span></li>
