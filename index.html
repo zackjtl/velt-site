@@ -59,11 +59,11 @@
     <div class="downloads">
     <a class="btn" id="download-btn" href="https://github.com/zackjtl/velt-site/releases/latest/download/Velt-Setup-x64.exe">
       <span class="en">Download for Windows</span><span class="zh">下載 Windows 版</span>
-      <small>v0.1.8 · 4.7 MB<br>Windows 10 / 11 (x64)</small>
+      <small>v0.1.9 · 4.8 MB<br>Windows 10 / 11 (x64)</small>
     </a>
     <a class="btn ghost" id="download-btn-mac" href="https://github.com/zackjtl/velt-site/releases/latest/download/Velt-universal.dmg">
       <span class="en">Download for macOS</span><span class="zh">下載 macOS 版</span>
-      <small>v0.1.8 · 10.9 MB<br>macOS 10.15+ (Apple silicon &amp; Intel)</small>
+      <small>v0.1.9 · 11.0 MB<br>macOS 10.15+ (Apple silicon &amp; Intel)</small>
     </a>
     </div>
     <p class="sub">
@@ -191,7 +191,7 @@ due: 2027-01-08</code></pre>
     <h2><span class="en">Rename a note. Your links keep working</span><span class="zh">筆記改了名字，連結也不會斷</span></h2>
     <div class="rename">
       <div class="rename-text">
-        <p><span class="en">Rename or move a note in Velt, and the <code>[[links]]</code> and <code>![[embeds]]</code> that point to it in your other notes are updated. Link text and headings stay as you wrote them.</span><span class="zh">在 Velt 裡幫筆記改名或搬移，其他筆記裡指向它的 <code>[[連結]]</code> 和 <code>![[嵌入]]</code> 會一起更新，你設定的顯示文字和標題也會保留。</span></p>
+        <p><span class="en">Rename or move a note in Velt, and everything that points to it is updated: <code>[[links]]</code>, <code>![[embeds]]</code>, standard Markdown links, and note cards on your whiteboards. Link text and headings stay as you wrote them.</span><span class="zh">在 Velt 裡幫筆記改名或搬移，指向它的 <code>[[連結]]</code>、<code>![[嵌入]]</code>、標準 Markdown 連結，以及白板上的筆記卡片都會一起更新，你設定的顯示文字和標題也會保留。</span></p>
         <p><span class="en">The backlinks panel shows which notes link to the one you are reading, with the text around each link.</span><span class="zh">反向連結面板會列出哪些筆記連到目前這一份，並附上前後文。</span></p>
       </div>
       <figure class="screen">
@@ -205,7 +205,7 @@ due: 2027-01-08</code></pre>
         <figcaption><span class="en">After: <code>Launch plan.md</code></span><span class="zh">改名後：<code>上市計畫.md</code></span></figcaption>
       </figure>
     </div>
-    <p class="more"><span class="en">Some links are not updated: note cards on a whiteboard, standard Markdown links such as <code>[text](note.md)</code>, and anything you rename outside Velt. <a href="docs/links-embeds.html#rename">How links and backlinks work →</a></span><span class="zh">有些情況不會跟著更新：白板上的筆記卡片、<code>[文字](筆記.md)</code> 這類標準 Markdown 連結，以及在 Velt 以外的地方改名。<a href="docs/links-embeds.html#rename">連結與反向連結教學 →</a></span></p>
+    <p class="more"><span class="en">Links follow only when you rename in Velt, not in Explorer, Finder or another app. <a href="docs/links-embeds.html#rename">How links and backlinks work →</a></span><span class="zh">要在 Velt 裡改名，連結才會跟著更新；在檔案總管、Finder 或其他軟體改名則不會。<a href="docs/links-embeds.html#rename">連結與反向連結教學 →</a></span></p>
   </div>
 </section>
 
@@ -301,7 +301,7 @@ flowchart LR
           <li><span class="en">Windows 10 or 11, 64-bit (x64)</span><span class="zh">Windows 10 或 11，64 位元（x64）</span></li>
           <li><span class="en">macOS 10.15 or later, one download for Apple silicon and Intel; signed and notarized by Apple, so it opens normally (drag Velt to Applications)</span><span class="zh">macOS 10.15 或更新版本，同一個下載檔支援 Apple silicon 與 Intel；已通過 Apple 簽章與公證，可正常開啟（把 Velt 拖進「應用程式」）</span></li>
           <li><span class="en">Microsoft Edge WebView2 (installed automatically if missing)</span><span class="zh">Microsoft Edge WebView2（缺少時自動安裝）</span></li>
-          <li><span class="en">Per-user install, no administrator rights needed; about 4.6 MB to download</span><span class="zh">以使用者身分安裝，不需系統管理員權限；下載約 4.6 MB</span></li>
+          <li><span class="en">Per-user install, no administrator rights needed; about 4.8 MB to download</span><span class="zh">以使用者身分安裝，不需系統管理員權限；下載約 4.8 MB</span></li>
           <li><span class="en">Updates itself: checks for a new version on start and asks before installing</span><span class="zh">內建自動更新：啟動時檢查新版，安裝前會先詢問</span></li>
         </ul>
       </div>
@@ -323,6 +323,13 @@ flowchart LR
   <div class="wrap">
     <h2><span class="en">Changelog</span><span class="zh">更新紀錄</span></h2>
     <div class="log">
+      <h3>v0.1.9 <span class="date">2027-01-02</span></h3>
+      <ul>
+        <li><span class="en">Renaming or moving a note now updates every kind of link: note cards and links on Canvas whiteboards, standard Markdown links and images, and links with display text inside tables, in addition to <code>[[links]]</code> and <code>![[embeds]]</code>. Relative links inside the note you move keep working too.</span><span class="zh">筆記改名或搬移時，各種連結都會一起更新：除了 <code>[[連結]]</code> 與 <code>![[嵌入]]</code>，現在也包括 Canvas 白板上的筆記卡片與連結、標準 Markdown 連結與圖片，以及表格裡有顯示文字的連結。被搬移的筆記自己內文裡的相對連結也會維持有效。</span></li>
+        <li><span class="en">Demo vault: a fresh install opens with a small sample vault to try things in. Updating from an earlier version does not add it. You can delete it at any time from the command palette, and add it from there or the welcome screen.</span><span class="zh">示範 Vault：全新安裝後第一次啟動會開啟一個小型示範 Vault，可以直接試用。從舊版更新的人不會自動看到。隨時可從命令面板刪除，也可從命令面板或歡迎畫面加入。</span></li>
+        <li><span class="en">Note properties are now a separate panel that lines up with the page layout, instead of blending into the text.</span><span class="zh">筆記屬性改為獨立的面板，並對齊頁面版型，不再和內文混在一起。</span></li>
+        <li><span class="en">Fixed: a long file tree could not be scrolled in the sidebar; long lines made the backlinks panel too wide; some window widths showed a horizontal scrollbar.</span><span class="zh">修正：檔案太多時側欄無法捲動；長句會把反向連結面板撐寬；某些視窗寬度會出現水平捲軸。</span></li>
+      </ul>
       <h3>v0.1.8 <span class="date">2026-12-29</span></h3>
       <ul>
         <li><span class="en">Shift+click opens a note in a new tab (file list, search results, links, backlinks), in addition to Ctrl/Cmd+click and the middle button.</span><span class="zh">Shift＋點擊可在新分頁開啟筆記（檔案列表、搜尋結果、連結、反向連結），原有的 Ctrl/Cmd＋點擊與中鍵照舊。</span></li>
