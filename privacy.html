@@ -30,7 +30,7 @@
   <li>Publisher: Jerry Lai</li>
   <li>Contact: <a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a></li>
   <li>Effective date: 2027-01-02</li>
-  <li>Applies to: Velt 0.2.2 (earlier versions have no report option)</li>
+  <li>Applies to: Velt 0.2.3 (versions before 0.2.2 have no report option)</li>
 </ul>
 
 <h3>Summary</h3>
@@ -65,7 +65,7 @@
 <li><strong>Update check (direct-download version)</strong>: the version installed from this website (Windows and macOS) makes one HTTPS request to <code>github.com</code> at startup (and when you choose "Check for updates") to read the public <code>latest.json</code> version file. The request contains no personal data, document contents or identifiers; GitHub, as host, may see ordinary connection metadata such as your IP address, governed by the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. If a newer version exists it is downloaded and installed only after you accept (the signature of the installer, or of the update package on macOS, is verified against a public key built into the app). Offline or failed checks are silently ignored.</li>
 <li><strong>AI feature (optional, off by default)</strong>: it is off in every vault until you turn it on for that vault. Then, only when you send a message or ask for a layout, Velt connects from your computer directly to the AI service you set up and sends: the full text of the open note (including unsaved changes), your message, earlier messages of the same conversation, Velt's built-in instructions, and the names, purposes and field names of your custom layouts (you can turn this off). If you agree to have a new layout designed, the text just written and a design brief are sent as well. Also sent: the note's path and file name inside the vault and, when you adjust a layout, the layout draft being adjusted. If a layout does not pass Velt's check, Velt automatically sends one more request with the same content, the previous reply and the reason it did not pass. With OpenCode services, a code that stays the same within a conversation is added. Other notes are not sent, and a note with <code>ai: false</code> in its properties is never sent. Your API key is sent only to the service it belongs to. Testing the connection or listing models in the settings also connects, without any note content. Each reply shows what was sent and where.</li>
 <li><strong>How AI services handle data</strong>: the service you choose handles the data under its own terms and privacy policy, including how long it is kept, whether it is used to train models and where it is processed; it also sees your IP address. Read its terms before use, and do not send content you are not allowed to share. If you use a model running on your own computer (for example with Ollama), the content goes to that program and Velt sends it nowhere else. The publisher does not receive your notes, conversations or keys, unless you include them in an email to us yourself.</li>
-<li><strong>Reporting inappropriate AI content</strong>: "Report inappropriate content" in Velt shows our email address. If you choose "Open mail app", Velt asks your system to open a new message in your own mail app, addressed to us and prefilled only with a subject, a short prompt, the Velt version and your operating system. Velt itself sends nothing, and it does not attach your notes, questions, AI replies, file names, model names or keys. We receive something only if you send the email yourself: your email address and whatever you put in the message. Your mail service and ours process that email, and we use it only to handle your report. Include only what you want to share, and never an API key.</li>
+<li><strong>Reporting inappropriate AI content</strong>: "Report inappropriate content" in Velt shows our email address. If you choose "Open mail app", Velt asks your system to open a new message in your own mail app, addressed to us and prefilled only with a subject, a short prompt, the Velt version and your operating system. Velt itself sends nothing, and it does not attach your notes, questions, AI replies, file names, model names or keys. We receive something only if you send the email yourself: your email address and whatever you put in the message. Your mail service and ours process that email, and we use it only to handle your report. We keep report emails for at most 90 days after the report has been handled, then delete them. Include only what you want to share, and never an API key.</li>
 <li><strong>Remote images</strong>: if a Markdown file contains an <code>https://</code> image URL, the embedded WebView requests it from that host when the document is shown; that host may see your IP address and ordinary request metadata.</li>
 <li><strong>External links</strong>: clicking an <code>http(s)</code> link opens it in your default browser; what happens next is governed by that site and browser.</li>
 <li><strong>WebView2 runtime (Windows)</strong>: on Windows, Velt renders with Microsoft Edge WebView2. Its own data handling (cache, Microsoft-provided updates) is governed by the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a> and is outside Velt's control.</li>
@@ -74,7 +74,7 @@
 </ul>
 
 <h3>4. Retention and deletion</h3>
-<p>Your documents stay in your file system under your control. What Velt remembers is kept on your device in two places: the embedded WebView's data (remembered paths, tabs and preferences) and Velt's application data folder (the access list, and plugin approvals, settings and data). Velt stores nothing on a server of ours; the only thing we may hold is email you sent us.</p>
+<p>Your documents stay in your file system under your control. What Velt remembers is kept on your device in two places: the embedded WebView's data (remembered paths, tabs and preferences) and Velt's application data folder (the access list, and plugin approvals, settings and data). Velt stores nothing on a server of ours; the only thing we may hold is email you sent us. Report emails are deleted at most 90 days after the report has been handled (see section 3).</p>
 <p><strong>Microsoft Store version</strong>: uninstalling it removes both.</p>
 <p><strong>Windows direct-download version</strong>: if you installed it with <code>Velt-Setup-x64.exe</code>, tick the option to delete application data when uninstalling. Otherwise, quit Velt and delete the following yourself:</p>
 <ul>
@@ -108,7 +108,7 @@
   <li>發行者：Jerry Lai</li>
   <li>聯絡信箱：<a href="mailto:chienting.lai@gmail.com">chienting.lai@gmail.com</a></li>
   <li>生效日期：2027-01-02</li>
-  <li>適用版本：Velt 0.2.2（更早的版本沒有回報功能）</li>
+  <li>適用版本：Velt 0.2.3（早於 0.2.2 的版本沒有回報功能）</li>
 </ul>
 
 <h3>一句話摘要</h3>
@@ -143,7 +143,7 @@
 <li><strong>更新檢查（直接下載版）</strong>：從本網站安裝的版本（Windows 與 macOS）會在啟動時（及您按「檢查更新」時）對 <code>github.com</code> 發出一個 HTTPS 請求，讀取公開的 <code>latest.json</code>（版本資訊）。請求不包含您的個人資料、文件內容或任何識別碼；GitHub 作為主機可能看到一般連線資訊（例如 IP 位址），受 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隱私聲明</a> 規範。若有新版，只有在您按下更新後才會下載並安裝（安裝檔，或 macOS 的更新套件，以內建公鑰驗證簽章）。離線或失敗時靜默略過。</li>
 <li><strong>AI 功能（選用，預設關閉）</strong>：每個 vault 都預設關閉，由您逐一啟用。啟用後，只有在您送出訊息或要求設計版型時，Velt 才會從您的電腦直接連線到您設定的 AI 服務，傳送：目前開啟的筆記全文（包含尚未儲存的內容）、您的訊息、同一段對話先前的訊息、Velt 內建的說明，以及自訂版型的名稱、用途與欄位名稱（可在設定關閉）。您同意由 AI 設計新版型時，會另外傳送剛寫好的內容與設計說明。也會傳送：筆記在 vault 內的路徑與檔名；調整版型時，正在調整的版型草稿。版型沒有通過檢查時，Velt 會自動再送出一次請求，包含同樣的內容、前一次的回覆與沒有通過的原因。使用 OpenCode 服務時，另附一個每段對話固定的代號。其他筆記不會傳送；屬性含 <code>ai: false</code> 的筆記一律不傳送。您的 API 金鑰只會傳送到它所屬的服務。在設定中測試連線或取得模型清單時也會連線，但不含筆記內容。每則回覆都能查看送出了什麼、送往哪裡。</li>
 <li><strong>AI 服務如何處理資料</strong>：由您選擇的服務依其條款與隱私權政策處理，包括保存期限、是否用於訓練模型，以及資料所在地區；該服務也會看到您的 IP 位址。使用前請先閱讀該服務的條款，不要傳送您無權分享的內容。若您使用在自己電腦上執行的模型（例如 Ollama），內容會送到該程式，Velt 不會把它傳到其他地方。發行者不會收到您的筆記、對話或金鑰，除非您自己寫在寄給我們的信件裡。</li>
-<li><strong>回報不當的 AI 內容</strong>：Velt 的「回報不當內容」會顯示我們的信箱。您選擇「開啟郵件程式」時，Velt 會請系統在您自己的郵件程式開啟一封寫給我們的新信件，只預先填入主旨、簡短提示、Velt 版本與作業系統。Velt 本身不傳送任何內容，也不會附上您的筆記、提問、AI 回覆、檔名、模型名稱或金鑰。只有在您自己寄出信件後，我們才會收到您的電子郵件地址與您寫在信件裡的內容。信件由您與我們的郵件服務處理，我們只用來處理您的回報。請只附上您願意分享的內容，不要附上 API 金鑰。</li>
+<li><strong>回報不當的 AI 內容</strong>：Velt 的「回報不當內容」會顯示我們的信箱。您選擇「開啟郵件程式」時，Velt 會請系統在您自己的郵件程式開啟一封寫給我們的新信件，只預先填入主旨、簡短提示、Velt 版本與作業系統。Velt 本身不傳送任何內容，也不會附上您的筆記、提問、AI 回覆、檔名、模型名稱或金鑰。只有在您自己寄出信件後，我們才會收到您的電子郵件地址與您寫在信件裡的內容。信件由您與我們的郵件服務處理，我們只用來處理您的回報。回報信件最多保存到處理完成後 90 天，之後刪除。請只附上您願意分享的內容，不要附上 API 金鑰。</li>
 <li><strong>外部圖片</strong>：若您的 Markdown 內含 <code>https://</code> 圖片網址，顯示該文件時，內建的 WebView 會向該圖片所在的伺服器請求圖片，該伺服器可能因此看到您的 IP 位址與一般瀏覽器請求資訊。</li>
 <li><strong>外部連結</strong>：點擊文件中的 <code>http(s)</code> 連結時，會交由系統預設瀏覽器開啟；之後的資料處理由該網站與瀏覽器決定。</li>
 <li><strong>WebView2 執行階段（Windows）</strong>：在 Windows 上，Velt 使用 Microsoft Edge WebView2 顯示內容。WebView2 本身的資料處理（例如其快取、Microsoft 提供的更新機制）受 <a href="https://privacy.microsoft.com/privacystatement">Microsoft 隱私權聲明</a> 規範，不由 Velt 控制。</li>
@@ -152,7 +152,7 @@
 </ul>
 
 <h3>4. 資料保存與刪除</h3>
-<p>您的文件始終在您的檔案系統中，由您完全掌控。Velt 記住的資料存放在您裝置上的兩個地方：內建 WebView 的資料（記住的路徑、分頁與偏好），以及 Velt 的應用程式資料夾（授權清單，以及外掛的授權、設定與資料）。Velt 不會把資料存在我們的伺服器；我們可能保有的只有您寄給我們的信件。</p>
+<p>您的文件始終在您的檔案系統中，由您完全掌控。Velt 記住的資料存放在您裝置上的兩個地方：內建 WebView 的資料（記住的路徑、分頁與偏好），以及 Velt 的應用程式資料夾（授權清單，以及外掛的授權、設定與資料）。Velt 不會把資料存在我們的伺服器；我們可能保有的只有您寄給我們的信件。回報信件最多保存到處理完成後 90 天，之後刪除（見第 3 節）。</p>
 <p><strong>Microsoft Store 版</strong>：解除安裝時兩者會一併移除。</p>
 <p><strong>Windows 直接下載版</strong>：若以 <code>Velt-Setup-x64.exe</code> 安裝，請在解除安裝時勾選刪除應用程式資料；否則請先結束 Velt，再自行刪除下列資料夾：</p>
 <ul>

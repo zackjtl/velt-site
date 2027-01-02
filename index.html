@@ -59,11 +59,11 @@
     <div class="downloads">
     <a class="btn" id="download-btn" href="https://github.com/zackjtl/velt-site/releases/latest/download/Velt-Setup-x64.exe">
       <span class="en">Download for Windows</span><span class="zh">下載 Windows 版</span>
-      <small>v0.2.2 · 5.1 MB<br>Windows 10 / 11 (x64)</small>
+      <small>v0.2.3 · 5.1 MB<br>Windows 10 / 11 (x64)</small>
     </a>
     <a class="btn ghost" id="download-btn-mac" href="https://github.com/zackjtl/velt-site/releases/latest/download/Velt-universal.dmg">
       <span class="en">Download for macOS</span><span class="zh">下載 macOS 版</span>
-      <small>v0.2.2 · 11.8 MB<br>macOS 10.15+ (Apple silicon &amp; Intel)</small>
+      <small>v0.2.3 · 11.8 MB<br>macOS 10.15+ (Apple silicon &amp; Intel)</small>
     </a>
     </div>
     <p class="sub">
@@ -337,6 +337,11 @@ flowchart LR
   <div class="wrap">
     <h2><span class="en">Changelog</span><span class="zh">更新紀錄</span></h2>
     <div class="log">
+      <h3>v0.2.3 <span class="date">2027-01-02</span></h3>
+      <ul>
+        <li><span class="en"><strong>One width for the whole side panel.</strong> Backlinks, AI and plugin panels now share one width. Drag the left edge in any of them; the width stays the same when you switch between them, change notes, close the panel or restart Velt. A width you already chose for the AI panel is used for all of them, and the default is slightly wider than backlinks and plugin panels were. <a href="docs/links-embeds.html#panel-width">More about the width</a></span><span class="zh"><strong>整個右側欄共用一個寬度。</strong>反向連結、AI 與外掛面板現在寬度相同，在任何一個面板拖曳左緣都可以調整；切換面板、換筆記、關閉再開或重新啟動，寬度都不變。先前替 AI 欄選的寬度會直接沿用；預設寬度比原本的反向連結與外掛面板稍寬。<a href="docs/links-embeds.html#panel-width">寬度說明</a></span></li>
+        <li><span class="en"><strong>Split view stacks when space runs out.</strong> When you widen the side panel so much that the editor and the preview no longer fit next to each other, they are placed one above the other. Before, the side panel was made narrower instead.</span><span class="zh"><strong>空間不夠時，分屏改成上下排。</strong>把側欄拉寬到編輯區和預覽放不下左右兩欄時，兩者會改成上下排；以前是把側欄縮窄。</span></li>
+      </ul>
       <h3>v0.2.2 <span class="date">2027-01-02</span></h3>
       <ul>
         <li><span class="en"><strong>Report inappropriate AI content.</strong> Every AI reply and layout design now has <strong>Report inappropriate content</strong>, and the command palette has the same action. It shows the developer’s email address and can open your mail app. Velt sends nothing itself; only the Velt version and your operating system are filled in, and you decide what to write. <a href="docs/ai.html#report">How to report</a></span><span class="zh"><strong>可以回報不當的 AI 內容。</strong>每則 AI 回覆與版型設計下方都有<strong>回報不當內容</strong>，命令面板也有同樣的動作。它會顯示開發者的信箱，也可以開啟你的郵件程式。Velt 不會自動傳送任何內容，只預先填入 Velt 版本與作業系統，要寫什麼由你決定。<a href="docs/ai.html#report">如何回報</a></span></li>
