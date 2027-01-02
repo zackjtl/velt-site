@@ -52,6 +52,13 @@
 <ul class="zh"><li>點<strong>設計版型</strong>，描述想要的樣子。結果先在筆記上預覽，還沒有存檔；滿意再點<strong>存檔…</strong>。</li><li>請 AI 寫新筆記時，它可能建議合適的版型。要設計新的版型前會先問你，同意後才會再送出一次請求。不想看到建議，可以在 AI 設定關閉。</li><li>自訂版型可以在 AI 設定刪除，檔案會移到資源回收桶（macOS 為垃圾桶）。</li></ul>
 <p class="en">To write a layout by hand, see <a href="layouts.html">Layouts and custom CSS</a>.</p>
 <p class="zh">想自己寫版型，請看<a href="layouts.html">版型與自訂 CSS</a>。</p>
+<h2 id="report"><a class="anchor" href="#report" aria-hidden="true">#</a><span class="en">Report inappropriate content</span><span class="zh">回報不當內容</span></h2>
+<p class="en">If the AI produces something inappropriate, you can report it to the Velt developer (from 0.2.2):</p>
+<p class="zh">AI 產生不當內容時，可以向 Velt 開發者回報（0.2.2 起）：</p>
+<ol class="en"><li>Click <strong>Report inappropriate content</strong> below that reply or layout design. It is there while a reply is still arriving, too. If the panel is closed or the conversation has been deleted, run <strong>Report inappropriate AI content…</strong> from the command palette.</li><li>Click <strong>Open mail app</strong> to write the email, or <strong>Copy address</strong> to send it some other way.</li></ol>
+<ol class="zh"><li>點那則回覆或版型設計下方的<strong>回報不當內容</strong>，回覆還在產生時也可以點。側欄關閉或對話已經刪除時，在命令面板執行<strong>回報不當的 AI 內容…</strong>。</li><li>點<strong>開啟郵件程式</strong>寫信，或點<strong>複製信箱</strong>，改用其他方式寄信。</li></ol>
+<p class="en">Velt sends nothing automatically. The email is prefilled only with the Velt version and your operating system. Your notes, questions and AI replies are not attached, so paste only what you want to share, and never an API key.</p>
+<p class="zh">Velt 不會自動傳送任何內容。信件只會預先填入 Velt 版本與作業系統；筆記、提問與 AI 回覆都不會附上，請只貼上你願意分享的部分，不要附上 API 金鑰。</p>
 <h2 id="sent"><a class="anchor" href="#sent" aria-hidden="true">#</a><span class="en">What is sent</span><span class="zh">會送出什麼</span></h2>
 <p class="en">Velt connects only when you send a message or ask for a layout, straight from your computer to the service you chose. It sends:</p>
 <p class="zh">只有在你送出訊息或要求設計版型時才會連線，直接從你的電腦送到你選的服務：</p>
@@ -70,8 +77,8 @@ ai: false
 <ul class="en"><li>Keys are kept in Windows Credential Manager or the macOS Keychain. They cannot be shown again and are never written to your vault.</li><li>Conversations are kept in the app’s data folder on this computer, outside your vault. You can delete them at any time.</li><li>Uninstalling Velt does not remove keys. When you no longer need a provider, delete it in AI settings first; its key is removed with it.</li></ul>
 <ul class="zh"><li>金鑰存在 Windows 認證管理員或 macOS 鑰匙圈，儲存後無法再次顯示，也不會寫進 vault。</li><li>對話存在這台電腦的應用程式資料夾，不在 vault 內，可以隨時刪除。</li><li>解除安裝 Velt 不會移除金鑰。不再使用時，請先在 AI 設定刪除供應商，金鑰會一起移除。</li></ul>
 <h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true">#</a><span class="en">Current limits</span><span class="zh">目前的限制</span></h2>
-<ul class="en"><li>The AI sees only the open note. It cannot search the whole vault and does not work on whiteboards.</li><li>AI answers can be wrong. Look through the differences before you apply them.</li><li>Closing Velt, signing out or shutting down asks first if a reply, an unsent message or AI settings would be lost.</li></ul>
-<ul class="zh"><li>一次只看得到開啟中的一篇筆記，不能查詢整個 vault，也不支援白板。</li><li>AI 的回答可能有錯，套用前請看過差異。</li><li>AI 還在回覆、有還沒送出的訊息，或 AI 設定填到一半時，結束 Velt、登出或關機會先問你。</li></ul>
+<ul class="en"><li>The AI sees only the open note. It cannot search the whole vault and does not work on whiteboards.</li><li>AI answers can be wrong or inappropriate. Look through the differences before you apply them, and <a href="#report">report</a> inappropriate content.</li><li>Closing Velt, signing out or shutting down asks first if a reply, an unsent message or AI settings would be lost.</li></ul>
+<ul class="zh"><li>一次只看得到開啟中的一篇筆記，不能查詢整個 vault，也不支援白板。</li><li>AI 的回答可能有錯或不恰當，套用前請看過差異；不當內容可以<a href="#report">回報</a>。</li><li>AI 還在回覆、有還沒送出的訊息，或 AI 設定填到一半時，結束 Velt、登出或關機會先問你。</li></ul>
 
 <nav class="pager"><a class="prev" href="layouts.html"><small><span class="en">Previous</span><span class="zh">上一頁</span></small><span class="en">Layouts and custom CSS</span><span class="zh">版型與自訂 CSS</span></a><a class="next" href="search-and-more.html"><small><span class="en">Next</span><span class="zh">下一頁</span></small><span class="en">Quick switcher, command palette, search, file watching, dark mode, printing</span><span class="zh">快速切換器、命令面板、搜尋、檔案監看、深色模式、列印</span></a></nav>
   </main>
