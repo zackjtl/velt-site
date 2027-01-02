@@ -59,11 +59,11 @@
     <div class="downloads">
     <a class="btn" id="download-btn" href="https://github.com/zackjtl/velt-site/releases/latest/download/Velt-Setup-x64.exe">
       <span class="en">Download for Windows</span><span class="zh">下載 Windows 版</span>
-      <small>v0.2.0 · 5.1 MB<br>Windows 10 / 11 (x64)</small>
+      <small>v0.2.1 · 5.1 MB<br>Windows 10 / 11 (x64)</small>
     </a>
     <a class="btn ghost" id="download-btn-mac" href="https://github.com/zackjtl/velt-site/releases/latest/download/Velt-universal.dmg">
       <span class="en">Download for macOS</span><span class="zh">下載 macOS 版</span>
-      <small>v0.2.0 · 11.8 MB<br>macOS 10.15+ (Apple silicon &amp; Intel)</small>
+      <small>v0.2.1 · 11.8 MB<br>macOS 10.15+ (Apple silicon &amp; Intel)</small>
     </a>
     </div>
     <p class="sub">
@@ -216,7 +216,7 @@ due: 2027-01-08</code></pre>
     <ul class="points two-up">
       <li><strong><span class="en">Off in every vault</span><span class="zh">每個 vault 預設關閉</span></strong><span class="en">Nothing happens until you turn it on.</span><span class="zh">由你決定要不要啟用。</span></li>
       <li><strong><span class="en">See the differences first</span><span class="zh">先看差異再套用</span></strong><span class="en">Nothing is written without your confirmation, and the AI cannot delete or rename notes.</span><span class="zh">沒有你的確認，不會寫入任何檔案；AI 也不能刪除或改名筆記。</span></li>
-      <li><strong><span class="en">See what was sent</span><span class="zh">看得到送出了什麼</span></strong><span class="en">Only the open note and the current conversation are sent, plus the names of your custom layouts (you can turn that off). Notes marked <code>ai: false</code> never are.</span><span class="zh">只送目前這篇筆記與這段對話，以及自訂版型的名稱等資訊（可關閉）；加上 <code>ai: false</code> 的筆記不會送出。</span></li>
+      <li><strong><span class="en">See what was sent</span><span class="zh">看得到送出了什麼</span></strong><span class="en">Only the open note with its file path and the current conversation are sent, plus the names of your custom layouts (you can turn that off). Notes marked <code>ai: false</code> never are.</span><span class="zh">只送目前這篇筆記（含檔案路徑）與這段對話，以及自訂版型的名稱等資訊（可關閉）；加上 <code>ai: false</code> 的筆記不會送出。</span></li>
       <li><strong><span class="en">A direct connection that does not pass through us</span><span class="zh">直接連線，不經過我們</span></strong><span class="en">Velt does not sell AI or charge for it; your chosen service bills you.</span><span class="zh">Velt 不提供 AI 服務，也不收費；費用由你選的服務計算。</span></li>
     </ul>
     <p class="more"><span class="en">You need a service with an OpenAI-compatible API, and usually your own API key. That service handles what you send under its own terms. <a href="docs/ai.html">How to set up the AI assistant →</a></span><span class="zh">需要自備相容 OpenAI 格式的服務，通常也要有自己的 API 金鑰。送出的內容由該服務依其條款處理。<a href="docs/ai.html">如何設定 AI 助手 →</a></span></p>
@@ -337,6 +337,11 @@ flowchart LR
   <div class="wrap">
     <h2><span class="en">Changelog</span><span class="zh">更新紀錄</span></h2>
     <div class="log">
+      <h3>v0.2.1 <span class="date">2027-01-02</span></h3>
+      <ul>
+        <li><span class="en"><strong>The AI panel can be resized.</strong> Drag its left edge, or move the focus there and use the arrow keys. Velt remembers the width and keeps room for the note; double-click the edge to reset it. <a href="docs/ai.html#width">More about the width</a></span><span class="zh"><strong>AI 欄可以調整寬度。</strong>拖曳左緣，或把焦點移到左緣後用方向鍵調整。Velt 會記住寬度，並留空間給筆記；按兩下左緣還原預設。<a href="docs/ai.html#width">寬度說明</a></span></li>
+        <li><span class="en">Fixed: a long model name could push the message box and the Send button out of the AI panel.</span><span class="zh">修正：模型名稱太長時，輸入框與送出按鈕會被擠出 AI 欄。</span></li>
+      </ul>
       <h3>v0.2.0 <span class="date">2027-01-02</span></h3>
       <ul>
         <li><span class="en"><strong>An optional AI assistant, off by default.</strong> After updating, everything works as before and no new connections are made. To use it, have an API key for an AI service ready, or install Ollama on your computer. <a href="docs/ai.html">How to set it up</a></span><span class="zh"><strong>加入選用的 AI 助手，預設關閉。</strong>從舊版更新後，一切照舊，不會多出任何連線。要使用時，請先準備一個 AI 服務的 API 金鑰，或在電腦上安裝 Ollama。<a href="docs/ai.html">如何設定</a></span></li>

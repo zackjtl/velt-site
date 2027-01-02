@@ -39,6 +39,11 @@
 <p class="en">Velt does not provide, resell or relay AI. The service you choose bills you directly.</p>
 <p class="zh">Velt 不提供也不轉送 AI 服務。費用由你選的服務計算，直接向你收取。</p>
 <div class="callout callout-note"><div class="callout-title"><span class="en">Subscription plans</span><span class="zh">使用訂閱方案</span></div><div class="en">Qwen Token Plan is limited by its provider to interactive use in compatible coding and agent tools, and OpenCode says its Go plan is designed for coding agents. Before using such a plan with Velt, please check its terms yourself.</div><div class="zh">Qwen Token Plan 的供應商限定在相容的程式開發與 Agent 工具中互動使用；OpenCode 說明 Go 方案是為程式開發 Agent 設計。在 Velt 使用這類方案前，請自行確認方案條款。</div></div>
+<h2 id="width"><a class="anchor" href="#width" aria-hidden="true">#</a><span class="en">Change the panel width</span><span class="zh">調整寬度</span></h2>
+<p class="en">Drag the left edge of the AI panel to change its width (from 0.2.1). Double-click the edge to go back to the default. Velt remembers the width you choose and always leaves room for the note, so a narrower window gives you a smaller range. When the window is so narrow that the panel covers the whole note area, it cannot be resized.</p>
+<p class="zh">拖曳 AI 欄的左緣可以調整寬度（0.2.1 起），按兩下左緣還原預設。Velt 會記住你選的寬度，並一定留空間給筆記，所以視窗較窄時能拉寬的範圍也較小。視窗很窄、AI 欄佔滿筆記區時不能調整。</p>
+<p class="en">With the keyboard, press <kbd>Tab</kbd> until the left edge has the focus, then use the <a href="shortcuts.html#ai-width">arrow keys</a>.</p>
+<p class="zh">也可以用鍵盤：按 <kbd>Tab</kbd> 把焦點移到左緣，再用<a href="shortcuts.html#ai-width">方向鍵</a>調整。</p>
 <h2 id="ask"><a class="anchor" href="#ask" aria-hidden="true">#</a><span class="en">Ask and edit</span><span class="zh">提問與修改</span></h2>
 <ul class="en"><li><kbd>Enter</kbd> sends and <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line. Switch models at any time with the menu below the box.</li><li>When you ask for a rewrite or a new note, <strong>Review and apply…</strong> appears below the reply. You see the differences line by line and can leave out any item.</li><li>To go back after applying, click <strong>Undo changes</strong>.</li><li>If another program changed the file in the meantime, Velt does not write; it asks you to compare again.</li><li>The AI cannot delete or rename notes.</li></ul>
 <ul class="zh"><li>輸入框按 <kbd>Enter</kbd> 送出，<kbd>Shift</kbd>+<kbd>Enter</kbd> 換行。下方的選單可以隨時換模型。</li><li>請 AI 改寫或新增筆記時，回覆下方會出現<strong>檢視並套用…</strong>。你會看到逐行差異，可以取消不要的項目。</li><li>套用後想退回，點<strong>復原修改</strong>。</li><li>確認期間檔案若被其他程式改過，Velt 不會寫入，會請你重新比對。</li><li>AI 不能刪除或改名筆記。</li></ul>
@@ -50,8 +55,10 @@
 <h2 id="sent"><a class="anchor" href="#sent" aria-hidden="true">#</a><span class="en">What is sent</span><span class="zh">會送出什麼</span></h2>
 <p class="en">Velt connects only when you send a message or ask for a layout, straight from your computer to the service you chose. It sends:</p>
 <p class="zh">只有在你送出訊息或要求設計版型時才會連線，直接從你的電腦送到你選的服務：</p>
-<ul class="en"><li>The full text of the open note, including unsaved changes</li><li>Your message and the earlier messages of the same conversation</li><li>The names, purposes and field names of your custom layouts (you can turn this off)</li></ul>
-<ul class="zh"><li>目前這篇筆記的全文，包含還沒儲存的內容</li><li>你的訊息，以及同一段對話先前的訊息</li><li>自訂版型的名稱、用途與欄位名稱（可以在設定關閉）</li></ul>
+<ul class="en"><li>The full text of the open note, including unsaved changes, and its path and file name inside the vault</li><li>Your message and the earlier messages of the same conversation</li><li>The names, purposes and field names of your custom layouts (you can turn this off)</li><li>When you adjust a layout, the draft being adjusted</li></ul>
+<p class="en">If a layout does not pass Velt’s check, Velt automatically sends one more request with the same content, the previous reply and the reason. With OpenCode services, a code that stays the same within a conversation is added.</p>
+<ul class="zh"><li>目前這篇筆記的全文，包含還沒儲存的內容，以及它在 vault 內的路徑與檔名</li><li>你的訊息，以及同一段對話先前的訊息</li><li>自訂版型的名稱、用途與欄位名稱（可以在設定關閉）</li><li>調整版型時，正在調整的草稿</li></ul>
+<p class="zh">版型沒有通過檢查時，Velt 會自動再送出一次請求，包含同樣的內容、前一次的回覆與沒通過的原因。使用 OpenCode 服務時，會另附一個每段對話固定的代號。</p>
 <p class="en">Other notes are not sent. Every reply lets you see exactly what was sent. That service handles the data under its own terms. To keep a note from ever being sent, add this to its properties:</p>
 <p class="zh">其他筆記不會送出。每則回覆都能查看送出了什麼。送出後，資料由該服務依其條款處理。不想讓某篇筆記被送出，就在屬性加上：</p>
 <pre class="code"><code>---
